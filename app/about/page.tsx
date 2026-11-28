@@ -31,11 +31,40 @@ const milestones = [
   { year: "2025", event: "Fengdu Passive GFRP 90 Series component listed by PHI as certified since 25 July 2025; more than 200 engineered profiles, with customers on five continents" },
 ];
 
-const publishedReports = [
-  "PHI component certificate 2491wi03 for the Fengdu Passive GFRP 90 Series window",
-  "SGS full-section modulus tests to EN 13706-2 Annex D",
-  "Intertek AS 2047 tests on a turn-and-tilt window and a lift-sliding door",
-  "CABR 3-star green building material certificate for the window range, and a CABR EPD and carbon-footprint report for GFRP profiles",
+const publishedReports: Array<{
+  text: string;
+  links?: Array<{ label: string; href: string }>;
+}> = [
+  {
+    text: "PHI component certificate 2491wi03 for the Fengdu Passive GFRP 90 Series window",
+    links: [{ label: "Verify PHI 2491wi03", href: "/resources/evidence/phi-2491wi03" }],
+  },
+  {
+    text: "SGS full-section modulus tests to EN 13706-2 Annex D",
+    links: [
+      { label: "Verify SGS SHIN2608002943CM01_EN", href: "/resources/evidence/sgs-shin2608002943cm01" },
+      { label: "Verify SGS SHIN2608002943CM02_EN", href: "/resources/evidence/sgs-shin2608002943cm02" },
+    ],
+  },
+  {
+    text: "Intertek AS 2047 tests on a turn-and-tilt window and a lift-sliding door",
+    links: [
+      { label: "Verify Intertek 240821010SHF-001", href: "/resources/evidence/intertek-240821010shf-001" },
+      { label: "Verify Intertek 240821010SHF-002", href: "/resources/evidence/intertek-240821010shf-002" },
+    ],
+  },
+  {
+    text: "TÜV Rheinland and Wuxi/CPVT PV module frame reports and SGS UL 94 V-0 flammability report",
+    links: [
+      { label: "Verify TÜV CN24KZ3A 002", href: "/resources/evidence/tuv-rheinland-cn24kz3a-002" },
+      { label: "Verify TÜV CN24KZ3A 003", href: "/resources/evidence/tuv-rheinland-cn24kz3a-003" },
+      { label: "Verify CPVT 2025DACS20319", href: "/resources/evidence/cpvt-2025dacs20319" },
+      { label: "Verify SGS GZMR260702529004", href: "/resources/evidence/sgs-gzmr260702529004" },
+    ],
+  },
+  {
+    text: "CABR 3-star green building material certificate for the window range, and a CABR EPD and carbon-footprint report for GFRP profiles",
+  },
 ];
 
 const services = [
@@ -199,11 +228,17 @@ export default function AboutPage() {
               />
             </div>
           </Figure>
-          <Figure number={3} title="Quality testing laboratory" note="Production photo" bleed>
+          <Figure
+            number={3}
+            title="Materials testing laboratory"
+            note="Illustrative photo"
+            caption="Illustrative photo. Project-specific test reports and inspection records are issued per order."
+            bleed
+          >
             <div className="relative aspect-[3/2]">
               <Image
                 src="/images/technology/f1-composite-quality-testing-laboratory.webp"
-                alt="Technician at work in the group's quality testing laboratory"
+                alt="Technician at work in a materials testing laboratory"
                 fill
                 sizes="(max-width: 767px) 94vw, 45vw"
                 className="object-cover object-[70%_50%]"
@@ -231,9 +266,20 @@ export default function AboutPage() {
             <h3 className="text-f18 font-bold text-t1">Published reports, other documents on request</h3>
             <ul className="mt-[12px] space-y-[8px] text-f16 leading-golden text-t2">
               {publishedReports.map((report) => (
-                <li key={report} className="flex gap-[12px]">
+                <li key={report.text} className="flex gap-[12px]">
                   <span aria-hidden className="mt-[11px] h-[5px] w-[5px] shrink-0 rounded-full bg-teal" />
-                  {report}
+                  <span>
+                    {report.text}
+                    {report.links?.length ? (
+                      <span className="mt-[4px] flex flex-wrap gap-x-[14px] gap-y-[2px] text-f14">
+                        {report.links.map((item) => (
+                          <Link key={item.href} href={item.href} className={link}>
+                            {item.label} →
+                          </Link>
+                        ))}
+                      </span>
+                    ) : null}
+                  </span>
                 </li>
               ))}
             </ul>

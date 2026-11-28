@@ -10,7 +10,7 @@ import InnerCTA from "@/components/sections/InnerCTA";
 import { prefillForProduct } from "@/lib/aiPrefill";
 import JsonLd from "@/components/seo/JsonLd";
 import { FAQList } from "@/components/ui/FAQ";
-import { buildPageMetadata, absoluteUrl } from "@/lib/seo";
+import { buildPageMetadata, absoluteUrl, orgRef, personRef, websiteRef } from "@/lib/seo";
 import { citationMetaTags, type CitationInput } from "@/lib/citation";
 import ArticleCitationBlock from "@/components/sections/ArticleCitationBlock";
 import ResinSelector from "./ResinSelector";
@@ -61,7 +61,7 @@ const exposureInputs = [
 
 export default function PultrusionResinSystemsPage() {
   return <>
-    <JsonLd data={{ "@context": "https://schema.org", "@type": "TechArticle", headline: "Vinyl ester vs polyester and other pultrusion resin systems", description, url: absoluteUrl(pagePath), datePublished: publishedAt, dateModified: updatedAt, author: { "@type": "Person", name: "Haifeng Gong", url: absoluteUrl("/about/authors/haifeng-gong") }, publisher: { "@id": "https://www.f1composite.com/#organization" }, citation: resinSelectionSources.map(source => source.href) }} />
+    <JsonLd data={{ "@context": "https://schema.org", "@type": "TechArticle", "@id": `${absoluteUrl(pagePath)}#article`, headline: "Vinyl ester vs polyester and other pultrusion resin systems", description, url: absoluteUrl(pagePath), mainEntityOfPage: absoluteUrl(pagePath), datePublished: publishedAt, dateModified: updatedAt, isPartOf: websiteRef, author: personRef("haifeng-gong"), publisher: orgRef, citation: resinSelectionSources.map(source => source.href) }} />
     <PageHeader updated={updatedAt} tag="Materials science" title="Vinyl ester vs polyester and other pultrusion resins" description="Start with the service conditions, then compare named formulations and the evidence for the offered laminate. A resin-family label helps organize the review; it does not establish a chemical, fire or temperature rating." breadcrumbs={[{ label: "Home", href: "/" }, { label: "Technology", href: "/technology" }, { label: "Resin systems" }]} figure={<Figure number={1} title="Resin formulation" note="Illustrative photo" caption="Illustrative laboratory scene. The offered formulation and required records are agreed for the order." bleed><div className="relative aspect-[16/10]"><Image src="/images/technology/resin-formulation-laboratory-testing.jpg" alt="Resin samples dispensed into test tubes in a laboratory" fill sizes="(max-width: 1023px) 94vw, 44vw" className="object-cover" preload /></div></Figure>} />
     <PageNav items={[{ id: "resin-matrix", label: "Matrix" }, { id: "vinyl-ester-vs-polyester", label: "Vinyl ester vs polyester" }, { id: "resin-selector", label: "Compare families" }, { id: "five-resin-systems", label: "Selection table" }, { id: "how-to-choose", label: "Exposure review" }, { id: "uv-protection", label: "UV protection" }, { id: "faq", label: "FAQ" }]} />
     <PageSection id="resin-matrix" title="What does the resin matrix do?" tone="white">

@@ -13,6 +13,9 @@ import { catalogPublicPayload } from "@/lib/catalog/publicPayload";
 import { materialComparisonContext } from "@/content/data/materialComparison";
 import { machiningGuide, machiningControlLevels } from "@/content/data/frpMachining";
 import { firstArticleTemplatePath, procurementRevision } from "@/lib/catalog/procurement";
+import { CATALOG_JSON_PATH, DATASET_FILES } from "@/lib/datasetFiles";
+import { DESIGN_MANUAL } from "@/content/data/designManual";
+import { GRATING_MANUAL } from "@/content/data/gratingManual";
 
 const SITE = "https://www.f1composite.com";
 
@@ -31,12 +34,43 @@ export function buildPublicKnowledge(catalog?: PublishedCatalog) {
       blankInspectionTemplate: { url: `${SITE}${firstArticleTemplatePath}`, status: "blank-template-not-a-test-result" },
     },
     catalogDiscovery: {
-      url: `${SITE}/api/catalog`,
+      url: `${SITE}${CATALOG_JSON_PATH}`,
       method: "GET",
       identity: "Use catalog key, formulation code and catalog revision together; numeric category and formulation IDs are transport keys only.",
       scope: "Nominal published configurations, not stock availability or automatic project approval. Preserve each configuration's evidence status and supply status when quoting it.",
       ...(catalog ? { snapshot: catalogPublicPayload(catalog) } : {}),
     },
+    datasets: DATASET_FILES.map((file) => ({
+      id: file.id,
+      name: file.name,
+      version: file.version,
+      dateModified: file.dateModified,
+      encodingFormat: "text/csv",
+      csvUrl: `${SITE}${file.path}`,
+      pageUrl: `${SITE}${file.pagePath}`,
+      description: file.description,
+      variableMeasured: file.variableMeasured,
+    })),
+    manuals: [
+      {
+        code: `${DESIGN_MANUAL.code} Rev. ${DESIGN_MANUAL.revision}`,
+        title: DESIGN_MANUAL.title,
+        subtitle: DESIGN_MANUAL.subtitle,
+        pages: DESIGN_MANUAL.pages,
+        issued: DESIGN_MANUAL.issued,
+        pageUrl: `${SITE}/resources/frp-profile-design-manual`,
+        pdfUrl: `${SITE}${DESIGN_MANUAL.file}`,
+      },
+      {
+        code: `${GRATING_MANUAL.code} Rev. ${GRATING_MANUAL.revision}`,
+        title: GRATING_MANUAL.title,
+        subtitle: GRATING_MANUAL.subtitle,
+        pages: GRATING_MANUAL.pages,
+        issued: GRATING_MANUAL.issued,
+        pageUrl: `${SITE}/products/grating`,
+        pdfUrl: `${SITE}${GRATING_MANUAL.file}`,
+      },
+    ],
     commercialProductFamilies: commercialFamilies.map(family => ({ id: family.id, name: family.label, description: family.description, url: `${SITE}${family.href}`, products: family.links.map(link => ({ name: link.label, url: `${SITE}${link.href}` })) })),
     applicationDirectory: applicationGroups.map(group => ({ name: group.label, description: group.description, url: `${SITE}${group.href}`, productFamilies: group.products })),
     specialistComponentGuides: specialistProductIndex.map(page => ({ name: page.name, description: page.description, url: `${SITE}/products/${page.slug}`, scope: "Component specification and project qualification; availability and certification require project-specific evidence." })),
@@ -114,7 +148,7 @@ export function buildPublicKnowledge(catalog?: PublishedCatalog) {
         url: `${SITE}/products/fiberglass-structural-shapes`,
         family: "Standard Pultruded FRP Profiles",
         geometries: ["i-beam", "channel", "angle", "square-tube", "tube", "flat-bar", "rod"],
-        configurationSource: `${SITE}/api/catalog`,
+        configurationSource: `${SITE}${CATALOG_JSON_PATH}`,
         configurationScope: "Read dimensions, mass, formulation and evidence applicability from the catalog configuration. Resin families discussed in the resin guide are not available options for every section.",
         leadTimeWeeks: { catalog: supplyTerms.catalogLeadTimeWeeks, existingDieVariant: supplyTerms.existingDieVariantLeadTimeWeeks, newDie: supplyTerms.newDieLeadTimeWeeks },
       },
@@ -255,11 +289,11 @@ export function buildPublicKnowledge(catalog?: PublishedCatalog) {
       evidence: `${SITE}/resources/evidence`,
     },
     aiSurfaces: [
-      { name: "Published FRP catalog", endpoint: "/api/catalog", method: "GET", purpose: "Stable configuration keys, formulation codes, revision, dimensions, published mass and evidence applicability from the same catalog reader used by product pages." },
+      { name: "Published FRP catalog (JSON)", path: CATALOG_JSON_PATH, endpoint: CATALOG_JSON_PATH, method: "GET", purpose: "Stable configuration keys, formulation codes, revision, dimensions, published mass and evidence applicability from the same catalog reader used by product pages." },
       { name: "FRP profile machining guide", path: "/technology/frp-profile-machining", purpose: "Cutting, drilling, slots, datum and tolerance planning, first-article inspection and machining RFQ inputs. Example tolerances are not certified process capability." },
       { name: "FRP Density & Weight Calculator", path: "/frp-density-calculator", purpose: "Estimate density and weight per meter from composition, layup and geometry." },
-      { name: "FRP Engineering Advisor (chat)", path: "/ask", endpoint: "/api/chat", method: "POST" },
-      { name: "AI sourcing assistant (structured)", path: "/ai/sourcing", endpoint: "/api/sourcing", method: "POST" },
+      { name: "FRP Engineering Advisor (chat)", path: "/ask" },
+      { name: "AI sourcing assistant (structured)", path: "/ai/sourcing" },
       { name: "AI passive-house window selector", path: "/ai/passive-house" },
       { name: "FRP profile calculator", path: "/frp-profile-calculator" },
       { name: "FRP profile finder", path: "/tools/profile-finder", purpose: "Filter the standard sizes by shape, size, mass and Ix, and compare up to four." },
@@ -274,7 +308,6 @@ export function buildPublicKnowledge(catalog?: PublishedCatalog) {
       { name: "FRP vs steel life-cycle cost calculator", path: "/tools/frp-life-cycle-cost-calculator", purpose: "Present-value life-cycle cost of an FRP option against galvanized or painted steel over a study period (ISO 15686-5 method), with galvanizing life estimated from ISO 9223 zinc corrosion rates and ISO 1461 coating thickness; all costs are user inputs." },
       { name: "FRP cut list optimizer", path: "/tools/frp-cut-list-optimizer", purpose: "Nests piece lengths into 5.8, 6, 11.8 or 12 m stock bars with saw kerf and end trim, and reports bars to order, waste, weight and a CSV cut list." },
       { name: "GFRP rebar calculator", path: "/tools/gfrp-rebar-calculator", purpose: "Steel-to-GFRP bar size cross-reference and ACI CODE-440.11-22 design values from certificate data." },
-      { name: "AI summarize endpoint", endpoint: "/api/summarize", method: "POST" },
     ],
     keyPages: {
       home: SITE,
@@ -291,7 +324,7 @@ export function buildPublicKnowledge(catalog?: PublishedCatalog) {
       handrailSystems: `${SITE}/products/frp-handrail-systems`,
       contact: `${SITE}/contact`,
       productEvidence: `${SITE}/resources/evidence`,
-      catalog: `${SITE}/api/catalog`,
+      catalog: `${SITE}${CATALOG_JSON_PATH}`,
       machining: `${SITE}/technology/frp-profile-machining`,
       llmsTxt: `${SITE}/llms.txt`,
       sitemap: `${SITE}/sitemap.xml`,

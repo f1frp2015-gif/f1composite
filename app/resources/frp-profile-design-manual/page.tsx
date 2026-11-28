@@ -81,7 +81,7 @@ export default function DesignManualPage() {
         }}
         figure={
           <a href={DESIGN_MANUAL.file} className="mx-auto block max-w-[300px] overflow-hidden rounded-card border border-border-default bg-white shadow-card">
-            <Image src={cover} alt={coverAlt} width={900} height={1274} sizes="300px" priority className="h-auto w-full" />
+            <Image src={cover} alt={coverAlt} width={900} height={1274} sizes="300px" preload fetchPriority="high" className="h-auto w-full" />
           </a>
         }
         breadcrumbs={[

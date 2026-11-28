@@ -10,7 +10,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import InnerCTA from "@/components/sections/InnerCTA";
 import MachiningTolerancePlanner from "@/components/tools/MachiningTolerancePlanner";
 import { machiningGuide as guide, machiningOperations, machiningControlLevels, machiningSources, machiningFaqs } from "@/content/data/frpMachining";
-import { buildPageMetadata, absoluteUrl } from "@/lib/seo";
+import { buildPageMetadata, absoluteUrl, orgRef, websiteRef } from "@/lib/seo";
 import { citationMetaTags, type CitationInput } from "@/lib/citation";
 import ArticleCitationBlock from "@/components/sections/ArticleCitationBlock";
 import { buildRfqHref } from "@/lib/rfq";
@@ -41,7 +41,7 @@ const inspectionRows = [
 
 export default function FrpProfileMachiningPage() {
   return <>
-    <JsonLd data={{ "@context": "https://schema.org", "@type": "TechArticle", headline: guide.title, description: guide.description, url: absoluteUrl(guide.path), dateModified: guide.updated, author: { "@type": "Organization", name: "F1 Composite", url: absoluteUrl("/about") }, image: absoluteUrl(`${imageRoot}/machining-overview.svg`), about: ["FRP profile machining", "Fiberglass cutting and drilling", "Dimensional inspection"], citation: machiningSources.map(source => source.href) }} />
+    <JsonLd data={{ "@context": "https://schema.org", "@type": "TechArticle", "@id": `${absoluteUrl(guide.path)}#article`, headline: guide.title, description: guide.description, url: absoluteUrl(guide.path), mainEntityOfPage: absoluteUrl(guide.path), dateModified: guide.updated, isPartOf: websiteRef, author: orgRef, publisher: orgRef, image: absoluteUrl(`${imageRoot}/machining-overview.svg`), about: ["FRP profile machining", "Fiberglass cutting and drilling", "Dimensional inspection"], citation: machiningSources.map(source => source.href) }} />
     <PageHeader tag="Fabrication guide" title="FRP profile machining: from cut length to inspected part" description="Specify cutting, drilling, slots and CNC machining for pultruded fiberglass and GRP profiles. Define the features that control fit, then agree the process and inspection records for your part." updated={guide.updated}
       breadcrumbs={[{ label: "Home", href: "/" }, { label: "Technology", href: "/technology" }, { label: "FRP profile machining" }]}
       facts={[{ label: "Drawing", value: "Revision + datums" }, { label: "Precision", value: "Feature-specific limits" }, { label: "Release", value: "Agreed inspection" }]}

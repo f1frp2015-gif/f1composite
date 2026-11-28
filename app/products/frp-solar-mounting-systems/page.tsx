@@ -12,6 +12,7 @@ import { FAQList } from "@/components/ui/FAQ";
 import Figure from "@/components/ui/Figure";
 import { pvCertificates } from "@/content/data/pvCertificates";
 import { pvFrameReports } from "@/content/data/pvFrameEvidence";
+import { verificationForEvidence, verificationPath } from "@/content/data/reportVerification";
 import { formatLongDate } from "@/lib/dates";
 import { buildRfqHref } from "@/lib/rfq";
 import { buildPageMetadata, buildProductFamilyPageSchema } from "@/lib/seo";
@@ -330,6 +331,14 @@ export default function SolarMountingSystemsPage() {
                       Untouched Chinese original (PDF) <span aria-hidden>→</span>
                     </a>
                   ) : null}
+                  {(() => {
+                    const verification = verificationForEvidence(item.id);
+                    return verification ? (
+                      <Link href={verificationPath(verification.slug)} className="text-teal-text hover:underline">
+                        Verify {verification.issuerShort} {verification.reference} <span aria-hidden>→</span>
+                      </Link>
+                    ) : null;
+                  })()}
                 </div>
               </article>
             </li>

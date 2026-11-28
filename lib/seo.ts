@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { customerReviews } from "@/content/data/reviews";
 import { company, companyStatements } from "@/content/data/company";
+import { authorSlugByName, authorsBySlug } from "@/lib/authors";
 import { primaryImageObject } from "@/lib/imageSeo";
 
 /**
@@ -25,12 +26,49 @@ export const indexableRobots: NonNullable<Metadata["robots"]> = {
   },
 };
 
-const SITE_URL = "https://www.f1composite.com";
+export const SITE_URL = "https://www.f1composite.com";
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+
+/** Canonical JSON-LD reference to the single sitewide Organization node. */
+export const orgRef = { "@id": ORGANIZATION_ID } as const;
+
+/** Canonical JSON-LD reference to the single sitewide WebSite node. */
+export const websiteRef = { "@id": WEBSITE_ID } as const;
+
+/**
+ * Canonical JSON-LD Person reference tied to `/about/authors/<slug>#person`.
+ * Accepts a registered author slug or printed byline so every article, guide
+ * and product page merges into the same Person node as its ProfilePage.
+ */
+export function personRef(
+  slugOrName: string,
+  overrides?: { name?: string; jobTitle?: string; path?: string },
+) {
+  const pathSlug = overrides?.path?.match(/\/about\/authors\/([^/?#]+)/)?.[1];
+  const resolvedSlug = authorsBySlug[slugOrName]
+    ? slugOrName
+    : pathSlug ?? authorSlugByName(slugOrName);
+  const record = resolvedSlug ? authorsBySlug[resolvedSlug] : undefined;
+  const profilePath = overrides?.path ?? (record ? `/about/authors/${record.slug}` : undefined);
+  const profileUrl = profilePath ? absoluteUrl(profilePath) : undefined;
+  const name = overrides?.name ?? record?.name ?? slugOrName;
+  const jobTitle = overrides?.jobTitle ?? record?.jobTitle;
+
+  return {
+    "@type": "Person" as const,
+    ...(profileUrl ? { "@id": `${profileUrl}#person`, url: profileUrl } : {}),
+    name,
+    ...(record?.credentials === "Ph.D." ? { honorificSuffix: "Ph.D." } : {}),
+    ...(jobTitle ? { jobTitle } : {}),
+    worksFor: orgRef,
+  };
+}
 
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "@id": `${SITE_URL}/#organization`,
+  "@id": ORGANIZATION_ID,
   name: company.brand,
   alternateName: [...company.alternateNames],
   legalName: company.legalName,
@@ -238,7 +276,10 @@ export function buildProductFamilyPageSchema({
   imageCaption,
   category,
   material,
+  additionalProperty,
   productLine,
+  priceRange,
+  measurements,
   schemaType = "WebPage",
   datePublished,
   dateModified,
@@ -246,48 +287,95 @@ export function buildProductFamilyPageSchema({
   reviewedBy,
 }: ProductFamilyPageSchemaOptions) {
   const materials = Array.isArray(material) ? material : material ? [material] : [];
+  const pageUrl = absoluteUrl(path);
+  const productId = `${pageUrl}#product`;
+
+  const propertyValues: Array<Record<string, unknown>> = [
+    ...(productLine
+      ? [{ "@type": "PropertyValue", name: "Product line", value: productLine }]
+      : []),
+    ...(additionalProperty ?? []).map((prop) => ({
+      "@type": "PropertyValue",
+      name: prop.name,
+      value: prop.value,
+    })),
+    ...(measurements ?? []).map((measurement) => ({
+      "@type": "PropertyValue",
+      propertyID: measurement.propertyID,
+      name: measurement.propertyID,
+      value: measurement.value,
+      unitText: measurement.unitText,
+    })),
+    ...(priceRange
+      ? [
+          {
+            "@type": "PropertyValue",
+            propertyID: "indicativeFobPriceBand",
+            name: "Indicative FOB China planning price band (quote confirmed per drawing)",
+            minValue: Number(priceRange.lowPrice),
+            maxValue: Number(priceRange.highPrice),
+            unitText: priceRange.unitText ?? "USD per linear meter",
+            ...(priceRange.offerCount
+              ? {
+                  description: `Derived from ${priceRange.offerCount} published catalog configurations; not a binding retail offer.`,
+                }
+              : {}),
+          },
+        ]
+      : []),
+  ];
 
   // The site sells configurable B2B families and quote-only line items, not
-  // checkout-ready SKUs with stable public prices. Describe the page/topic and
-  // avoid Product/Offer rich-result claims that cannot be verified on-page.
+  // checkout-ready retail SKUs. Emit the page wrapper alongside a canonical
+  // Product mainEntity carrying verified technical properties without
+  // fabricating retail Offer prices.
+  const productEntity: Record<string, unknown> = {
+    "@type": "Product",
+    "@id": productId,
+    name,
+    description,
+    url: pageUrl,
+    image: primaryImageObject({ src: image, alt: imageAlt ?? name, caption: imageCaption, pagePath: path }),
+    category,
+    brand: orgRef,
+    manufacturer: orgRef,
+    ...(productLine && { model: productLine, alternateName: productLine }),
+    ...(materials.length > 0 && {
+      material: materials.length === 1 ? materials[0] : materials,
+    }),
+    ...(propertyValues.length > 0 && { additionalProperty: propertyValues }),
+  };
+
   return {
     "@context": "https://schema.org",
     "@type": schemaType,
-    "@id": `${absoluteUrl(path)}#webpage`,
+    "@id": `${pageUrl}#webpage`,
     name,
     description,
-    url: absoluteUrl(path),
+    url: pageUrl,
     // Full ImageObject (contentUrl, caption, licensing for the group's own
     // photos) so Google Images ties the lead picture to this page.
     primaryImageOfPage: primaryImageObject({ src: image, alt: imageAlt ?? name, caption: imageCaption, pagePath: path }),
-    isPartOf: { "@id": `${SITE_URL}/#website` },
-    about: {
-      "@type": "Thing",
-      name,
-      description,
-      ...(productLine && { alternateName: productLine }),
-    },
-    provider: { "@id": `${SITE_URL}/#organization` },
-    publisher: { "@id": `${SITE_URL}/#organization` },
+    isPartOf: websiteRef,
+    mainEntity: productEntity,
+    about: { "@id": productId },
+    provider: orgRef,
+    publisher: orgRef,
     ...(datePublished && { datePublished }),
     ...(dateModified && { dateModified, lastReviewed: dateModified }),
     ...(author && {
-      author: {
-        "@type": "Person",
+      author: personRef(author.name, {
         name: author.name,
-        ...(author.jobTitle && { jobTitle: author.jobTitle }),
-        ...(author.path && { url: absoluteUrl(author.path) }),
-        worksFor: { "@id": `${SITE_URL}/#organization` },
-      },
+        jobTitle: author.jobTitle,
+        path: author.path,
+      }),
     }),
     ...(reviewedBy && {
-      reviewedBy: {
-        "@type": "Person",
+      reviewedBy: personRef(reviewedBy.name, {
         name: reviewedBy.name,
-        ...(reviewedBy.jobTitle && { jobTitle: reviewedBy.jobTitle }),
-        ...(reviewedBy.path && { url: absoluteUrl(reviewedBy.path) }),
-        worksFor: { "@id": `${SITE_URL}/#organization` },
-      },
+        jobTitle: reviewedBy.jobTitle,
+        path: reviewedBy.path,
+      }),
     }),
     keywords: [category, productLine, ...materials].filter(Boolean).join(", "),
   };

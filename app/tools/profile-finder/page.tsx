@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
 import PageSection from "@/components/layout/PageSection";
@@ -7,10 +8,16 @@ import RelatedLinks from "@/components/sections/RelatedLinks";
 import InnerCTA from "@/components/sections/InnerCTA";
 import JsonLd from "@/components/seo/JsonLd";
 import ProfileFinder from "@/components/tools/ProfileFinder";
+import ProfileFinderClient from "./ProfileFinderClient";
 import { finderRows } from "@/lib/profileFinder";
 import { getPublishedCatalog } from "@/lib/catalog/published";
 import { absoluteUrl, buildPageMetadata } from "@/lib/seo";
 import { pageDates } from "@/content/data/pageDates";
+
+// Catalog is DB-backed with static seed fallback; revalidate hourly so the bare
+// route stays CDN-cached while parameterized filter URLs receive HTTP
+// `X-Robots-Tag: noindex, follow` from next.config.ts headers().
+export const revalidate = 3600;
 
 const updatedAt = pageDates["/tools/profile-finder"];
 
@@ -19,27 +26,14 @@ const pageTitle = "FRP Profile Finder — Compare Standard Sizes";
 const pageDescription =
   "Filter F1 Composite's standard pultruded FRP profiles by shape, depth, mass and stiffness, compare up to four sizes and send them for one quotation.";
 
-const STATE_KEYS = ["shape", "dmin", "dmax", "kg", "ix", "sort", "cmp"];
-type Query = Record<string, string | string[] | undefined>;
-function initialQuery(query: Query): string {
-  const params = new URLSearchParams();
-  for (const key of STATE_KEYS) {
-    const value = query[key];
-    if (typeof value === "string" && value) params.set(key, value.slice(0, 400));
-  }
-  return params.toString();
-}
+export const metadata: Metadata = buildPageMetadata({
+  title: pageTitle,
+  description: pageDescription,
+  path: pagePath,
+});
 
-export async function generateMetadata({ searchParams }: { searchParams: Promise<Query> }): Promise<Metadata> {
-  const hasState = Boolean(initialQuery(await searchParams));
-  return {
-    ...buildPageMetadata({ title: pageTitle, description: pageDescription, path: pagePath }),
-    ...(hasState ? { robots: { index: false, follow: true } } : {}),
-  };
-}
-
-export default async function ProfileFinderPage({ searchParams }: { searchParams: Promise<Query> }) {
-  const [catalog, query] = await Promise.all([getPublishedCatalog(), searchParams]);
+export default async function ProfileFinderPage() {
+  const catalog = await getPublishedCatalog();
   const rows = finderRows(catalog.profiles);
   const masses = rows.map((row) => row.mass).filter((mass): mass is number => mass != null);
   const format = (value: number) => value.toLocaleString("en-US", { maximumFractionDigits: 2 });
@@ -75,7 +69,9 @@ export default async function ProfileFinderPage({ searchParams }: { searchParams
       />
 
       <ToolSection label="FRP profile finder">
-        <ProfileFinder rows={rows} initialSearch={initialQuery(query)} />
+        <Suspense fallback={<ProfileFinder rows={rows} />}>
+          <ProfileFinderClient rows={rows} />
+        </Suspense>
       </ToolSection>
 
       <PageSection id="notes" title="Reading the table" tone="muted">

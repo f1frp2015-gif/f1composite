@@ -6,15 +6,24 @@ import { company, companyStatements, supplyTerms } from "@/content/data/company"
 import { pageDates } from "@/content/data/pageDates";
 import { taxonomyRevision } from "@/content/data/productTaxonomy";
 import { seoQueryTargets, type SeoQueryTarget } from "@/content/data/seoQueryTargets";
+import { CATALOG_JSON_PATH, DATASET_FILES } from "@/lib/datasetFiles";
+import { DESIGN_MANUAL } from "@/content/data/designManual";
+import { GRATING_MANUAL } from "@/content/data/gratingManual";
 
 const SITE = "https://www.f1composite.com";
 
 /** Last change to this brief's own sections. Bump it when the layout or the rules below change. */
-const BRIEF_SECTIONS_REVISED = "2026-11-11";
+const BRIEF_SECTIONS_REVISED = "2026-11-28";
 
 /** The published revision: the latest of the brief's own date and the dated records it is built from. */
 function briefRevision(): string {
-  return [BRIEF_SECTIONS_REVISED, evidenceRevision, taxonomyRevision, ...Object.values(pageDates)].sort().at(-1)!;
+  return [
+    BRIEF_SECTIONS_REVISED,
+    evidenceRevision,
+    taxonomyRevision,
+    ...DATASET_FILES.map((file) => file.dateModified),
+    ...Object.values(pageDates),
+  ].sort().at(-1)!;
 }
 
 const CITATION_GROUPS: { label: string; intents: SeoQueryTarget["intent"][] }[] = [
@@ -57,6 +66,7 @@ const KEY_PAGE_LABELS: Record<string, string> = {
   handrailSystems: "Handrail systems",
   contact: "Contact",
   productEvidence: "Product evidence and reports",
+  catalog: "Published catalog JSON",
 };
 
 /** Key company facts shared by the /llms.txt index and the /llms-full.txt brief. */
@@ -69,6 +79,81 @@ function keyFacts({ withRelationship = true } = {}): string {
     `- Contact: ${company.contact.email}, ${company.contact.phone}; inquiries answered within ${supplyTerms.responseTime}`,
     `- Certificates: ${companyStatements.certificates}`,
     `- Name: ${companyStatements.disambiguation}`,
+  ].join("\n");
+}
+
+function formatFieldLabel(key: string): string {
+  return key
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/_/g, " ")
+    .replace(/^./, (char) => char.toUpperCase());
+}
+
+/** Render a nested record as structured Markdown bullets instead of inline JSON. */
+function formatValueLines(value: unknown, indent = "  "): string[] {
+  if (value == null) return [];
+  if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
+    return [`${indent}- ${String(value)}`];
+  }
+  if (Array.isArray(value)) {
+    if (value.every((entry) => typeof entry === "string" || typeof entry === "number" || typeof entry === "boolean")) {
+      return [`${indent}- ${value.join(", ")}`];
+    }
+    return value.flatMap((entry) => {
+      if (entry && typeof entry === "object" && !Array.isArray(entry)) {
+        const record = entry as Record<string, unknown>;
+        const summary = [record.name, record.reference, record.title, record.url]
+          .filter((part): part is string => typeof part === "string" && part.length > 0)
+          .join(": ");
+        const details = Object.entries(record)
+          .filter(([field]) => !["id", "name", "reference", "title", "url"].includes(field))
+          .flatMap(([field, fieldVal]) => formatEntry(field, fieldVal, `${indent}  `));
+        return summary ? [`${indent}- ${summary}`, ...details] : details;
+      }
+      return formatValueLines(entry, indent);
+    });
+  }
+  if (typeof value === "object") {
+    return Object.entries(value as Record<string, unknown>).flatMap(([field, fieldVal]) =>
+      formatEntry(field, fieldVal, indent),
+    );
+  }
+  return [];
+}
+
+function formatEntry(key: string, value: unknown, indent: string): string[] {
+  if (value == null) return [];
+  const label = formatFieldLabel(key);
+  if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
+    return [`${indent}- ${label}: ${String(value)}`];
+  }
+  if (Array.isArray(value)) {
+    if (value.length === 0) return [];
+    if (value.every((entry) => typeof entry === "string" || typeof entry === "number" || typeof entry === "boolean")) {
+      return [`${indent}- ${label}: ${value.join(", ")}`];
+    }
+    return [`${indent}- ${label}:`, ...formatValueLines(value, `${indent}  `)];
+  }
+  if (typeof value === "object") {
+    const nested = formatValueLines(value, `${indent}  `);
+    return nested.length ? [`${indent}- ${label}:`, ...nested] : [];
+  }
+  return [];
+}
+
+function datasetLinksMarkdown(): string {
+  return [
+    ...DATASET_FILES.map(
+      (file) => `- [${file.name} (CSV)](${SITE}${file.path}) · [table page](${SITE}${file.pagePath}): ${file.description}`,
+    ),
+    `- [Published FRP profile catalog (JSON)](${SITE}${CATALOG_JSON_PATH}): Nominal published sections, formulation codes, dimensions, mass and evidence applicability.`,
+  ].join("\n");
+}
+
+function manualLinksMarkdown(): string {
+  return [
+    `- [${DESIGN_MANUAL.title} (${DESIGN_MANUAL.code} Rev. ${DESIGN_MANUAL.revision}, ${DESIGN_MANUAL.pages} pages, PDF)](${SITE}${DESIGN_MANUAL.file}) · [manual overview](${SITE}/resources/frp-profile-design-manual): ${DESIGN_MANUAL.subtitle}.`,
+    `- [${GRATING_MANUAL.title} (${GRATING_MANUAL.code} Rev. ${GRATING_MANUAL.revision}, ${GRATING_MANUAL.pages} pages, PDF)](${SITE}${GRATING_MANUAL.file}) · [grating hub](${SITE}/products/grating): ${GRATING_MANUAL.subtitle}.`,
   ].join("\n");
 }
 
@@ -131,6 +216,12 @@ ${applications}
 ${tools}
 Tool results are preliminary engineering screens, not an approval or a quotation.
 
+## Machine-readable datasets (CSV and JSON)
+${datasetLinksMarkdown()}
+
+## Product and design manuals (PDF)
+${manualLinksMarkdown()}
+
 ## Test reports and certificates
 ${evidence}
 - [Evidence index with scope notes](${SITE}/resources/evidence)
@@ -148,7 +239,26 @@ ${pages}
 export function buildLlmsContent(): string {
   const knowledge = buildPublicKnowledge();
   const products = productCategories.map((item) => `- ${item.title}: ${item.description} ${SITE}${item.href}`).join("\n");
-  const families = knowledge.productFamilies.map((item) => `- ${item.family}: ${item.url}\n  Specification: ${JSON.stringify(item)}`).join("\n");
+  const families = knowledge.productFamilies
+    .map((item) => {
+      const { id, family, url, ...details } = item as Record<string, unknown>;
+      void id;
+      const lines = Object.entries(details).flatMap(([field, fieldVal]) => formatEntry(field, fieldVal, "  "));
+      return [`### ${String(family)}`, `- URL: ${String(url)}`, ...lines].join("\n");
+    })
+    .join("\n\n");
+  const rebarLines = [
+    `- URL: ${knowledge.rebarPurchasing.url}`,
+    `- Revision: ${knowledge.rebarPurchasing.revision}`,
+    `- Description: ${knowledge.rebarPurchasing.description}`,
+    `- Nominal diameters (mm): ${knowledge.rebarPurchasing.diameters.join(", ")}`,
+    `- Size basis: ${knowledge.rebarPurchasing.sizeBasis}`,
+    "- Supply forms:",
+    ...knowledge.rebarPurchasing.forms.flatMap((form) => [
+      `  - ${form.name}: ${form.description}`,
+      `    - Inquiry inputs: ${Array.isArray(form.inquiryInputs) ? form.inquiryInputs.join("; ") : String(form.inquiryInputs)}`,
+    ]),
+  ].join("\n");
   const evidence = engineeringEvidence.map((item) => {
     const verification = verificationForEvidence(item.id);
     const holder = verification ? ` ${verification.holderRole}: ${verification.holder}. Verify: ${SITE}${verificationPath(verification.slug)}` : "";
@@ -174,7 +284,7 @@ ${citationRules()}
 ${knowledge.commercialProductFamilies.map(family => `- ${family.name}: ${family.description} ${family.url}\n${family.products.map(product => `  - ${product.name}: ${product.url}`).join("\n")}`).join("\n")}
 
 ## Concrete reinforcement
-${JSON.stringify(knowledge.rebarPurchasing)}
+${rebarLines}
 
 ## Window purchasing routes
 ${knowledge.windowPurchasingRoutes.map(page => `- ${page.name}: ${page.url}\n  ${page.description}\n  Buyer: ${page.buyer}\n  Supply: ${page.supply}`).join("\n")}
@@ -184,6 +294,12 @@ ${products}
 
 ## Product specification references
 ${families}
+
+## Machine-readable datasets (CSV and JSON)
+${datasetLinksMarkdown()}
+
+## Product and design manuals (PDF)
+${manualLinksMarkdown()}
 
 ## Commercial and engineering boundaries
 ${Object.values(commercialFacts).map((value) => `- ${value}`).join("\n")}

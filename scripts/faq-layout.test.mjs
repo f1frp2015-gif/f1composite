@@ -43,9 +43,10 @@ test("every reusable FAQ surface is one column on mobile and two columns from md
 });
 
 test("the standalone FRP meaning FAQ uses the same structured disclosure UI", async () => {
-  const [posts, blogPage] = await Promise.all([
+  const [posts, blogPage, summarizeRoute] = await Promise.all([
     readSource("content/data/blogPosts.ts"),
     readSource("app/resources/blog/[slug]/page.tsx"),
+    readSource("app/api/summarize/route.ts"),
   ]);
   const frpMeaningStart = posts.indexOf('slug: "frp-meaning"');
   const nextPostStart = posts.indexOf("\n  {\n    slug:", frpMeaningStart + 1);
@@ -81,5 +82,6 @@ test("the standalone FRP meaning FAQ uses the same structured disclosure UI", as
   assert.match(blogPage, /<FAQ/);
   assert.match(blogPage, /renderInlineMarkdown\(item\.answer/);
   assert.match(blogPage, /post\.faq\.items\.map/);
-  assert.match(blogPage, /content=\{summarizerContent\}/);
+  assert.match(blogPage, /<ArticleSummarizer\s+slug=\{slug\}\s+title=\{post\.title\}/);
+  assert.match(summarizeRoute, /post\.faq\.items\.map/);
 });

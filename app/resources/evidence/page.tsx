@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
 import PageNav from "@/components/layout/PageNav";
@@ -6,42 +7,69 @@ import PageSection from "@/components/layout/PageSection";
 import InnerCTA from "@/components/sections/InnerCTA";
 import RelatedLinks from "@/components/sections/RelatedLinks";
 import EvidenceExplorer from "@/components/downloads/EvidenceExplorer";
+import {
+  EvidenceExplorerWithParams,
+  EvidenceSelectionSection,
+  type CompactCatalog,
+} from "@/components/downloads/EvidenceClientView";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildPageMetadata, absoluteUrl } from "@/lib/seo";
 import { formatLongDate } from "@/lib/dates";
 import { commercialFacts, engineeringEvidence, evidenceRevision, reportedResults } from "@/content/data/engineeringEvidence";
 import { e40Reports } from "@/content/data/e40Evidence";
-import { parseCatalogEvidenceTarget } from "@/content/data/evidenceApplicability";
-import ConfigurationReview from "@/components/downloads/ConfigurationReview";
 import { getPublishedCatalog } from "@/lib/catalog/published";
-import { firstArticleTemplatePath, resolveProcurementSelection } from "@/lib/catalog/procurement";
+import { firstArticleTemplatePath } from "@/lib/catalog/procurement";
 
-type EvidencePageProps = { searchParams: Promise<Record<string, string | string[] | undefined>> };
-const baseMetadata = buildPageMetadata({ title: "FRP Test Reports & Product Evidence", description: "Original FRP test reports and certificates with scope notes: SGS modulus and UL 94 tests, a PHI window certificate, Intertek AS 2047 and TÜV PV frame reports.", path: "/resources/evidence" });
+// Revalidate hourly so the bare /resources/evidence route is statically
+// prerendered and CDN-cached. Query-parameterized configuration review URLs
+// receive HTTP `X-Robots-Tag: noindex, follow` from next.config.ts headers().
+export const revalidate = 3600;
 
-export async function generateMetadata({ searchParams }: EvidencePageProps): Promise<Metadata> {
-  const params = await searchParams;
-  return { ...baseMetadata, ...(Object.keys(params).some((key) => ["category", "profile", "section", "formulation", "revision"].includes(key)) ? { robots: { index: false, follow: true } } : {}) };
-}
+export const metadata: Metadata = buildPageMetadata({
+  title: "FRP Test Reports & Product Evidence",
+  description:
+    "Original FRP test reports and certificates with scope notes: SGS modulus and UL 94 tests, a PHI window certificate, Intertek AS 2047 and TÜV PV frame reports.",
+  path: "/resources/evidence",
+});
 
 const summary = `F1 Composite publishes ${engineeringEvidence.length} documents: SGS full-section modulus tests of ${e40Reports.map((report) => report.average).join(" and ")} GPa, a Passive House Institute window certificate at Uw 0.78 W/(m²·K), Intertek AS 2047 window and door reports, TÜV Rheinland and CPVT PV frame reports and an SGS UL 94 V-0 material test. Each result applies only to the item named in the document.`;
 
-export default async function EvidencePage({ searchParams }: EvidencePageProps) {
-  const params = await searchParams;
+const baseNavItems = [
+  { id: "reported-results", label: "Reported results" },
+  { id: "documents", label: "All documents" },
+  { id: "use-evidence", label: "Use a result correctly" },
+];
+
+export default async function EvidencePage() {
   const catalog = await getPublishedCatalog();
-  const hasSelection = ["category", "profile", "section", "formulation", "revision"].some((key) => key in params);
-  const selection = hasSelection ? resolveProcurementSelection(catalog, params) : null;
-  const parsedTarget = parseCatalogEvidenceTarget(params);
-  const category = parsedTarget?.categorySlug ?? "";
-  const target = selection?.status === "selected"
-    ? { categorySlug: category, sectionId: selection.configuration.sectionId, formulationCode: selection.configuration.formulationCode }
-    : parsedTarget ? { categorySlug: category, sectionId: null, formulationCode: null } : null;
+  const compactCatalog: CompactCatalog = {
+    revision: catalog.revision,
+    categories: catalog.categories,
+    formulations: catalog.formulations,
+    profiles: catalog.profiles.map((profile) => ({
+      id: profile.product.id,
+      model: profile.product.model,
+      name: profile.product.name,
+      categoryId: profile.category?.id ?? null,
+      formulationId: profile.formulation?.id ?? null,
+      geometry: profile.product.geometry,
+      weightPerM: profile.product.weight_per_m,
+      standards: profile.product.standards,
+      tolerances: profile.product.tolerances,
+      sort: profile.product.sort,
+      source: profile.source,
+      slug: profile.slug,
+      catalogKey: profile.catalogKey,
+      sectionId: profile.sectionId,
+    })),
+  };
   const asOf = new Date().toISOString().slice(0, 10);
   return <>
     <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: "FRP product evidence", url: absoluteUrl("/resources/evidence"), dateModified: evidenceRevision, hasPart: engineeringEvidence.map((item) => ({ "@type": "DigitalDocument", name: item.title, url: absoluteUrl(item.file), description: item.scope })) }} />
     <PageHeader tag="Engineering evidence" title="Find the document that matches your product" description={summary} breadcrumbs={[{ label: "Home", href: "/" }, { label: "Resources", href: "/resources" }, { label: "Product evidence" }]} updated={evidenceRevision} />
-    <PageNav items={[...(selection ? [{ id: "configuration", label: "Selected configuration" }] : []), { id: "reported-results", label: "Reported results" }, { id: "documents", label: "All documents" }, { id: "use-evidence", label: "Use a result correctly" }]} />
-    {selection && <ConfigurationReview selection={selection} catalog={catalog} category={category} />}
+    <Suspense fallback={<PageNav items={baseNavItems} />}>
+      <EvidenceSelectionSection compactCatalog={compactCatalog} />
+    </Suspense>
     <PageSection id="reported-results" title="Reported results at a glance" count={`${reportedResults.length} reports`} tone="white" intro="One row per test report or certificate, as printed in the original. A result covers the tested specimen or stated configuration only. It is not a design allowable or a certification of other products.">
       <div className="relative overflow-x-auto rounded-card border border-border-default bg-white">
         <table className="w-full min-w-[860px] border-collapse text-left text-f14">
@@ -59,7 +87,9 @@ export default async function EvidencePage({ searchParams }: EvidencePageProps) 
       <p className="mt-[12px] max-w-[860px] text-f14 leading-golden text-t3">Intertek and TÜV Rheinland rows give the conclusion printed in each report, because both laboratories restrict partial reproduction. Open the complete report for the measured values. Data sheets and the window catalog are listed below but not tabulated.</p>
     </PageSection>
     <PageSection id="documents" title="All documents" count={`${engineeringEvidence.length} documents`} tone="muted" intro={<>{commercialFacts.compliance} The original document controls its holder, issue date, validity and scope. Each test report and certificate has a verification page naming its holder, the issuer&apos;s own check and the SHA-256 of the published file. For material or batch-specific records, <Link href="/contact?source=evidence-request&inquiry_type=technical" className="font-semibold text-teal-text underline underline-offset-4">request the applicable evidence</Link>.</>}>
-      <EvidenceExplorer target={target} configuration={selection?.status === "selected" ? selection.configuration : undefined} asOf={asOf} />
+      <Suspense fallback={<EvidenceExplorer target={null} asOf={asOf} />}>
+        <EvidenceExplorerWithParams compactCatalog={compactCatalog} asOf={asOf} />
+      </Suspense>
     </PageSection>
     <PageSection id="use-evidence" title="Keep the result with its scope" tone="white" intro="When specifying, comparing or quoting a result, keep the tested item and its conditions beside the number.">
       <ol className="grid list-decimal gap-[16px] pl-[22px] text-f16 leading-golden text-t2 md:grid-cols-2">

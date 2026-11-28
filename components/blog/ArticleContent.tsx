@@ -87,7 +87,9 @@ export default function ArticleContent({ blocks }: { blocks: ArticleBlock[] }) {
     if (block.type === "video") {
       return (
         <figure key={index} className="my-[24px] overflow-hidden rounded-card border border-border-default bg-black">
-          <video src={block.src} controls playsInline preload="metadata" className="w-full" />
+          <div className="relative aspect-video bg-black">
+            <video src={block.src} controls playsInline preload="none" className="h-full w-full object-contain" />
+          </div>
           {block.caption ? <figcaption className="border-t border-border-default bg-white px-[14px] py-[10px] text-f14 leading-golden text-t2">{block.caption}</figcaption> : null}
         </figure>
       );

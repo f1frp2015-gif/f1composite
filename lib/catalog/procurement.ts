@@ -2,7 +2,7 @@ import { engineeringEvidence } from "@/content/data/engineeringEvidence";
 import { CAD_SLUGS } from "@/lib/cadManifest";
 import { matchesStandardGeometry } from "./drawingGeometry";
 import { catalogEvidenceHref, catalogRfqContext, type CatalogConfiguration } from "./identity";
-import { configurationFor, type PublishedCatalog, type PublishedProfile } from "./published";
+import { configurationFor, type PublishedCatalog, type PublishedProfile } from "./configuration";
 
 export const firstArticleTemplatePath = "/downloads/frp-first-article-inspection-template.csv";
 export const procurementRevision = "profile-procurement-v1";

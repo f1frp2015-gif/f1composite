@@ -8,7 +8,7 @@ import RelatedLinks from "@/components/sections/RelatedLinks";
 import { FAQList } from "@/components/ui/FAQ";
 import JsonLd from "@/components/seo/JsonLd";
 import { getSeoQueryTarget } from "@/content/data/seoQueryTargets";
-import { buildPageMetadata, absoluteUrl } from "@/lib/seo";
+import { buildPageMetadata, absoluteUrl, orgRef, websiteRef } from "@/lib/seo";
 import { company, supplyTerms, weeks } from "@/content/data/company";
 
 const pagePath = "/technology/china-alternative-to-strongwell-fiberline-exel";
@@ -82,24 +82,24 @@ const faqItems = [
 ];
 
 export default function ChinaAlternativePage() {
-  const breadcrumbSchema = {
+  const articleSchema = {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
-      { "@type": "ListItem", position: 2, name: "Technology", item: absoluteUrl("/technology") },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: "China Alternative to Strongwell, Fiberline & Exel",
-        item: absoluteUrl(pagePath),
-      },
-    ],
+    "@type": "TechArticle",
+    "@id": `${absoluteUrl(pagePath)}#article`,
+    headline: seoTarget.title,
+    description: seoTarget.description,
+    url: absoluteUrl(pagePath),
+    mainEntityOfPage: absoluteUrl(pagePath),
+    inLanguage: "en",
+    isPartOf: websiteRef,
+    author: orgRef,
+    publisher: orgRef,
+    about: ["Pultruded FRP profiles", "EN 13706", "ASTM D3917", "F1-STRUX"],
   };
 
   return (
     <>
-      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={articleSchema} />
       <PageHeader
         tag="Comparison · F1-STRUX"
         title="China alternative to Strongwell, Fiberline, Creative Pultrusions & Exel"

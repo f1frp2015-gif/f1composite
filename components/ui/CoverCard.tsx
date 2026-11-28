@@ -47,6 +47,7 @@ export default function CoverCard({
   clampText?: boolean;
   sizes?: string;
 }) {
+  const isLead = priority;
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-card border border-border-default bg-white transition-[border-color,box-shadow] duration-200 hover:border-teal-border hover:shadow-card">
       <Link href={href} className="flex flex-1 flex-col">
@@ -56,7 +57,8 @@ export default function CoverCard({
             alt={cover.alt}
             fill
             sizes={sizes}
-            preload={priority}
+            preload={isLead}
+            fetchPriority={isLead ? "high" : undefined}
             className={`${cover.fit === "contain" ? "object-contain p-[16px]" : "object-cover"} transition-transform duration-500 group-hover:scale-[1.02]`}
             style={cover.position ? { objectPosition: cover.position } : undefined}
           />

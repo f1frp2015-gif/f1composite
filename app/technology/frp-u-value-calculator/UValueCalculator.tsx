@@ -100,7 +100,7 @@ function CalculationModel({
 
   return (
     <div className="mt-[48px]">
-      <h3 className="text-f24 font-bold text-t1">How this U-value is built</h3>
+      <h2 className="text-f24 font-bold text-t1">How this U-value is built</h2>
       <p className="mt-[8px] text-f14 leading-golden text-t2">
         The whole-window U-value is an <strong>area-weighted average</strong> of three parallel
         heat-loss paths — through the glass, through the frame, and the extra leak at the glass
@@ -110,9 +110,9 @@ function CalculationModel({
       <div className="mt-[20px] grid gap-[20px] lg:grid-cols-[minmax(0,360px)_1fr]">
         {/* ── 1. Scaled window diagram ── */}
         <div className="rounded-card border border-border-default bg-bg2 p-[20px]">
-          <h4 className="font-mono text-f12 uppercase tracking-[0.06em] text-t3 mb-[12px]">
+          <h3 className="font-mono text-f12 uppercase tracking-[0.06em] text-t3 mb-[12px]">
             1 · Window geometry
-          </h4>
+          </h3>
           <div className="flex justify-center">
             <svg
               width="100%"
@@ -193,9 +193,9 @@ function CalculationModel({
         <div className="space-y-[20px]">
           {/* Heat-loss channels */}
           <div className="rounded-card border border-border-default bg-bg2 p-[20px]">
-            <h4 className="font-mono text-f12 uppercase tracking-[0.06em] text-t3 mb-[4px]">
+            <h3 className="font-mono text-f12 uppercase tracking-[0.06em] text-t3 mb-[4px]">
               2 · Where the heat escapes
-            </h4>
+            </h3>
             <p className="mb-[12px] text-f12 text-t3">
               Each path’s loss coefficient (W/K) = area (or length) × its U (or Ψ) value. Together
               they make the total window loss <strong>L = {fmt(result.L)} W/K</strong>.
@@ -232,9 +232,9 @@ function CalculationModel({
 
           {/* Formula assembly */}
           <div className="rounded-card border border-teal-border bg-teal-bg p-[20px]">
-            <h4 className="font-mono text-f12 uppercase tracking-[0.06em] text-t3 mb-[12px]">
+            <h3 className="font-mono text-f12 uppercase tracking-[0.06em] text-t3 mb-[12px]">
               3 · The formula, with your numbers
-            </h4>
+            </h3>
             {/* Each bracket stays whole; a narrow screen breaks the line at the division. */}
             <div className="space-y-[8px] font-mono text-f12 leading-relaxed text-t1 sm:text-f14">
               <p className="text-t3">
@@ -609,9 +609,9 @@ export default function UValueCalculator() {
 
                 {/* Breakdown */}
                 <div className="rounded-card border border-border-default bg-bg2 p-[20px]">
-                  <h4 className="font-mono text-f12 uppercase tracking-[0.06em] text-t3 mb-[12px]">
+                  <h2 className="font-mono text-f12 uppercase tracking-[0.06em] text-t3 mb-[12px]">
                     Breakdown
-                  </h4>
+                  </h2>
                   <dl className="space-y-[8px] text-f14">
                     <div className="flex justify-between">
                       <dt className="text-t3">Glass area (A<sub>g</sub>)</dt>
@@ -711,9 +711,9 @@ export default function UValueCalculator() {
               {/* Comparison — vs aluminum baseline */}
               {baseline && improvement > 0 && (
                 <div className="rounded-card border border-teal-border bg-teal-bg p-[20px]">
-                  <h4 className="font-mono text-f12 uppercase tracking-[0.06em] text-t3 mb-[8px]">
+                  <h2 className="font-mono text-f12 uppercase tracking-[0.06em] text-t3 mb-[8px]">
                     vs aluminum (no break)
-                  </h4>
+                  </h2>
                   <p className="text-f14 text-t2">
                     <strong className="text-teal">{improvement}% better</strong> thermal
                     performance compared to an aluminum frame without thermal break
@@ -724,9 +724,9 @@ export default function UValueCalculator() {
 
               {/* Numeric target comparison; method/certification caveats are explicit. */}
               <div className="rounded-card border border-border-default bg-bg2 p-[20px]">
-                <h4 className="font-mono text-f12 uppercase tracking-[0.06em] text-t3 mb-[8px]">
+                <h2 className="font-mono text-f12 uppercase tracking-[0.06em] text-t3 mb-[8px]">
                   Numeric target comparison, not compliance
-                </h4>
+                </h2>
                 <div className="grid gap-x-[20px] gap-y-[6px] text-f12 sm:grid-cols-2 lg:grid-cols-1">
                   {TARGET_COMPARISON.map((t) => (
                     <div key={`${t.region}-${t.label}`} className="flex items-center justify-between gap-[4px]">

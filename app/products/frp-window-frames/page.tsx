@@ -118,6 +118,11 @@ export default function FenestrationSystemsPage() {
 
     <PageSection id="evidence" title="Match the evidence to the proposed assembly" tone="muted" intro="A certificate or report covers the configuration that was tested. Check each document against the series, size, glass and hardware you are buying.">
       <WindowEvidenceCards />
+      <p className="mt-[20px] flex flex-wrap gap-x-[20px] gap-y-[8px] text-f14">
+        <Link href="/resources/evidence/phi-2491wi03" className="font-semibold text-teal-text underline underline-offset-4 hover:text-teal">Verify PHI certificate 2491wi03 (90 Series)</Link>
+        <Link href="/resources/evidence/intertek-240821010shf-001" className="font-semibold text-teal-text underline underline-offset-4 hover:text-teal">Verify Intertek AS 2047 report 240821010SHF-001 (80 Series window)</Link>
+        <Link href="/resources/evidence/intertek-240821010shf-002" className="font-semibold text-teal-text underline underline-offset-4 hover:text-teal">Verify Intertek AS 2047 report 240821010SHF-002 (140 Series door)</Link>
+      </p>
       <h3 className="mt-[40px] text-f20 font-bold text-t1">Catalog and RFQ templates</h3>
       <ul className="mt-[16px] grid grid-cols-1 gap-[12px] md:grid-cols-2">
         {documents.map((document) => <li key={document.file}><DocumentCard card={libraryCard(document)} compact /></li>)}

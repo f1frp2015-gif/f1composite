@@ -8,7 +8,7 @@ import RelatedLinks from "@/components/sections/RelatedLinks";
 import { FAQList } from "@/components/ui/FAQ";
 import JsonLd from "@/components/seo/JsonLd";
 import { authorsBySlug, reviewerCredit } from "@/lib/authors";
-import { buildPageMetadata, absoluteUrl } from "@/lib/seo";
+import { buildPageMetadata, absoluteUrl, orgRef, personRef, websiteRef } from "@/lib/seo";
 import { citationMetaTags, type CitationInput } from "@/lib/citation";
 import ArticleCitationBlock from "@/components/sections/ArticleCitationBlock";
 
@@ -133,15 +133,18 @@ export default function DdpTariffHsCodeGuidePage() {
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "TechArticle",
+    "@id": `${absoluteUrl(pagePath)}#article`,
     headline: pageTitle,
     description: pageDescription,
     url: absoluteUrl(pagePath),
+    mainEntityOfPage: absoluteUrl(pagePath),
     image: absoluteUrl(`${pagePath}/opengraph-image`),
     datePublished: publishedAt,
     dateModified: updatedAt,
-    author: { "@type": "Person", name: authorName },
-    editor: { "@type": "Person", name: reviewedBy },
-    publisher: { "@id": "https://www.f1composite.com/#organization" },
+    isPartOf: websiteRef,
+    author: personRef(authorName),
+    editor: personRef(reviewedBy),
+    publisher: orgRef,
     about: [
       { "@type": "Thing", name: "Incoterms" },
       { "@type": "Thing", name: "HS / HTSUS tariff classification" },

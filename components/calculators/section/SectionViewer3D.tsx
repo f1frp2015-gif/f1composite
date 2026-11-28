@@ -37,7 +37,7 @@ function mulberry32(seed: number) {
   };
 }
 
-function streakTexture(kind: "brushed" | "fiber", size = 1024): THREE.CanvasTexture {
+function streakTexture(kind: "brushed" | "fiber", size = 512): THREE.CanvasTexture {
   const key = `${kind}-${size}`;
   const hit = textureCache.get(key);
   if (hit) return hit;
@@ -48,14 +48,14 @@ function streakTexture(kind: "brushed" | "fiber", size = 1024): THREE.CanvasText
   ctx.fillStyle = "#8c8c8c";
   ctx.fillRect(0, 0, size, size);
 
-  const n = kind === "brushed" ? 2600 : 1500;
+  const n = kind === "brushed" ? 1300 : 750;
   for (let i = 0; i < n; i++) {
     const y = rand() * size;
     const len = kind === "brushed" ? size * (0.25 + rand() * 0.75) : size * (0.5 + rand() * 0.5);
     const x = rand() * size;
     const tone = 100 + Math.floor(rand() * 110);
     ctx.strokeStyle = `rgba(${tone},${tone},${tone},${kind === "brushed" ? 0.16 : 0.22})`;
-    ctx.lineWidth = kind === "brushed" ? 0.5 + rand() : 0.8 + rand() * 1.6;
+    ctx.lineWidth = kind === "brushed" ? 0.5 + rand() : 0.8 + rand() * 1.4;
     ctx.beginPath();
     ctx.moveTo(x, y);
     ctx.lineTo(x + len, y);
@@ -64,7 +64,7 @@ function streakTexture(kind: "brushed" | "fiber", size = 1024): THREE.CanvasText
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  tex.anisotropy = 8;
+  tex.anisotropy = 4;
   textureCache.set(key, tex);
   return tex;
 }
@@ -73,18 +73,18 @@ function tintedMap(pbr: MaterialPbr): THREE.CanvasTexture {
   const key = `map-${pbr.texture}-${pbr.color}`;
   const hit = textureCache.get(key);
   if (hit) return hit;
-  const size = 1024;
+  const size = 512;
   const [canvas, ctx] = makeCanvas(size);
   ctx.fillStyle = pbr.color;
   ctx.fillRect(0, 0, size, size);
-  const src = streakTexture(pbr.texture as "fiber").image as HTMLCanvasElement;
+  const src = streakTexture(pbr.texture as "fiber", size).image as HTMLCanvasElement;
   ctx.globalAlpha = 0.16;
   ctx.drawImage(src, 0, 0);
   ctx.globalAlpha = 1;
   const tex = new THREE.CanvasTexture(canvas);
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
+  tex.anisotropy = 4;
   textureCache.set(key, tex);
   return tex;
 }
@@ -275,9 +275,10 @@ export default function SectionViewer3D({
     mesh?: THREE.Mesh;
     edges?: THREE.LineSegments;
     anno?: AnnoState;
-    render: () => void;
+    requestRender: () => void;
     syncOverlay: () => void;
   } | null>(null);
+  const mountedGeometryRef = useRef(false);
   const annoRef = useRef<Annotations | undefined>(annotations);
   useEffect(() => {
     annoRef.current = annotations;
@@ -317,7 +318,7 @@ export default function SectionViewer3D({
 
     const key = new THREE.DirectionalLight(0xffffff, 1.4);
     key.castShadow = true;
-    key.shadow.mapSize.set(2048, 2048);
+    key.shadow.mapSize.set(1024, 1024);
     key.shadow.bias = -0.0004;
     scene.add(key);
     scene.add(new THREE.AmbientLight(0xffffff, 0.25));
@@ -335,7 +336,6 @@ export default function SectionViewer3D({
     controls.minPolarAngle = 0.15;
     controls.maxPolarAngle = Math.PI / 2 + 0.12;
 
-    const render = () => renderer.render(scene, camera);
     const syncOverlay = () => {
       const st = stateRef.current;
       if (!st || !st.anno) {
@@ -348,19 +348,70 @@ export default function SectionViewer3D({
       svg.innerHTML = overlaySvg(st.anno, camera, controls.target, w, h);
     };
 
+    // Demand-driven rendering: only animate while interacting, damping,
+    // resizing, or updating geometry, and pause when off-screen or hidden.
     let raf = 0;
-    let dirty = true;
-    controls.addEventListener("change", () => (dirty = true));
-    const loop = () => {
-      raf = requestAnimationFrame(loop);
-      controls.update();
-      render();
-      if (dirty) {
+    let inView = true;
+    let interacting = false;
+    let needsRender = true;
+    const prevPos = new THREE.Vector3();
+    const prevTarget = new THREE.Vector3();
+
+    const step = () => {
+      raf = 0;
+      if (!inView || document.hidden) return;
+      prevPos.copy(camera.position);
+      prevTarget.copy(controls.target);
+      const moved = controls.update();
+      const delta =
+        prevPos.distanceToSquared(camera.position) +
+        prevTarget.distanceToSquared(controls.target);
+      if (needsRender || moved || delta > 1e-6) {
+        renderer.render(scene, camera);
         syncOverlay();
-        dirty = false;
+        needsRender = false;
+      }
+      if (interacting || delta > 1e-6) {
+        raf = requestAnimationFrame(step);
       }
     };
-    loop();
+
+    const requestRender = () => {
+      needsRender = true;
+      if (!inView || document.hidden || raf) return;
+      raf = requestAnimationFrame(step);
+    };
+
+    const onControlStart = () => {
+      interacting = true;
+      requestRender();
+    };
+    const onControlEnd = () => {
+      interacting = false;
+      requestRender();
+    };
+    controls.addEventListener("start", onControlStart);
+    controls.addEventListener("end", onControlEnd);
+    controls.addEventListener("change", requestRender);
+
+    const onVisibility = () => {
+      if (!document.hidden && inView && needsRender) requestRender();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    const io =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver((entries) => {
+            inView = entries.some((entry) => entry.isIntersecting);
+            if (!inView && raf) {
+              cancelAnimationFrame(raf);
+              raf = 0;
+            } else if (inView && needsRender) {
+              requestRender();
+            }
+          })
+        : null;
+    io?.observe(host);
 
     const resize = () => {
       const w = host.clientWidth;
@@ -369,111 +420,129 @@ export default function SectionViewer3D({
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      dirty = true;
+      requestRender();
     };
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(host);
 
-    stateRef.current = { renderer, scene, camera, controls, svg, render, syncOverlay };
+    stateRef.current = { renderer, scene, camera, controls, svg, requestRender, syncOverlay };
     const st = stateRef.current;
 
     return () => {
-      cancelAnimationFrame(raf);
+      if (raf) cancelAnimationFrame(raf);
+      document.removeEventListener("visibilitychange", onVisibility);
+      io?.disconnect();
       ro.disconnect();
+      controls.removeEventListener("start", onControlStart);
+      controls.removeEventListener("end", onControlEnd);
+      controls.removeEventListener("change", requestRender);
       controls.dispose();
       st.mesh?.geometry.dispose();
       (st.mesh?.material as THREE.Material | undefined)?.dispose();
       st.edges?.geometry.dispose();
+      (st.edges?.material as THREE.Material | undefined)?.dispose();
       pmrem.dispose();
       renderer.dispose();
       host.removeChild(renderer.domElement);
       host.removeChild(svg);
       stateRef.current = null;
+      mountedGeometryRef.current = false;
     };
-  }, []);
+  }, [onUnavailable]);
 
   // rebuild mesh + annotations whenever section / material / annotations change
+  // (immediate on initial mount, debounced 140ms during rapid dimension typing)
   useEffect(() => {
-    const st = stateRef.current;
-    if (!st) return;
+    const rebuild = () => {
+      const st = stateRef.current;
+      if (!st) return;
 
-    if (st.mesh) {
-      st.scene.remove(st.mesh);
-      st.mesh.geometry.dispose();
-      (st.mesh.material as THREE.Material).dispose();
+      if (st.mesh) {
+        st.scene.remove(st.mesh);
+        st.mesh.geometry.dispose();
+        (st.mesh.material as THREE.Material).dispose();
+      }
+      if (st.edges) {
+        st.scene.remove(st.edges);
+        st.edges.geometry.dispose();
+        (st.edges.material as THREE.Material).dispose();
+      }
+
+      const xs = section.outer.map((p) => p[0]);
+      const ys = section.outer.map((p) => p[1]);
+      const minX = Math.min(...xs);
+      const maxX = Math.max(...xs);
+      const minY = Math.min(...ys);
+      const maxY = Math.max(...ys);
+      const w = maxX - minX;
+      const h = maxY - minY;
+      const span = Math.max(w, h);
+      const depth = span * 1.6;
+
+      const geo = buildGeometry(section, depth);
+      const mesh = new THREE.Mesh(geo, buildMaterial(pbr));
+      mesh.castShadow = true;
+      st.scene.add(mesh);
+      st.mesh = mesh;
+
+      const edgeGeo = new THREE.EdgesGeometry(geo, 28);
+      const edges = new THREE.LineSegments(
+        edgeGeo,
+        new THREE.LineBasicMaterial({ color: 0x0d0f24, transparent: true, opacity: 0.28 }),
+      );
+      edges.position.copy(mesh.position);
+      st.scene.add(edges);
+      st.edges = edges;
+
+      // annotation anchors ride the same centering the geometry uses
+      if (annoRef.current) {
+        st.anno = {
+          cxb: (minX + maxX) / 2,
+          cyb: (minY + maxY) / 2,
+          halfDepth: depth / 2,
+          lines: annoRef.current.lines,
+          labels: annoRef.current.labels,
+        };
+      } else {
+        st.anno = undefined;
+      }
+
+      // frame the object: 3/4 hero view, zoomed out enough that the dimension
+      // callouts (which extend past the mesh bounds) stay inside the canvas
+      const radius = Math.sqrt(span * span + depth * depth) * 0.78;
+      st.camera.position.set(radius * 1.15, radius * 0.62, radius * 1.28);
+      st.controls.target.set(0, 0, 0);
+      st.controls.update();
+
+      const ground = st.scene.children.find(
+        (c) => c instanceof THREE.Mesh && c.material instanceof THREE.ShadowMaterial,
+      ) as THREE.Mesh | undefined;
+      if (ground) {
+        ground.scale.set(radius * 8, radius * 8, 1);
+        ground.position.y = -h / 2 - span * 0.02;
+      }
+      const key = st.scene.children.find((c) => c instanceof THREE.DirectionalLight) as THREE.DirectionalLight | undefined;
+      if (key) {
+        key.position.set(radius * 1.4, radius * 2.2, radius * 0.9);
+        key.shadow.camera.left = -radius * 1.6;
+        key.shadow.camera.right = radius * 1.6;
+        key.shadow.camera.top = radius * 1.6;
+        key.shadow.camera.bottom = -radius * 1.6;
+        key.shadow.camera.far = radius * 8;
+        key.shadow.camera.updateProjectionMatrix();
+      }
+      st.requestRender();
+    };
+
+    if (!mountedGeometryRef.current) {
+      mountedGeometryRef.current = true;
+      rebuild();
+      return;
     }
-    if (st.edges) {
-      st.scene.remove(st.edges);
-      st.edges.geometry.dispose();
-      (st.edges.material as THREE.Material).dispose();
-    }
 
-    const xs = section.outer.map((p) => p[0]);
-    const ys = section.outer.map((p) => p[1]);
-    const minX = Math.min(...xs);
-    const maxX = Math.max(...xs);
-    const minY = Math.min(...ys);
-    const maxY = Math.max(...ys);
-    const w = maxX - minX;
-    const h = maxY - minY;
-    const span = Math.max(w, h);
-    const depth = span * 1.6;
-
-    const geo = buildGeometry(section, depth);
-    const mesh = new THREE.Mesh(geo, buildMaterial(pbr));
-    mesh.castShadow = true;
-    st.scene.add(mesh);
-    st.mesh = mesh;
-
-    const edgeGeo = new THREE.EdgesGeometry(geo, 28);
-    const edges = new THREE.LineSegments(
-      edgeGeo,
-      new THREE.LineBasicMaterial({ color: 0x0d0f24, transparent: true, opacity: 0.28 }),
-    );
-    edges.position.copy(mesh.position);
-    st.scene.add(edges);
-    st.edges = edges;
-
-    // annotation anchors ride the same centering the geometry uses
-    if (annoRef.current) {
-      st.anno = {
-        cxb: (minX + maxX) / 2,
-        cyb: (minY + maxY) / 2,
-        halfDepth: depth / 2,
-        lines: annoRef.current.lines,
-        labels: annoRef.current.labels,
-      };
-    } else {
-      st.anno = undefined;
-    }
-
-    // frame the object: 3/4 hero view, zoomed out enough that the dimension
-    // callouts (which extend past the mesh bounds) stay inside the canvas
-    const radius = Math.sqrt(span * span + depth * depth) * 0.78;
-    st.camera.position.set(radius * 1.15, radius * 0.62, radius * 1.28);
-    st.controls.target.set(0, 0, 0);
-    st.controls.update();
-
-    const ground = st.scene.children.find(
-      (c) => c instanceof THREE.Mesh && c.material instanceof THREE.ShadowMaterial,
-    ) as THREE.Mesh | undefined;
-    if (ground) {
-      ground.scale.set(radius * 8, radius * 8, 1);
-      ground.position.y = -h / 2 - span * 0.02;
-    }
-    const key = st.scene.children.find((c) => c instanceof THREE.DirectionalLight) as THREE.DirectionalLight | undefined;
-    if (key) {
-      key.position.set(radius * 1.4, radius * 2.2, radius * 0.9);
-      key.shadow.camera.left = -radius * 1.6;
-      key.shadow.camera.right = radius * 1.6;
-      key.shadow.camera.top = radius * 1.6;
-      key.shadow.camera.bottom = -radius * 1.6;
-      key.shadow.camera.far = radius * 8;
-      key.shadow.camera.updateProjectionMatrix();
-    }
-    st.render();
-    st.syncOverlay();
+    const timer = window.setTimeout(rebuild, 140);
+    return () => window.clearTimeout(timer);
   }, [section, pbr, annotations]);
 
   return (

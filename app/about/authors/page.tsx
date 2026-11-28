@@ -5,7 +5,7 @@ import PageSection from "@/components/layout/PageSection";
 import InnerCTA from "@/components/sections/InnerCTA";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo";
-import { authorField, authorInitials, authors } from "@/lib/authors";
+import { authorField, authorInitials, authors, authorSlugByName } from "@/lib/authors";
 import { blogPosts } from "@/content/data/blogPosts";
 
 const pagePath = "/about/authors";
@@ -27,14 +27,6 @@ const authorsCollectionSchema = {
     "The people who write F1 Composite's technical articles: application engineering, materials R&D and industry research.",
   isPartOf: { "@id": "https://www.f1composite.com/#website" },
   publisher: { "@id": "https://www.f1composite.com/#organization" },
-  breadcrumb: {
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.f1composite.com/" },
-      { "@type": "ListItem", position: 2, name: "About", item: "https://www.f1composite.com/about" },
-      { "@type": "ListItem", position: 3, name: "Authors", item: "https://www.f1composite.com/about/authors" },
-    ],
-  },
   mainEntity: {
     "@type": "ItemList",
     numberOfItems: authors.length,
@@ -58,7 +50,7 @@ const authorsCollectionSchema = {
 };
 
 // Articles signed by each author; the rest carry the company name.
-const articleCounts = new Map(authors.map((author) => [author.slug, blogPosts.filter((post) => post.authorName === author.fullName).length]));
+const articleCounts = new Map(authors.map((author) => [author.slug, blogPosts.filter((post) => authorSlugByName(post.authorName) === author.slug).length]));
 const signedArticles = [...articleCounts.values()].reduce((sum, count) => sum + count, 0);
 
 export default function AuthorsIndexPage() {

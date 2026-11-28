@@ -1,16 +1,15 @@
 import { NextResponse } from "next/server";
 import { buildPublicKnowledge } from "@/lib/publicKnowledge";
 import { getPublishedCatalog } from "@/lib/catalog/published";
-import { rateLimit, tooManyRequests } from "@/lib/rateLimit";
 
-export const dynamic = "force-dynamic";
+// Cached hourly (ISR) and CORS-open so AI/LLM retrievers on shared egress IPs
+// receive the full structured context without hitting per-IP 429 limits.
+export const revalidate = 3600;
 
-export async function GET(req: Request) {
-  const limited = rateLimit(req, "ai-context", { limit: 30, windowMs: 10 * 60_000 });
-  if (!limited.ok) return tooManyRequests(limited, "Too many context requests. Try again in a few minutes.");
+export async function GET() {
   return NextResponse.json(buildPublicKnowledge(await getPublishedCatalog()), {
     headers: {
-      "Cache-Control": "public, max-age=60, s-maxage=300",
+      "Cache-Control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Methods": "GET, OPTIONS",
     },

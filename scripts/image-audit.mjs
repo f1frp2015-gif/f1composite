@@ -13,6 +13,7 @@ const sourceRoots = ["app", "components", "content", "lib", "scripts"];
 function walk(directory, extensions) {
   const files = [];
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    if (entry.name.startsWith(".")) continue;
     const absolute = path.join(directory, entry.name);
     if (entry.isDirectory()) files.push(...walk(absolute, extensions));
     else if (!extensions || extensions.has(path.extname(entry.name).toLowerCase())) files.push(absolute);
@@ -79,10 +80,25 @@ function bytes(value) {
 }
 
 const sourceFiles = sourceRoots.flatMap((directory) => walk(path.join(root, directory), sourceExtensions));
-const sourceEntries = sourceFiles.map((file) => ({ file, text: readFileSync(file, "utf8") }));
+const sourceEntries = sourceFiles.map((file) => ({
+  file,
+  relative: path.relative(root, file).split(path.sep).join("/"),
+  text: readFileSync(file, "utf8"),
+}));
 const sourceText = sourceEntries.map((entry) => entry.text).join("\n");
+// Exclude unit-test fixtures (which intentionally test synthetic/invalid image
+// paths) and ownedPhotos.ts `from:` legacy redirect records (whose originals
+// are intentionally removed and verified absent by owned-photos.test.mjs).
+const liveReferenceText = sourceEntries
+  .filter((entry) => !entry.relative.endsWith(".test.mjs"))
+  .map((entry) =>
+    entry.relative === "content/data/ownedPhotos.ts"
+      ? entry.text.replace(/\bfrom:\s*["'`][^"'`]+["'`]/g, "")
+      : entry.text,
+  )
+  .join("\n");
 const referencedImagePaths = new Set(
-  [...sourceText.matchAll(/["'`](\/images\/[^"'`?\s)]+\.(?:png|jpe?g|webp|gif|avif))["'`]/gi)].map((match) => match[1]),
+  [...liveReferenceText.matchAll(/["'`](\/images\/[^"'`?\s)]+\.(?:png|jpe?g|webp|gif|avif))["'`]/gi)].map((match) => match[1]),
 );
 const missingReferences = [...referencedImagePaths]
   .filter((publicPath) => !existsSync(path.join(root, "public", publicPath)))
@@ -90,7 +106,7 @@ const missingReferences = [...referencedImagePaths]
 
 const componentIssues = [];
 for (const entry of sourceEntries) {
-  const relative = path.relative(root, entry.file).split(path.sep).join("/");
+  const relative = entry.relative;
   if (!/^(app|components)\//.test(relative)) continue;
   for (const match of entry.text.matchAll(/<Image\b[\s\S]*?\/>/g)) {
     const tag = match[0];
@@ -98,7 +114,8 @@ for (const entry of sourceEntries) {
     if (!/\balt=/.test(tag)) componentIssues.push({ file: relative, line, issue: "missing alt" });
     if (/\bfill\b/.test(tag) && !/\bsizes=/.test(tag)) componentIssues.push({ file: relative, line, issue: "fill without sizes" });
     if (/\bpriority\b/.test(tag)) componentIssues.push({ file: relative, line, issue: "deprecated priority prop" });
-    if (/loading="eager"/.test(tag) && !/fetchPriority="high"|\bpreload\b/.test(tag)) {
+    const isSmallBrandMark = /src="\/brand\//.test(tag);
+    if (/loading="eager"/.test(tag) && !isSmallBrandMark && !/fetchPriority="high"|\bpreload\b/.test(tag)) {
       componentIssues.push({ file: relative, line, issue: "eager image without high-priority intent" });
     }
   }

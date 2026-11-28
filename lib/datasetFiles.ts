@@ -1,6 +1,9 @@
 import { buildSpanTables, DESIGN_BASIS, SPANS_MM } from "@/lib/spanTables";
 import { astmGfrpChartRows, metricGfrpChartRows, GFRP_CHART_DENSITY_GCM3, STEEL_DENSITY_GCM3 } from "@/lib/gfrpRebar";
 import { gratingSpecificationsCsv } from "@/lib/gratingInquiry";
+import { DESIGN_MANUAL } from "@/content/data/designManual";
+import { GRATING_MANUAL } from "@/content/data/gratingManual";
+import { orgRef, SITE_URL, websiteRef } from "@/lib/seo";
 
 /**
  * The site's tables as static CSV files under /downloads/data, plus the
@@ -13,8 +16,9 @@ import { gratingSpecificationsCsv } from "@/lib/gratingInquiry";
  * the data, so rerun the script after changing a table.
  */
 
-const SITE_URL = "https://www.f1composite.com";
 export const DATA_DIR = "/downloads/data";
+export const OPEN_DATA_LICENSE = "https://creativecommons.org/licenses/by/4.0/";
+export const CATALOG_JSON_PATH = `${DATA_DIR}/f1-catalog.json`;
 
 const fixed = (value: number, digits: number) => value.toFixed(digits);
 const cell = (value: string | number) => {
@@ -61,6 +65,8 @@ export interface DatasetFile {
   pagePath: string;
   name: string;
   description: string;
+  version: string;
+  dateModified: string;
   keywords: string[];
   variableMeasured: string[];
   csv: () => string;
@@ -73,6 +79,8 @@ export const DATASET_FILES: DatasetFile[] = [
     pagePath: "/frp-span-tables",
     name: "FRP Profile Span Tables — Allowable Uniform Load (EN 13706 E23)",
     description: `Allowable service uniform load for the published F1 pultruded FRP I-beams, channels, square and rectangular tubes and round tubes at simple spans of 1–6 m, with the governing check. Basis: ${DESIGN_BASIS.material}; ${DESIGN_BASIS.method}; ${DESIGN_BASIS.environment}; ${DESIGN_BASIS.loadCase}; deflection ${DESIGN_BASIS.deflectionLimit}.`,
+    version: `${DESIGN_MANUAL.code} Rev. ${DESIGN_MANUAL.revision}`,
+    dateModified: "2026-11-08",
     keywords: ["FRP span table", "fiberglass beam span chart", "pultruded profile load table", "FRP I-beam span table", "FRP channel load capacity", "fiberglass tube span chart", "EN 13706 E23", "ASCE/SEI 74-23"],
     variableMeasured: ["Allowable uniform distributed load (kN/m)", "Governing check (deflection, bending or shear)", "Moment of inertia Ix (cm⁴)", "Section modulus Wx (cm³)", "Published mass (kg/m)"],
     csv: spanTablesCsv,
@@ -83,6 +91,8 @@ export const DATASET_FILES: DatasetFile[] = [
     pagePath: "/resources/gfrp-rebar-size-chart",
     name: "GFRP Rebar Size Chart — Nominal Diameter, Area and Weight",
     description: `Nominal diameter and area for ASTM D7957 GFRP bar designations No. 2–No. 10 and the metric diameters F1 quotes (Ø6–Ø36 mm), with weight per meter and per foot calculated from the nominal area at ${GFRP_CHART_DENSITY_GCM3} g/cm³ for GFRP and ${STEEL_DENSITY_GCM3} g/cm³ for steel.`,
+    version: "2026-11",
+    dateModified: "2026-11-14",
     keywords: ["GFRP rebar size chart", "fiberglass rebar weight per foot", "ASTM D7957 bar sizes", "GFRP bar area", "fiberglass rebar vs steel weight"],
     variableMeasured: ["Nominal diameter (mm, in)", "Nominal area (mm², in²)", "GFRP weight (kg/m, lb/ft)", "Steel weight of the same size (kg/m, lb/ft)"],
     csv: rebarSizeChartCsv,
@@ -93,6 +103,8 @@ export const DATASET_FILES: DatasetFile[] = [
     pagePath: "/products/molded-frp-grating",
     name: "Molded FRP Grating Specifications — Mesh, Depth, Weight and Open Area",
     description: "Nominal mesh designation, depth, bar top and bottom width, panel options, weight per square meter and open area for F1 molded FRP grating. Selection data; not a load table.",
+    version: `${GRATING_MANUAL.code} Rev. ${GRATING_MANUAL.revision}`,
+    dateModified: "2026-11-25",
     keywords: ["molded FRP grating specifications", "fiberglass grating weight per square meter", "FRP grating open area", "molded grating mesh sizes"],
     variableMeasured: ["Depth (mm)", "Bar width top / bottom (mm)", "Nominal weight (kg/m²)", "Open area (%)"],
     csv: () => gratingSpecificationsCsv("molded"),
@@ -103,6 +115,8 @@ export const DATASET_FILES: DatasetFile[] = [
     pagePath: "/products/frp-gratings",
     name: "Pultruded FRP Grating Specifications — Bar Type, Depth, Centers, Weight and Open Area",
     description: "Series family, bearing-bar type, depth, bearing-bar and cross-bar centers, weight per square meter and open area for F1 pultruded FRP grating. Selection data; not a load table.",
+    version: `${GRATING_MANUAL.code} Rev. ${GRATING_MANUAL.revision}`,
+    dateModified: "2026-11-25",
     keywords: ["pultruded FRP grating specifications", "I-bar T-bar fiberglass grating", "FRP grating bearing bar centers", "pultruded grating weight per square meter"],
     variableMeasured: ["Depth (mm)", "Bearing-bar center (mm)", "Cross-bar center (mm)", "Nominal weight (kg/m²)", "Open area (%)"],
     csv: () => gratingSpecificationsCsv("pultruded"),
@@ -125,11 +139,14 @@ export function datasetSchema(id: string) {
     name: file.name,
     description: file.description,
     url: `${SITE_URL}${file.pagePath}`,
+    version: file.version,
+    dateModified: file.dateModified,
     keywords: file.keywords,
     variableMeasured: file.variableMeasured,
-    creator: { "@id": `${SITE_URL}/#organization` },
-    publisher: { "@id": `${SITE_URL}/#organization` },
-    license: `${SITE_URL}/terms`,
+    isPartOf: websiteRef,
+    creator: orgRef,
+    publisher: orgRef,
+    license: OPEN_DATA_LICENSE,
     isAccessibleForFree: true,
     inLanguage: "en",
     distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${SITE_URL}${file.path}` }],

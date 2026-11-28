@@ -5,17 +5,17 @@ import ContactForm from "@/components/ContactForm";
 import PageHeader from "@/components/layout/PageHeader";
 import WhatsAppButton from "@/components/contact/WhatsAppButton";
 import JsonLd from "@/components/seo/JsonLd";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, buildPageMetadata } from "@/lib/seo";
 import { company, supplyTerms } from "@/content/data/company";
 import { australiaContact } from "@/content/data/australia";
 import { losAngelesContact } from "@/content/data/losAngeles";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Request a Quote | F1 Composite",
   description:
     "Start your F1 Composite inquiry with just your name and email. Drawings and specifications are optional. Our team will help confirm the details.",
-  alternates: { canonical: absoluteUrl("/contact") },
-};
+  path: "/contact",
+});
 
 const nextSteps = [
   { title: "A reply within one business day", text: "We acknowledge the request and confirm the product, quantities and the next step." },

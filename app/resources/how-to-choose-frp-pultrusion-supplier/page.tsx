@@ -7,7 +7,7 @@ import InnerCTA from "@/components/sections/InnerCTA";
 import RelatedLinks from "@/components/sections/RelatedLinks";
 import { FAQList } from "@/components/ui/FAQ";
 import JsonLd from "@/components/seo/JsonLd";
-import { buildPageMetadata, absoluteUrl } from "@/lib/seo";
+import { buildPageMetadata, absoluteUrl, orgRef, personRef, websiteRef } from "@/lib/seo";
 import { citationMetaTags, type CitationInput } from "@/lib/citation";
 import ArticleCitationBlock from "@/components/sections/ArticleCitationBlock";
 
@@ -103,14 +103,16 @@ export default function ChooseSupplierGuidePage() {
   const howToSchema = {
     "@context": "https://schema.org",
     "@type": "HowTo",
+    "@id": `${absoluteUrl(pagePath)}#howto`,
     name: "How to choose and vet an FRP pultrusion supplier",
     description:
       "A buyer's checklist for selecting a pultruded FRP profile supplier or Chinese FRP manufacturer — verifying manufacturing, standards, test data, process control, export capability, and commercial terms.",
     url: absoluteUrl(pagePath),
     datePublished: publishedAt,
     dateModified: updatedAt,
-    author: { "@type": "Person", name: authorName, url: absoluteUrl("/about/authors/duowei-wang") },
-    publisher: { "@id": "https://www.f1composite.com/#organization" },
+    isPartOf: websiteRef,
+    author: personRef("duowei-wang"),
+    publisher: orgRef,
     step: checklist.map((item, i) => ({
       "@type": "HowToStep",
       position: i + 1,

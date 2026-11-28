@@ -39,7 +39,7 @@ export default function LayupFields({
   );
   return (
     <div className="mt-[24px] rounded-card border border-border-default bg-white p-[16px]">
-      <h3 className="text-f16 font-bold text-t1">Reinforcement layup per meter</h3>
+      <h2 className="text-f16 font-bold text-t1">Reinforcement layup per meter</h2>
       <p className="mt-[8px] text-f14 leading-relaxed text-t2">
         Start with the net section above. Add each mat, fabric or veil path and
         the longitudinal roving groups. The remaining volume is filled by the
@@ -162,9 +162,9 @@ export default function LayupFields({
         stitched fabric does not automatically need an angle multiplier: its GSM
         already includes its fibers. Do not include discarded trim or waste.
       </p>
-      <h4 className="mt-[20px] text-f14 font-bold text-t1">
+      <h3 className="mt-[20px] text-f14 font-bold text-t1">
         Longitudinal roving groups
-      </h4>
+      </h3>
       {rovings.map((row, i) => (
         <div
           key={i}

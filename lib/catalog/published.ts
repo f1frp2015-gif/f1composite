@@ -2,29 +2,15 @@
 // serializable records, never this module or database access.
 import { createHash } from "node:crypto";
 import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { listCategories, listFormulations, listProducts } from "./db";
 import type { CategoryRow, FormulationRow, ProductRow } from "./db";
 import { buildStaticCatalogFallback, SEED_FORMULATIONS } from "./seed";
-import { catalogIdentity, type CatalogConfiguration } from "./identity";
+import { catalogIdentity } from "./identity";
 import { assessCatalogEvidence } from "@/content/data/evidenceApplicability";
+import { configurationFor, type PublishedCatalog, type PublishedProfile } from "./configuration";
 
-export interface PublishedProfile {
-  product: ProductRow;
-  category: CategoryRow | null;
-  formulation: FormulationRow | null;
-  source: "database" | "seed";
-  slug: string;
-  catalogKey: string;
-  sectionId: string | null;
-  configuration: CatalogConfiguration;
-}
-
-export interface PublishedCatalog {
-  revision: string;
-  profiles: PublishedProfile[];
-  categories: CategoryRow[];
-  formulations: FormulationRow[];
-}
+export { configurationFor, type PublishedCatalog, type PublishedProfile } from "./configuration";
 
 type CatalogInput = { products: ProductRow[]; formulations: FormulationRow[]; categories: CategoryRow[] };
 const finite = (value: unknown): number | null => value == null || !Number.isFinite(Number(value)) ? null : Number(value);
@@ -91,20 +77,7 @@ export function buildPublishedCatalog(database: CatalogInput = { products: [], f
   return { revision, profiles, categories, formulations };
 }
 
-export function configurationFor(profile: Omit<PublishedProfile, "configuration">, formulation: FormulationRow | null, revision: string): CatalogConfiguration {
-  const isDefault = profile.formulation?.code === formulation?.code;
-  return {
-    sectionId: profile.sectionId, catalogKey: profile.catalogKey, model: profile.product.model,
-    formulationCode: formulation?.code ?? null, catalogRevision: revision,
-    dimensionsMm: profile.product.geometry?.kind === "parametric" ? profile.product.geometry.dims : null,
-    publishedMassKgPerM: isDefault ? finite(profile.product.weight_per_m) : null,
-    massBasis: isDefault ? "Published catalog mass for the default dataset; confirm finished-product mass." : "No published mass for this section and formulation. Calculated mass is a reference only.",
-    evidence: assessCatalogEvidence({ sectionId: profile.sectionId, categorySlug: profile.category?.slug ?? "", formulationCode: formulation?.code ?? null }),
-    supplyStatus: "confirm-with-engineering",
-  };
-}
-
-export const getPublishedCatalog = cache(async (): Promise<PublishedCatalog> => {
+async function loadPublishedCatalogUncached(): Promise<PublishedCatalog> {
   try {
     const [products, formulations, categories] = await Promise.all([
       listProducts(), listFormulations(), listCategories(),
@@ -112,5 +85,20 @@ export const getPublishedCatalog = cache(async (): Promise<PublishedCatalog> => 
     return buildPublishedCatalog({ products, formulations, categories });
   } catch {
     return buildPublishedCatalog();
+  }
+}
+
+const getCachedPublishedCatalog = unstable_cache(
+  loadPublishedCatalogUncached,
+  ["published-catalog"],
+  { revalidate: 3600, tags: ["published-catalog"] },
+);
+
+export const getPublishedCatalog = cache(async (): Promise<PublishedCatalog> => {
+  try {
+    return await getCachedPublishedCatalog();
+  } catch {
+    // Fallback outside Next.js incremental-cache runtime (e.g. unit tests / scripts).
+    return loadPublishedCatalogUncached();
   }
 });

@@ -7,7 +7,7 @@ import RelatedLinks from "@/components/sections/RelatedLinks";
 import InnerCTA from "@/components/sections/InnerCTA";
 import JsonLd from "@/components/seo/JsonLd";
 import { BEAM_LOAD_CASES, ENV_FACTORS, MARKET_CODES } from "@/lib/frpDesignBasis";
-import { absoluteUrl, buildPageMetadata } from "@/lib/seo";
+import { absoluteUrl, buildPageMetadata, orgRef, personRef, websiteRef } from "@/lib/seo";
 import { citationMetaTags, type CitationInput } from "@/lib/citation";
 import ArticleCitationBlock from "@/components/sections/ArticleCitationBlock";
 
@@ -46,13 +46,16 @@ export default function CalculatorMethodologyPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "TechArticle",
+          "@id": `${absoluteUrl(pagePath)}#article`,
           headline: "FRP Profile Calculator Methodology",
           description: "Equations, design assumptions, standards scope, and limits behind the F1 Composite FRP profile calculator.",
           url: absoluteUrl(pagePath),
+          mainEntityOfPage: absoluteUrl(pagePath),
           datePublished: publishedAt,
           dateModified: updatedAt,
-          author: { "@type": "Person", name: "Yifan Liu", url: absoluteUrl("/about/authors/yifan-liu") },
-          publisher: { "@id": "https://www.f1composite.com/#organization" },
+          isPartOf: websiteRef,
+          author: personRef("yifan-liu"),
+          publisher: orgRef,
           about: ["Pultruded FRP structural design", "Section properties", "Timoshenko beam theory"],
         }}
       />

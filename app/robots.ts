@@ -31,10 +31,11 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        // /api/ai-context is a force-static, CORS-open schema.org JSON twin built
-        // for AI/LLM retrieval and advertised by llms.txt. Keep it crawlable while
-        // the rest of /api/ (chat, contact, inquiries) stays blocked. A more
-        // specific allow wins over the broader /api/ disallow.
+        // /api/ai-context is a cached (revalidate = 3600), CORS-open JSON twin
+        // built for AI/LLM retrieval and advertised by llms.txt. Public CSV
+        // datasets and the cached catalog feed live under /downloads/data/
+        // (allowed by "/"), while interactive /api/ routes stay disallowed. A
+        // more specific allow wins over the broader /api/ disallow.
         allow: ["/", "/api/ai-context"],
         // Legal pages intentionally remain crawlable: their page metadata uses
         // noindex, follow, which a crawler cannot see if robots.txt blocks them.

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import FAQ from "@/components/ui/FAQ";
 import JsonLd from "@/components/seo/JsonLd";
-import { absoluteUrl, buildPageMetadata } from "@/lib/seo";
+import { absoluteUrl, buildPageMetadata, orgRef, websiteRef } from "@/lib/seo";
 import { BEAM_BRIDGE_METHOD_SOURCES } from "@/lib/engineering/beam-bridge";
 import BeamExplorer from "./BeamExplorer";
 import BridgeConceptDiagram from "./BridgeConceptDiagram";
@@ -123,12 +123,9 @@ const structuredData = {
       datePublished: "2026-08-31",
       dateModified: "2026-09-08",
       isAccessibleForFree: true,
-      author: {
-        "@type": "Organization",
-        name: "F1 Composite",
-        url: absoluteUrl("/about"),
-      },
-      publisher: { "@id": `${absoluteUrl("/")}#organization` },
+      isPartOf: websiteRef,
+      author: orgRef,
+      publisher: orgRef,
       image: caseStudies.map((item) => absoluteUrl(item.image)),
       citation: [
         sourceUrls.tmrGuide,

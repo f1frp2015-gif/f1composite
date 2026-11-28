@@ -7,7 +7,7 @@ import BlogCard from "@/components/blog/BlogCard";
 import InnerCTA from "@/components/sections/InnerCTA";
 import JsonLd from "@/components/seo/JsonLd";
 import { absoluteUrl, buildPageMetadata } from "@/lib/seo";
-import { authorField, authorInitials, authors, authorsBySlug } from "@/lib/authors";
+import { authorField, authorInitials, authors, authorsBySlug, authorSlugByName } from "@/lib/authors";
 import { formatShortDate } from "@/lib/dates";
 import { blogPosts } from "@/content/data/blogPosts";
 
@@ -38,7 +38,7 @@ export default async function AuthorPage({ params }: PageProps) {
   if (!author) notFound();
 
   const posts = blogPosts
-    .filter((p) => p.authorName === author.fullName)
+    .filter((p) => authorSlugByName(p.authorName) === author.slug)
     // Newest first, by the publication date each card shows.
     .sort((a, b) => b.date.localeCompare(a.date));
   const latestUpdate = posts.reduce<string | null>((latest, post) => (latest && latest > post.updatedAt ? latest : post.updatedAt), null);
