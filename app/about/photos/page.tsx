@@ -53,14 +53,6 @@ const gallerySchema = {
   description: "Photos the group took in its own pultrusion halls and plant, with licensing terms.",
   isPartOf: { "@id": `${SITE_URL}/#website` },
   publisher: { "@id": `${SITE_URL}/#organization` },
-  breadcrumb: {
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-      { "@type": "ListItem", position: 2, name: "About", item: `${SITE_URL}/about` },
-      { "@type": "ListItem", position: 3, name: "Photos", item: `${SITE_URL}${pagePath}` },
-    ],
-  },
   associatedMedia: photos.map((photo) => buildImageObject({ src: photo.src, alt: photo.description, caption: photo.label, pagePath })),
 };
 

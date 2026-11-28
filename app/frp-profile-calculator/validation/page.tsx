@@ -7,7 +7,8 @@ import PageSection from "@/components/layout/PageSection";
 import RelatedLinks from "@/components/sections/RelatedLinks";
 import InnerCTA from "@/components/sections/InnerCTA";
 import { BENCHMARK_TOLERANCE_PERCENT, runSectionPropertyBenchmarks } from "@/lib/frpCalculatorValidation";
-import { absoluteUrl, buildPageMetadata } from "@/lib/seo";
+import { OPEN_DATA_LICENSE } from "@/lib/datasetFiles";
+import { absoluteUrl, buildPageMetadata, orgRef, websiteRef } from "@/lib/seo";
 
 const pagePath = "/frp-profile-calculator/validation";
 const publishedAt = "2026-07-30";
@@ -47,13 +48,26 @@ export default function CalculatorValidationPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "Dataset",
+          "@id": `${absoluteUrl(pagePath)}#dataset`,
           name: "F1 Composite FRP Calculator Section-Property Validation Benchmarks",
           description: "Twelve reproducible closed-form benchmarks for area and strong-axis second moment of area across five profile families.",
           url: absoluteUrl(pagePath),
+          version: "1.0",
           datePublished: publishedAt,
           dateModified: updatedAt,
-          creator: { "@id": "https://www.f1composite.com/#organization" },
-          license: absoluteUrl("/terms"),
+          inLanguage: "en",
+          isAccessibleForFree: true,
+          isPartOf: websiteRef,
+          creator: orgRef,
+          publisher: orgRef,
+          license: OPEN_DATA_LICENSE,
+          keywords: [
+            "FRP section properties",
+            "pultruded profile validation",
+            "moment of inertia benchmark",
+            "EN 13706",
+            "ASCE/SEI 74-23",
+          ],
           variableMeasured: ["Cross-sectional area A (mm²)", "Second moment of area Ix (mm⁴)", "Relative error (%)"],
           measurementTechnique: "Closed-form geometry benchmark recomputed during static site generation",
         }}

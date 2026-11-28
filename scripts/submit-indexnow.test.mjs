@@ -5,10 +5,12 @@ import { loadProjectModule } from "./load-project-module.mjs";
 import {
   affectsDatasheetPages,
   affectsSpecialistGuides,
+  changedCaseStudySlugs,
   changedSlugs,
   indexedDatasheetRoutes,
   isSubmittableRoute,
   normalizeUrls,
+  parseCaseStudyBlocks,
   parseIndexedDatasheetSlugs,
   parseSlugBlocks,
   parseSpecialistGuideRoutes,
@@ -33,10 +35,21 @@ test("maps static App Router page files to canonical paths", () => {
 });
 
 test("leaves private and noindex routes out of automatic submissions", () => {
-  for (const route of ["/admin", "/api/chat", "/datasheets/i-100x50x6", "/search", "/tools/profile-finder/embed"]) {
+  for (const route of [
+    "/admin",
+    "/api/chat",
+    "/datasheets/i-100x50x6",
+    "/search",
+    "/tools/profile-finder/embed",
+    "/privacy",
+    "/terms",
+    "/sourcing/equipment",
+    "/sourcing/pultrusion-machines",
+    "/sourcing/slitting-cutting-equipment",
+  ]) {
     assert.equal(isSubmittableRoute(route), false, route);
   }
-  for (const route of ["/", "/tools/profile-finder", "/searchlight", "/resources/downloads"]) {
+  for (const route of ["/", "/tools/profile-finder", "/searchlight", "/resources/downloads", "/sourcing/pultrusion-dies"]) {
     assert.equal(isSubmittableRoute(route), true, route);
   }
 });
@@ -91,4 +104,27 @@ test("recognizes the files that render datasheet pages", () => {
   for (const file of ["app/datasheets/page.tsx", "app/products/frp-gratings/page.tsx", "lib/datasheetHighlights.ts"]) {
     assert.ok(!affectsDatasheetPages(file), file);
   }
+});
+
+test("parses report verification, author, unit-conversion and case-study dynamic slugs", () => {
+  const verificationsSource = readFileSync(new URL("../content/data/reportVerification.ts", import.meta.url), "utf8");
+  const { reportVerifications } = loadProjectModule("content/data/reportVerification.ts");
+  assert.deepEqual([...parseSlugBlocks(verificationsSource).keys()], reportVerifications.map((item) => item.slug));
+
+  const authorsSource = readFileSync(new URL("../lib/authors.ts", import.meta.url), "utf8");
+  const { authors } = loadProjectModule("lib/authors.ts");
+  assert.deepEqual([...parseSlugBlocks(authorsSource).keys()], authors.map((author) => author.slug));
+
+  const unitSource = readFileSync(new URL("../lib/unitConversionPages.ts", import.meta.url), "utf8");
+  const { UNIT_CONVERSION_PAGES } = loadProjectModule("lib/unitConversionPages.ts");
+  assert.deepEqual([...parseSlugBlocks(unitSource).keys()], UNIT_CONVERSION_PAGES.map((page) => page.slug));
+
+  const caseStudySource = readFileSync(new URL("../app/case-studies/[slug]/page.tsx", import.meta.url), "utf8");
+  const caseSlugs = [...parseCaseStudyBlocks(caseStudySource).keys()];
+  assert.equal(caseSlugs.length, 9);
+  assert.ok(caseSlugs.includes("european-bridge-deck") && caseSlugs.includes("factory-access-staircase"));
+
+  const beforeCase = `const caseStudyData = {\n  "alpha": {\n    title: "Old",\n  },\n};\n`;
+  const afterCase = `const caseStudyData = {\n  "alpha": {\n    title: "New",\n  },\n  "beta": {\n    title: "Added",\n  },\n};\n`;
+  assert.deepEqual([...changedCaseStudySlugs(beforeCase, afterCase)].sort(), ["alpha", "beta"]);
 });

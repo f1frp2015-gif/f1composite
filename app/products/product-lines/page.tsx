@@ -135,6 +135,7 @@ export default function ProductsPage() {
           })}
         </ul>
         <p className="mt-[24px] flex flex-wrap gap-x-[24px] gap-y-[8px] text-f14">
+          <Link href="/products/rtrc-fiberglass-conduit" className={link}>RTRC fiberglass electrical conduit</Link>
           <Link href="/industries" className={link}>Find your industry</Link>
           <Link href="/applications" className={link}>Explore applications</Link>
           <Link href="/pultruded-frp-profiles" className={link}>Pultruded FRP & GRP overview</Link>

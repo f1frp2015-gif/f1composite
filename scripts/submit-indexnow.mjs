@@ -43,7 +43,7 @@ export function routeFromPageFile(file) {
 }
 
 export function parseSlugBlocks(source) {
-  const matches = [...source.matchAll(/^  \{\r?\n    slug:\s*"([^"]+)"/gm)];
+  const matches = [...source.matchAll(/^  \{\r?\n(?:    [^\r\n]+\r?\n){0,4}?    slug:\s*"([^"]+)"/gm)];
   const blocks = new Map();
 
   for (let index = 0; index < matches.length; index += 1) {
@@ -53,6 +53,39 @@ export function parseSlugBlocks(source) {
   }
 
   return blocks;
+}
+
+export function parseCaseStudyBlocks(source) {
+  const start = source.indexOf("const caseStudyData");
+  if (start === -1) return new Map();
+  const bodyStart = source.indexOf("= {", start);
+  if (bodyStart === -1) return new Map();
+  const section = source.slice(bodyStart);
+  const end = section.search(/\r?\n\};/);
+  const slice = end === -1 ? section : section.slice(0, end);
+  const matches = [...slice.matchAll(/^  "([a-z0-9-]+)":\s*\{/gm)];
+  const blocks = new Map();
+  for (let index = 0; index < matches.length; index += 1) {
+    const match = matches[index];
+    const next = matches[index + 1];
+    blocks.set(match[1], slice.slice(match.index, next?.index ?? slice.length).trim());
+  }
+  return blocks;
+}
+
+export function changedCaseStudySlugs(beforeSource, afterSource) {
+  const before = parseCaseStudyBlocks(beforeSource);
+  const after = parseCaseStudyBlocks(afterSource);
+  const changed = new Set();
+
+  for (const [slug, block] of after) {
+    if (before.get(slug) !== block) changed.add(slug);
+  }
+  for (const slug of before.keys()) {
+    if (!after.has(slug)) changed.add(slug);
+  }
+
+  return changed;
 }
 
 export function changedSlugs(beforeSource, afterSource) {
@@ -105,12 +138,23 @@ function parseNameStatus(output) {
     });
 }
 
+// Intentional crawlable noindex routes (legal and 2026-11-19 keyword-split
+// equipment pages) must not be pushed to search engines as landing pages.
+const NOINDEX_ROUTES = new Set([
+  "/privacy",
+  "/terms",
+  "/sourcing/equipment",
+  "/sourcing/pultrusion-machines",
+  "/sourcing/slitting-cutting-equipment",
+]);
+
 // Private and intentionally noindex application surfaces are not search
 // landing pages. Deleted/redirected exceptions can still be sent through
 // the workflow's explicit manual URL input. The indexed datasheet pilot
 // pages are added separately in collectChangedPaths.
 export function isSubmittableRoute(route) {
   if (!route || !route.startsWith("/")) return false;
+  if (NOINDEX_ROUTES.has(route)) return false;
   return !/^\/(?:admin|api|datasheets|search)(?:\/|$)/.test(route) && !route.endsWith("/embed");
 }
 
@@ -217,6 +261,40 @@ export function collectChangedPaths(beforeRef, afterRef) {
   }
   if (changedFiles.has("app/applications/[slug]/page.tsx")) {
     addAllRecordRoutes(paths, afterApplications || beforeApplications, "/applications");
+  }
+
+  const dynamicRecordRoutes = [
+    { dataFile: "content/data/reportVerification.ts", templateFile: "app/resources/evidence/[slug]/page.tsx", prefix: "/resources/evidence", hub: "/resources/evidence" },
+    { dataFile: "lib/authors.ts", templateFile: "app/about/authors/[slug]/page.tsx", prefix: "/about/authors", hub: "/about/authors" },
+    { dataFile: "lib/unitConversionPages.ts", templateFile: "app/tools/frp-unit-converter/[pair]/page.tsx", prefix: "/tools/frp-unit-converter", hub: "/tools/frp-unit-converter" },
+  ];
+  for (const { dataFile, templateFile, prefix, hub } of dynamicRecordRoutes) {
+    const beforeData = sourceAt(beforeRef, dataFile);
+    const afterData = sourceAt(afterRef, dataFile);
+    if (changedFiles.has(dataFile)) {
+      for (const slug of changedSlugs(beforeData, afterData)) addPath(paths, `${prefix}/${slug}`);
+      addPath(paths, hub);
+    }
+    if (changedFiles.has(templateFile)) {
+      addAllRecordRoutes(paths, afterData || beforeData, prefix);
+    }
+  }
+
+  const caseStudyPageFile = "app/case-studies/[slug]/page.tsx";
+  if (changedFiles.has(caseStudyPageFile) || changedFiles.has("content/data/caseStudyImages.ts")) {
+    const beforeCaseStudies = sourceAt(beforeRef, caseStudyPageFile);
+    const afterCaseStudies = sourceAt(afterRef, caseStudyPageFile);
+    const changedCaseSlugs = changedFiles.has("content/data/caseStudyImages.ts")
+      ? new Set([...parseCaseStudyBlocks(beforeCaseStudies).keys(), ...parseCaseStudyBlocks(afterCaseStudies).keys()])
+      : changedCaseStudySlugs(beforeCaseStudies, afterCaseStudies);
+    if (changedCaseSlugs.size > 0) {
+      for (const slug of changedCaseSlugs) addPath(paths, `/case-studies/${slug}`);
+    } else {
+      for (const slug of parseCaseStudyBlocks(afterCaseStudies || beforeCaseStudies).keys()) {
+        addPath(paths, `/case-studies/${slug}`);
+      }
+    }
+    addPath(paths, "/case-studies");
   }
 
   if ([...changedFiles].some(affectsSpecialistGuides)) {

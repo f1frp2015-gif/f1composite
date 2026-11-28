@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import ChatPanel from "@/components/chat/ChatPanel";
+import AskChatPanel from "./AskChatPanel";
 import PageHeader from "@/components/layout/PageHeader";
 import PageNav from "@/components/layout/PageNav";
 import PageSection from "@/components/layout/PageSection";
@@ -60,49 +62,17 @@ const topics = [
 
 const link = "font-semibold text-teal-text hover:underline";
 
-interface AskPageProps {
-  searchParams: Promise<{ prefill?: string; q?: string }>;
-}
+// Bare /ask is statically prerendered; query-parameterized variants (?prefill=,
+// ?q=) are read client-side via AskChatPanel inside <Suspense> and receive
+// `X-Robots-Tag: noindex, follow` from next.config.ts headers().
+export const metadata: Metadata = buildPageMetadata({
+  title: "FRP Engineering Advisor & Profile Selection Assistant",
+  description:
+    "Ask the F1 Composite AI advisor about FRP profile selection, resins, standards and documents. Answers link to catalog data and published test reports.",
+  path: "/ask",
+});
 
-// /ask is reached several ways:
-//   • Bare /ask — the canonical, indexable advisor landing page.
-//   • /ask?prefill=... — context-rich CTAs from product/blog/calculator pages
-//     and the site search's no-results exit.
-//   • /ask?q=... — older links from when the WebSite SearchAction pointed
-//     here; it now points to /search.
-// Any query-parametered variant is a transient deep link, not a unique page
-// worth indexing. We return noindex (follow) on ALL param variants so Google
-// stops listing them (incl. the literal {search_term_string} template) under
-// "Alternate page with proper canonical tag". Canonical still points at the
-// bare /ask so any signal consolidates correctly.
-export async function generateMetadata({
-  searchParams,
-}: AskPageProps): Promise<Metadata> {
-  const base = buildPageMetadata({
-    title: "FRP Engineering Advisor & Profile Selection Assistant",
-    description:
-      "Ask the F1 Composite AI advisor about FRP profile selection, resins, standards and documents. Answers link to catalog data and published test reports.",
-    path: "/ask",
-  });
-  const { prefill, q } = await searchParams;
-  if (prefill || q) {
-    return { ...base, robots: { index: false, follow: true } };
-  }
-  return base;
-}
-
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
-    { "@type": "ListItem", position: 2, name: "Tools", item: absoluteUrl("/tools") },
-    { "@type": "ListItem", position: 3, name: "FRP engineering assistant" },
-  ],
-};
-
-export default async function AskPage({ searchParams }: AskPageProps) {
-  const { prefill } = await searchParams;
+export default function AskPage() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
@@ -117,7 +87,6 @@ export default async function AskPage({ searchParams }: AskPageProps) {
   return (
     <>
       <JsonLd data={schema} />
-      <JsonLd data={breadcrumbSchema} />
       <PageHeader
         tag="Tools"
         title="FRP engineering assistant"
@@ -141,7 +110,9 @@ export default async function AskPage({ searchParams }: AskPageProps) {
       <ToolSection label="FRP engineering assistant">
         <div className="grid gap-[20px] lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-[24px]">
           <div className="min-h-[440px] overflow-clip rounded-card border border-border-default bg-white">
-            <ChatPanel fullPage initialPrompt={prefill} suggestions={exampleQuestions} />
+            <Suspense fallback={<ChatPanel fullPage suggestions={exampleQuestions} />}>
+              <AskChatPanel suggestions={exampleQuestions} />
+            </Suspense>
           </div>
           <aside aria-label="Before you ask" className="space-y-[12px] lg:self-start">
             <div className="rounded-card border border-border-default bg-bg2 p-[20px]">

@@ -10,7 +10,7 @@ import { FAQList } from "@/components/ui/FAQ";
 import JsonLd from "@/components/seo/JsonLd";
 import { ProcessTrio } from "@/components/sections/ConceptAnimations";
 import Figure from "@/components/ui/Figure";
-import { buildPageMetadata, absoluteUrl } from "@/lib/seo";
+import { buildPageMetadata, absoluteUrl, orgRef, personRef, websiteRef } from "@/lib/seo";
 import { citationMetaTags } from "@/lib/citation";
 
 const pageTitle = "Pultrusion vs Extrusion vs Filament Winding";
@@ -117,15 +117,18 @@ export default function PultrusionVsExtrusionFilamentWindingPage() {
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "TechArticle",
+    "@id": `${absoluteUrl(pagePath)}#article`,
     headline: pageTitle,
     description: pageDescription,
     url: absoluteUrl(pagePath),
+    mainEntityOfPage: absoluteUrl(pagePath),
     image: absoluteUrl(`${pagePath}/opengraph-image`),
     datePublished: publishedAt,
     dateModified: updatedAt,
-    author: { "@type": "Person", name: authorName },
-    editor: { "@type": "Person", name: reviewedBy },
-    publisher: { "@id": "https://www.f1composite.com/#organization" },
+    isPartOf: websiteRef,
+    author: personRef(authorName),
+    editor: personRef(reviewedBy),
+    publisher: orgRef,
     about: [
       { "@type": "Thing", name: "Pultrusion" },
       { "@type": "Thing", name: "Plastic extrusion" },

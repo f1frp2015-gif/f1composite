@@ -26,7 +26,7 @@ jobs:
           urls: |
             http://localhost:3000/
             http://localhost:3000/what-is-frp
-            http://localhost:3000/products/fenestration-systems
+            http://localhost:3000/products/frp-window-frames
             http://localhost:3000/pultruded-frp-profiles
             http://localhost:3000/regions/frp-pultrusion-supplier-usa
           temporaryPublicStorage: true

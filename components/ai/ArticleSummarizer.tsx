@@ -3,11 +3,11 @@
 import { useState } from "react";
 
 interface ArticleSummarizerProps {
+  slug: string;
   title: string;
-  content: string;
 }
 
-export default function ArticleSummarizer({ title, content }: ArticleSummarizerProps) {
+export default function ArticleSummarizer({ slug, title }: ArticleSummarizerProps) {
   const [summary, setSummary] = useState("");
   const [status, setStatus] = useState<"idle" | "streaming" | "done" | "error">("idle");
 
@@ -18,7 +18,7 @@ export default function ArticleSummarizer({ title, content }: ArticleSummarizerP
       const res = await fetch("/api/summarize", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title, content }),
+        body: JSON.stringify({ slug, title }),
       });
       if (!res.ok || !res.body) {
         setStatus("error");

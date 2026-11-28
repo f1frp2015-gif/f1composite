@@ -86,15 +86,6 @@ export default async function BlogPostPage({ params }: PageProps) {
   const authorSlug = authorSlugByName(post.authorName);
   const authorHref = authorSlug ? `/about/authors/${authorSlug}` : undefined;
   const authorRecord = authorSlug ? authorsBySlug[authorSlug] : undefined;
-  const summarizerContent = post.faq
-    ? [
-        post.content,
-        `## ${post.faq.title}`,
-        ...post.faq.items.map(
-          (item) => `**${item.question}**\n\n${item.answer}`,
-        ),
-      ].join("\n\n")
-    : post.content;
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -110,9 +101,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       absoluteUrl(`/resources/blog/${slug}/opengraph-image`),
     ],
     author: post.authorType === "Organization" ? {
-      "@type": "Organization",
-      name: post.authorName,
-      url: absoluteUrl("/about"),
+      "@id": "https://www.f1composite.com/#organization",
     } : {
       "@type": "Person",
       name: authorRecord?.name ?? post.authorName,
@@ -250,7 +239,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             </div>
 
             <div className="mt-[24px]">
-              <ArticleSummarizer title={post.title} content={summarizerContent} />
+              <ArticleSummarizer slug={slug} title={post.title} />
             </div>
 
             {headings.length >= 2 ? (

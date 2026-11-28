@@ -147,6 +147,88 @@ const IMAGE_ASSET_REDIRECTS = [
   ["/images/products/facade-sunshade/pultruded-frp-sunshade-plate-multilayer-fabric-e40.webp", "/images/f1-photos/pultruded-frp-sunshade-plate-multilayer-fabric-e40.webp"],
 ] as const;
 
+// Additional legacy paths whose apex-host requests must also resolve in a
+// single 301 hop to their final www destination before the catch-all rule.
+const LEGACY_PATH_REDIRECTS = [
+  [
+    "/downloads/f1composite-frp-profile-design-manual-2026.pdf",
+    "/downloads/f1composite-frp-profile-design-manual-2026-rev-b.pdf",
+  ],
+  ["/products", "/products/product-lines"],
+  ["/products/frp-stake", "/products/fiberglass-stakes"],
+  ["/products/frp-stakes", "/products/fiberglass-stakes"],
+  ["/products/fiberglass-stake", "/products/fiberglass-stakes"],
+  ["/products/frp-cable-tray", "/applications/frp-cable-tray-supports"],
+  ["/products/frp-cable-trays", "/applications/frp-cable-tray-supports"],
+  ["/products/fiberglass-cable-tray", "/applications/frp-cable-tray-supports"],
+  ["/products/grp-cable-tray", "/applications/frp-cable-tray-supports"],
+  ["/price-estimator", "/fiberglass-pultruded-profile-price"],
+  ["/applications/cable-tray-supports", "/applications/frp-cable-tray-supports"],
+  ["/applications/cooling-tower-profiles", "/applications/frp-cooling-tower-profiles"],
+  ["/applications/bridge-deck-panels", "/applications/frp-bridge-deck-panels"],
+  ["/applications/solar-mounting-profiles", "/applications/frp-solar-mounting-profiles"],
+  ["/applications/chemical-plant-platforms", "/applications/frp-chemical-plant-platforms"],
+  [
+    "/applications/pedestrian-bridge-superstructures",
+    "/applications/frp-pedestrian-bridge-superstructures",
+  ],
+  [
+    "/case-studies/chemical-plant-platform",
+    "/case-studies/baotou-industrial-gfrp-pu-windows",
+  ],
+  [
+    "/case-studies/fenestration-residential",
+    "/case-studies/wanhua-yantai-zero-carbon-windows",
+  ],
+  [
+    "/case-studies/solar-farm-mounting",
+    "/case-studies/chongqing-rooftop-pv-frp-rail",
+  ],
+  ["/technology/calculator", "/frp-profile-calculator"],
+  ["/frp-calculator", "/frp-profile-calculator"],
+  [
+    "/resources/ddp-tariff-hs-code-guide",
+    "/resources/frp-pultrusion-fob-ddp-export-guide",
+  ],
+  [
+    "/resources/blog/pultruded-spar-cap-laminates-wind-blades-gfrp-cfrp",
+    "/resources/blog/gfrp-pultruded-spar-cap-fatigue-wind-blade",
+  ],
+  ["/resources/blog/what-is-pultrusion", "/technology/pultrusion-process"],
+  [
+    "/resources/blog/frp-window-profiles-powder-coating-aluminium-finish",
+    "/resources/blog/frp-window-profiles-powder-coating-aluminum-finish",
+  ],
+  [
+    "/resources/blog/frp-vs-aluminium-window-frames-comparison",
+    "/technology/frp-vs-aluminum-windows",
+  ],
+  [
+    "/resources/blog/frp-vs-aluminum-window-frames-comparison",
+    "/technology/frp-vs-aluminum-windows",
+  ],
+  [
+    "/resources/blog/what-leading-pultrusion-peers-are-signaling-2026",
+    "/resources/blog/pultrusion-industry-trends-2026",
+  ],
+  [
+    "/resources/blog/what-industry-associations-are-prioritizing-pultrusion-2026",
+    "/resources/blog/pultrusion-industry-trends-2026",
+  ],
+  [
+    "/resources/blog/what-jec-world-and-camx-reveal-about-pultrusion-2026",
+    "/resources/blog/pultrusion-industry-trends-2026",
+  ],
+  [
+    "/resources/blog/what-high-end-technical-forums-reveal-about-pultrusion-2026",
+    "/resources/blog/pultrusion-industry-trends-2026",
+  ],
+  [
+    "/resources/blog/recent-pultrusion-patents-and-new-technology-paths-2026",
+    "/resources/blog/pultrusion-industry-trends-2026",
+  ],
+] as const;
+
 const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
@@ -162,29 +244,19 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // Resolve migrated apex-host URLs directly to their final canonical URL.
-      // These specific rules must precede the catch-all host normalization rule
-      // below; otherwise an apex request first lands on the same legacy path at
-      // www and needs a second application-level redirect.
-      ...KEYWORD_PATH_REDIRECTS.map(([source, destination]) => ({
+      // Resolve every migrated apex-host URL directly to its final canonical
+      // www URL in a single 301 hop. These specific rules must precede the
+      // catch-all host normalization rule below.
+      ...[
+        ...KEYWORD_PATH_REDIRECTS,
+        ...IMAGE_ASSET_REDIRECTS,
+        ...LEGACY_PATH_REDIRECTS,
+      ].map(([source, destination]) => ({
         source,
         has: [{ type: "host" as const, value: APEX_HOST }],
         destination: `${CANONICAL_ORIGIN}${destination}`,
         statusCode: 301 as const,
       })),
-      ...IMAGE_ASSET_REDIRECTS.map(([source, destination]) => ({
-        source,
-        has: [{ type: "host" as const, value: APEX_HOST }],
-        destination: `${CANONICAL_ORIGIN}${destination}`,
-        statusCode: 301 as const,
-      })),
-      // The withdrawn design manual Rev. A (April 2026) is replaced by Rev. B;
-      // links already sent land on the current edition.
-      {
-        source: "/downloads/f1composite-frp-profile-design-manual-2026.pdf",
-        destination: "/downloads/f1composite-frp-profile-design-manual-2026-rev-b.pdf",
-        permanent: true,
-      },
       // Bing reported these two URLs as 404 (2026-11-08). Neither page ever
       // existed in this repo; send them to the pages they were reaching for.
       {
@@ -197,21 +269,28 @@ const nextConfig: NextConfig = {
         destination: `${CANONICAL_ORIGIN}/resources/blog/frp-grating-vs-steel-grating-cost-comparison`,
         statusCode: 301,
       },
-      // Normalize every other apex-host URL to www. Vercel's production domain
-      // must also use www as primary so HTTP apex requests do not receive an
-      // additional platform-level HTTPS hop in front of this rule.
+      // Normalize every other apex-host URL to www in one 301 hop. Vercel's
+      // production domain must also use www as primary so HTTP apex requests
+      // do not receive an additional platform-level HTTPS hop in front.
       {
         source: "/:path*",
         has: [{ type: "host", value: APEX_HOST }],
         destination: `${CANONICAL_ORIGIN}/:path*`,
-        permanent: true,
+        statusCode: 301,
+      },
+      // The withdrawn design manual Rev. A (April 2026) is replaced by Rev. B;
+      // links already sent land on the current edition.
+      {
+        source: "/downloads/f1composite-frp-profile-design-manual-2026.pdf",
+        destination: "/downloads/f1composite-frp-profile-design-manual-2026-rev-b.pdf",
+        statusCode: 301,
       },
       // /products lands on the all-products hub the main navigation uses;
       // /pultruded-frp-profiles stays the profile-family hub.
       {
         source: "/products",
         destination: "/products/product-lines",
-        permanent: true,
+        statusCode: 301,
       },
       // Consolidate common singular and FRP-name variants into the commercial
       // query owner. These are aliases only; the canonical plural keyword path
@@ -223,7 +302,7 @@ const nextConfig: NextConfig = {
       ].map((source) => ({
         source,
         destination: "/products/fiberglass-stakes",
-        permanent: true,
+        statusCode: 301 as const,
       })),
       // Product-style cable tray URLs (guessable, and used as ad destinations)
       // consolidate into the single cable management owner page.
@@ -242,10 +321,10 @@ const nextConfig: NextConfig = {
       {
         source: "/price-estimator",
         destination: "/fiberglass-pultruded-profile-price",
-        permanent: true,
+        statusCode: 301,
       },
       // 2026-07-30 keyword-path migration. Keep every previously published
-      // product/tool URL as a permanent redirect while all internal signals
+      // product/tool URL as a permanent 301 redirect while all internal signals
       // point directly at the new canonical route.
       ...KEYWORD_PATH_REDIRECTS.map(([source, destination]) => ({
         source,
@@ -269,7 +348,7 @@ const nextConfig: NextConfig = {
       ].map((slug) => ({
         source: `/applications/${slug}`,
         destination: `/applications/frp-${slug}`,
-        permanent: true,
+        statusCode: 301 as const,
       })),
       // 2026-09-24: case-study slugs renamed to match their content.
       ...[
@@ -279,12 +358,12 @@ const nextConfig: NextConfig = {
       ].map(([from, to]) => ({
         source: `/case-studies/${from}`,
         destination: `/case-studies/${to}`,
-        permanent: true,
+        statusCode: 301 as const,
       })),
       {
         source: "/technology/calculator",
         destination: "/frp-profile-calculator",
-        permanent: true,
+        statusCode: 301,
       },
       {
         source: "/frp-calculator",
@@ -299,60 +378,60 @@ const nextConfig: NextConfig = {
       {
         source: "/resources/blog/pultruded-spar-cap-laminates-wind-blades-gfrp-cfrp",
         destination: "/resources/blog/gfrp-pultruded-spar-cap-fatigue-wind-blade",
-        permanent: true,
+        statusCode: 301,
       },
       // Consolidated into the deeper process owner to remove same-intent
       // keyword competition while preserving backlinks to the old article.
       {
         source: "/resources/blog/what-is-pultrusion",
         destination: "/technology/pultrusion-process",
-        permanent: true,
+        statusCode: 301,
       },
       // British → American slug normalization (commit 835a240) renamed these
       // posts. Preserve the indexed URLs so Google's links don't 404.
       {
         source: "/resources/blog/frp-window-profiles-powder-coating-aluminium-finish",
         destination: "/resources/blog/frp-window-profiles-powder-coating-aluminum-finish",
-        permanent: true,
+        statusCode: 301,
       },
       {
         source: "/resources/blog/frp-vs-aluminium-window-frames-comparison",
         destination: "/technology/frp-vs-aluminum-windows",
-        permanent: true,
+        statusCode: 301,
       },
       // 2026-09-24: the FRP-vs-aluminum post duplicated the master comparison
       // page's head query and structure; consolidate into the master page.
       {
         source: "/resources/blog/frp-vs-aluminum-window-frames-comparison",
         destination: "/technology/frp-vs-aluminum-windows",
-        permanent: true,
+        statusCode: 301,
       },
       // 2026-06-02: consolidated 5 thin "2026 signal" observation posts into a
       // single trends briefing. Preserve the indexed URLs.
       {
         source: "/resources/blog/what-leading-pultrusion-peers-are-signaling-2026",
         destination: "/resources/blog/pultrusion-industry-trends-2026",
-        permanent: true,
+        statusCode: 301,
       },
       {
         source: "/resources/blog/what-industry-associations-are-prioritizing-pultrusion-2026",
         destination: "/resources/blog/pultrusion-industry-trends-2026",
-        permanent: true,
+        statusCode: 301,
       },
       {
         source: "/resources/blog/what-jec-world-and-camx-reveal-about-pultrusion-2026",
         destination: "/resources/blog/pultrusion-industry-trends-2026",
-        permanent: true,
+        statusCode: 301,
       },
       {
         source: "/resources/blog/what-high-end-technical-forums-reveal-about-pultrusion-2026",
         destination: "/resources/blog/pultrusion-industry-trends-2026",
-        permanent: true,
+        statusCode: 301,
       },
       {
         source: "/resources/blog/recent-pultrusion-patents-and-new-technology-paths-2026",
         destination: "/resources/blog/pultrusion-industry-trends-2026",
-        permanent: true,
+        statusCode: 301,
       },
     ];
   },
@@ -378,6 +457,43 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // Static public assets use descriptive / versioned paths; cache them
+      // aggressively at browsers and CDN edges to avoid ETag roundtrips.
+      ...[
+        "/images/:path*",
+        "/brand/:path*",
+        "/cad/:path*",
+        "/downloads/:path*",
+        "/videos/:path*",
+      ].map((source) => ({
+        source,
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      })),
+      // Keep parameterized tool/evidence/advisor URLs out of search indexes
+      // at the HTTP header level (including non-JS crawlers) while bare routes
+      // stay static/ISR and indexable.
+      ...["shape", "dmin", "dmax", "kg", "ix", "sort", "cmp"].map((key) => ({
+        source: "/tools/profile-finder",
+        has: [{ type: "query" as const, key }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+      })),
+      ...["category", "profile", "section", "formulation", "revision"].map(
+        (key) => ({
+          source: "/resources/evidence",
+          has: [{ type: "query" as const, key }],
+          headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+        }),
+      ),
+      ...["prefill", "q"].map((key) => ({
+        source: "/ask",
+        has: [{ type: "query" as const, key }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+      })),
       ...[
         "/frp-profile-calculator/embed",
         "/frp-span-tables/embed",

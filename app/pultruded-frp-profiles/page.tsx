@@ -20,7 +20,7 @@ import { loadFamilySizes, type ProfileCategory } from "@/lib/catalog/familySizes
 import { applicationCovers, coverFor, toolCovers } from "@/lib/covers";
 import { assembleDocuments } from "@/lib/documents";
 import { buildRfqHref } from "@/lib/rfq";
-import { buildPageMetadata, absoluteUrl } from "@/lib/seo";
+import { buildPageMetadata, absoluteUrl, orgRef, personRef, websiteRef } from "@/lib/seo";
 
 // The size summary reads the same catalog as the family pages (DB-backed,
 // seed fallback); refresh hourly like them.
@@ -310,6 +310,7 @@ export default async function PultrudedFRPProfilesHubPage() {
   const collectionSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
+    "@id": `${absoluteUrl(pagePath)}#collection`,
     name: "Pultruded FRP Profiles — Standard Sizes & Custom Sections",
     alternateName: [
       "F1 pultruded profiles",
@@ -318,11 +319,7 @@ export default async function PultrudedFRPProfilesHubPage() {
     ],
     url: absoluteUrl(pagePath),
     description: pageDescription,
-    isPartOf: {
-      "@type": "WebSite",
-      name: "F1 Composite",
-      url: "https://www.f1composite.com",
-    },
+    isPartOf: websiteRef,
     about: {
       "@type": "Thing",
       name: "Pultruded Fiber-Reinforced Polymer Profiles",
@@ -336,19 +333,9 @@ export default async function PultrudedFRPProfilesHubPage() {
     })),
     dateModified: LAST_UPDATED,
     lastReviewed: LAST_UPDATED,
-    reviewedBy: {
-      "@type": "Person",
-      name: REVIEWER.name,
-      jobTitle: REVIEWER.title,
-      url: absoluteUrl(`/about/authors/${REVIEWER.slug}`),
-    },
-    author: {
-      "@type": "Person",
-      name: AUTHOR.name,
-      jobTitle: AUTHOR.title,
-      url: absoluteUrl(`/about/authors/${AUTHOR.slug}`),
-    },
-    publisher: { "@id": "https://www.f1composite.com/#organization" },
+    reviewedBy: personRef(REVIEWER.slug, { name: REVIEWER.name, jobTitle: REVIEWER.title }),
+    author: personRef(AUTHOR.slug, { name: AUTHOR.name, jobTitle: AUTHOR.title }),
+    publisher: orgRef,
   };
 
   const documents = assembleDocuments().filter((document) => document.file && hubDownloads.includes(document.file));

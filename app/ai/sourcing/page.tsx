@@ -8,18 +8,10 @@ import RelatedLinks from "@/components/sections/RelatedLinks";
 import InnerCTA from "@/components/sections/InnerCTA";
 import JsonLd from "@/components/seo/JsonLd";
 import { supplyTerms } from "@/content/data/company";
-import { buildPageMetadata, absoluteUrl } from "@/lib/seo";
+import { buildPageMetadata, absoluteUrl, orgRef, websiteRef } from "@/lib/seo";
 import SourcingWizard from "./SourcingWizard";
 
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
-    { "@type": "ListItem", position: 2, name: "Tools", item: absoluteUrl("/tools") },
-    { "@type": "ListItem", position: 3, name: "FRP sourcing assistant" },
-  ],
-};
+const pagePath = "/ai/sourcing";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "AI FRP Sourcing Assistant — Free Project Specification",
@@ -84,26 +76,28 @@ export default function SourcingPage() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
+    "@id": `${absoluteUrl(pagePath)}#webapp`,
     name: "AI FRP Sourcing Assistant — F1 Composite",
-    url: absoluteUrl("/ai/sourcing"),
+    url: absoluteUrl(pagePath),
     description:
       "Free AI-powered FRP profile sourcing assistant. Describe your application and receive a specification recommendation, certification guidance, relevant case studies, and a direct path to factory pricing in one response. No login required.",
     applicationCategory: "EngineeringApplication",
     operatingSystem: "Web",
     isAccessibleForFree: true,
     inLanguage: "en",
+    isPartOf: websiteRef,
     offers: {
       "@type": "Offer",
       price: "0",
       priceCurrency: "USD",
     },
-    creator: { "@id": "https://www.f1composite.com/#organization" },
+    creator: orgRef,
+    publisher: orgRef,
   };
 
   return (
     <>
       <JsonLd data={schema} />
-      <JsonLd data={breadcrumbSchema} />
       <PageHeader
         tag="Tools"
         title="FRP sourcing assistant"

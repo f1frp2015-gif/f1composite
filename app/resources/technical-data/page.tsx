@@ -6,14 +6,20 @@ import PageNav from "@/components/layout/PageNav";
 import PageSection from "@/components/layout/PageSection";
 import InnerCTA from "@/components/sections/InnerCTA";
 import JsonLd from "@/components/seo/JsonLd";
-import { buildPageMetadata, absoluteUrl } from "@/lib/seo";
+import { buildPageMetadata, absoluteUrl, orgRef, websiteRef } from "@/lib/seo";
+import { OPEN_DATA_LICENSE } from "@/lib/datasetFiles";
 import { E23_MIN, E23_ISO_PUBLISHED, PROPERTY_ROWS, TYP_NOTE } from "@/lib/catalog/en13706";
+import { DESIGN_MANUAL } from "@/content/data/designManual";
+import { evidenceRevision } from "@/content/data/engineeringEvidence";
+import { verificationPath } from "@/content/data/reportVerification";
+
+const pagePath = "/resources/technical-data";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "FRP Technical Data — Material Properties & Test Methods",
   description:
     "FRP material properties and original SGS full-section reports: 40.8 and 41.5 GPa E40-class results, EN 13706 test methods and sample-specific scope notes.",
-  path: "/resources/technical-data",
+  path: pagePath,
   image: "/resources/technical-data/opengraph-image",
 });
 
@@ -40,17 +46,38 @@ export default function TechnicalDataPage() {
   const datasetSchema = {
     "@context": "https://schema.org",
     "@type": "Dataset",
+    "@id": `${absoluteUrl(pagePath)}#dataset`,
     name: "F1 Composite FRP Profile Technical Data",
     description:
-      "Mechanical properties, density, glass content, and reference test standards for pultruded E-glass polyester FRP profiles.",
-    url: absoluteUrl("/resources/technical-data"),
-    creator: { "@id": "https://www.f1composite.com/#organization" },
-    license: absoluteUrl("/terms"),
+      "Mechanical properties, density, glass content, and reference test standards for pultruded E-glass polyester FRP profiles (EN 13706 Grade E23).",
+    url: absoluteUrl(pagePath),
+    version: `${DESIGN_MANUAL.code} Rev. ${DESIGN_MANUAL.revision}`,
+    dateModified: evidenceRevision,
+    inLanguage: "en",
+    isPartOf: websiteRef,
+    creator: orgRef,
+    publisher: orgRef,
+    license: OPEN_DATA_LICENSE,
     isAccessibleForFree: true,
+    measurementTechnique:
+      "EN 13706-2 and EN 13706-3 coupon and full-section test methods (EN ISO 527-4, EN ISO 14125, EN ISO 14130, EN ISO 604, EN ISO 1183, EN ISO 1172, ASTM D2583)",
+    variableMeasured: [
+      ...PROPERTY_ROWS.map((row) => `${row.label}${row.unit ? ` (${row.unit})` : ""}`),
+      "Density (g/cm³)",
+      "Glass content (% by weight)",
+    ],
+    distribution: [
+      {
+        "@type": "DataDownload",
+        encodingFormat: "application/pdf",
+        contentUrl: absoluteUrl(DESIGN_MANUAL.file),
+      },
+    ],
     keywords: [
       "FRP mechanical properties",
       "pultruded fiberglass specifications",
       "E-glass polyester data sheet",
+      "EN 13706 Grade E23",
       "ASTM D638 tensile strength",
       "ASTM D790 flexural modulus",
     ],
@@ -63,6 +90,7 @@ export default function TechnicalDataPage() {
         tag="Technical Data"
         title="FRP technical data — material properties & specifications"
         description="Published mechanical and physical properties for the standard pultruded E-glass profile laminate, with grade minimums, test methods, and guidance for using the data in member design."
+        updated={evidenceRevision}
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Resources", href: "/resources" },
@@ -133,7 +161,20 @@ export default function TechnicalDataPage() {
           ILSS is published at 30 MPa, above the EN 13706 minimum of 25 MPa (FRP Profile Design
           Manual DOC-PF-2026-EN Rev. B). {TYP_NOTE} Values apply to the standard general-purpose
           laminate; fire-retardant, vinyl ester, epoxy, polyurethane and phenolic systems each have
-          their own formulation sheet on the per-size datasheets.
+          their own formulation sheet on the per-size datasheets. For published third-party
+          laboratory reports and how to verify each original file with SGS, see{" "}
+          <Link href={verificationPath("sgs-shin2608002943cm01")} className="font-semibold text-teal-text underline underline-offset-4">
+            SGS SHIN2608002943CM01_EN verification
+          </Link>
+          ,{" "}
+          <Link href={verificationPath("sgs-shin2608002943cm02")} className="font-semibold text-teal-text underline underline-offset-4">
+            SGS SHIN2608002943CM02_EN verification
+          </Link>{" "}
+          and{" "}
+          <Link href={verificationPath("sgs-gzmr260702529004")} className="font-semibold text-teal-text underline underline-offset-4">
+            SGS UL 94 V-0 report GZMR260702529004 verification
+          </Link>
+          .
         </p>
       </PageSection>
 

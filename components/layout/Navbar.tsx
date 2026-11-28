@@ -387,6 +387,7 @@ export default function Navbar() {
             alt=""
             width={59}
             height={36}
+            loading="eager"
           />
           <span className="hidden whitespace-nowrap text-f16 font-extrabold leading-none tracking-[-0.01em] text-t1 min-[390px]:inline lg:text-f18 lg:max-xl:hidden">
             F1 Composite

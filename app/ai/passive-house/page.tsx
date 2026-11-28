@@ -8,20 +8,10 @@ import RelatedLinks from "@/components/sections/RelatedLinks";
 import InnerCTA from "@/components/sections/InnerCTA";
 import JsonLd from "@/components/seo/JsonLd";
 import EmbedCode from "@/components/tools/EmbedCode";
-import { buildPageMetadata, absoluteUrl } from "@/lib/seo";
+import { buildPageMetadata, absoluteUrl, orgRef, websiteRef } from "@/lib/seo";
 import PassiveHouseWizard from "./PassiveHouseWizard";
 
 const pagePath = "/ai/passive-house";
-
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
-    { "@type": "ListItem", position: 2, name: "Tools", item: absoluteUrl("/tools") },
-    { "@type": "ListItem", position: 3, name: "Passive House window selector" },
-  ],
-};
 
 export const metadata: Metadata = buildPageMetadata({
   title: "AI Passive House Window Selector — PHI Window Tool",
@@ -60,26 +50,28 @@ export default function PassiveHousePage() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
+    "@id": `${absoluteUrl(pagePath)}#webapp`,
     name: "AI Passive House Window Selector — F1 Composite",
-    url: absoluteUrl("/ai/passive-house"),
+    url: absoluteUrl(pagePath),
     description:
       "Free AI-powered passive house fenestration selector — matches PHI climate class, target U-value, and building typology to F1 Composite PHI-certified FRP window series. No login required.",
     applicationCategory: "EngineeringApplication",
     operatingSystem: "Web",
     isAccessibleForFree: true,
     inLanguage: "en",
+    isPartOf: websiteRef,
     offers: {
       "@type": "Offer",
       price: "0",
       priceCurrency: "USD",
     },
-    creator: { "@id": "https://www.f1composite.com/#organization" },
+    creator: orgRef,
+    publisher: orgRef,
   };
 
   return (
     <>
       <JsonLd data={schema} />
-      <JsonLd data={breadcrumbSchema} />
       <PageHeader
         tag="Tools"
         title="Passive House window selector"

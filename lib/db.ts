@@ -9,10 +9,20 @@ import { acquisitionChannel, acquisitionReferrer, parseAcquisition, type Acquisi
 // introspection). getSql() returns null when no connection string is present, so
 // every caller can fall back gracefully (the contact form stays email-only until
 // the database is configured).
+const globalForPostgres = globalThis as typeof globalThis & {
+  __f1CompositeSqlPools?: Map<string, postgres.Sql>;
+};
+
 function getSql() {
   const url = process.env.DATABASE_URL || process.env.POSTGRES_URL;
   if (!url) return null;
-  return postgres(url);
+  const pools = (globalForPostgres.__f1CompositeSqlPools ??= new Map<string, postgres.Sql>());
+  let sql = pools.get(url);
+  if (!sql) {
+    sql = postgres(url, { max: 5, idle_timeout: 20, connect_timeout: 10 });
+    pools.set(url, sql);
+  }
+  return sql;
 }
 
 export function dbConfigured(): boolean {

@@ -262,7 +262,8 @@ export default async function DatasheetPage({
                   width={SECTION_DRAWING_SIZE.width}
                   height={SECTION_DRAWING_SIZE.height}
                   sizes="(min-width: 1024px) 560px, 100vw"
-                  priority
+                  preload
+                  fetchPriority="high"
                   className="mx-auto h-auto w-full"
                 />
               ) : product.geometry ? (

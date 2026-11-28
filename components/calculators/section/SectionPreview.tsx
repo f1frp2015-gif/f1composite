@@ -41,7 +41,9 @@ export default function SectionPreview({
   tf: number;
   look: SectionLook;
 }) {
-  const [view, setView] = useState<"3d" | "drawing">("3d");
+  // Default to the zero-WebGL 2D drawing so three.js (~575 KB raw) is fetched
+  // only when the user explicitly opens the interactive 3D view.
+  const [view, setView] = useState<"3d" | "drawing">("drawing");
   // flips false when the browser can't create a WebGL context — drawing only
   const [webglOk, setWebglOk] = useState(true);
 

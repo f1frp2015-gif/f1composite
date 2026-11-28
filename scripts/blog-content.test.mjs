@@ -64,7 +64,7 @@ test("video and legacy subheading blocks survive extraction, while raw HTML stay
   const content = "**A short subheading**\n\n[video:/images/test.mp4|Manufacturing demonstration]\n\n<script>alert('test')</script>";
   const html = render(content);
   assert.match(html, /<h3 id="a-short-subheading"/);
-  assert.match(html, /<video src="\/images\/test.mp4" controls="" playsInline="" preload="metadata"/);
+  assert.match(html, /<div class="relative aspect-video bg-black"><video src="\/images\/test\.mp4" controls="" playsInline="" preload="none"/);
   assert.match(html, /Manufacturing demonstration<\/figcaption>/);
   assert.doesNotMatch(html, /<script>/);
   assert.match(html, /&lt;script&gt;/);

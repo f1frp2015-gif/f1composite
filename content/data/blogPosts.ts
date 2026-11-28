@@ -1066,7 +1066,7 @@ The practical takeaway for buyers: **make quotes decomposable.** Ask every suppl
     readTime: "10 min",
     excerpt:
       "The question every fabricator asks before ordering the first container of fiberglass lineals: how much of my line do I have to change? Here is the station-by-station answer (cutting, machining, corner joining, hardware, glazing) from the process differences that matter to the ones that only look scary.",
-    authorName: "Yifan Liu",
+    authorName: "Yifan Liu, Application Engineer",
     authorRole: "Senior Application Engineer, pultruded FRP structural design",
     reviewedBy: "F1 Composite engineering team",
     standards: ["ASTM D3917", "EN 14351-1", "AAMA 2604 / 2605"],
