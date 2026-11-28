@@ -1,6 +1,10 @@
 import { buildSpanTables, DESIGN_BASIS, SPANS_MM } from "@/lib/spanTables";
 import { astmGfrpChartRows, metricGfrpChartRows, GFRP_CHART_DENSITY_GCM3, STEEL_DENSITY_GCM3 } from "@/lib/gfrpRebar";
 import { gratingSpecificationsCsv } from "@/lib/gratingInquiry";
+import { E17_MIN, E23_ISO_PUBLISHED, E23_MIN, PROPERTY_ROWS } from "@/lib/catalog/en13706";
+import { BENCHMARK_TOLERANCE_PERCENT, runSectionPropertyBenchmarks } from "@/lib/frpCalculatorValidation";
+import { e40ReportDate, e40Reports, e40TestMethod } from "@/content/data/e40Evidence";
+import { evidenceRevision } from "@/content/data/engineeringEvidence";
 import { DESIGN_MANUAL } from "@/content/data/designManual";
 import { GRATING_MANUAL } from "@/content/data/gratingManual";
 import { orgRef, SITE_URL, websiteRef } from "@/lib/seo";
@@ -57,6 +61,109 @@ function rebarSizeChartCsv(): string {
   ]);
 }
 
+function e23LaminatePropertiesCsv(): string {
+  const header = [
+    "category",
+    "property",
+    "published_value",
+    "en13706_e23_min",
+    "en13706_e17_min",
+    "unit",
+    "test_method",
+    "source_scope",
+  ];
+  const typicalKeys = new Set(["compressive_l_mpa", "barcol", "water_abs_pct"]);
+  const e23Rows = PROPERTY_ROWS.map((row) => {
+    const pub = E23_ISO_PUBLISHED[row.key as keyof typeof E23_ISO_PUBLISHED];
+    const e23 = E23_MIN[row.key as keyof typeof E23_MIN];
+    const e17 = E17_MIN[row.key as keyof typeof E17_MIN];
+    const scope = typicalKeys.has(row.key)
+      ? "Typical industry value pending F1 certified test data; not specified by EN 13706"
+      : row.key === "shear_mpa"
+        ? `F1 published general-purpose E23-ISO laminate (${DESIGN_MANUAL.code} Rev. ${DESIGN_MANUAL.revision}) above EN 13706-3:2002 Table 1 minimum`
+        : `F1 published general-purpose E23-ISO laminate (${DESIGN_MANUAL.code} Rev. ${DESIGN_MANUAL.revision}); EN 13706-3:2002 Table 1 minimums`;
+    return [
+      "EN 13706 E23 laminate",
+      row.label,
+      typeof pub === "number" ? pub : String(pub),
+      typeof e23 === "number" ? e23 : "Not specified",
+      typeof e17 === "number" ? e17 : "Not specified",
+      row.unit,
+      row.method,
+      scope,
+    ];
+  });
+  const physicalRows: (string | number)[][] = [
+    [
+      "EN 13706 E23 laminate",
+      "Density",
+      E23_ISO_PUBLISHED.density_g_cm3,
+      "Not specified",
+      "Not specified",
+      "g/cm³",
+      "EN ISO 1183",
+      `F1 published general-purpose E23-ISO laminate (${E23_ISO_PUBLISHED.resin})`,
+    ],
+    [
+      "EN 13706 E23 laminate",
+      "Glass content",
+      E23_ISO_PUBLISHED.glass_content,
+      "Not specified",
+      "Not specified",
+      "% by weight",
+      "EN ISO 1172",
+      `F1 published general-purpose E23-ISO laminate (${E23_ISO_PUBLISHED.resin})`,
+    ],
+  ];
+  const sgsRows = e40Reports.map((report) => [
+    "SGS full-section modulus report",
+    `Full-section flexural modulus (spec ${report.specification}, specimen ${report.specimen})`,
+    report.average,
+    E23_MIN.e_l_gpa,
+    E17_MIN.e_l_gpa,
+    "GPa",
+    e40TestMethod,
+    `SGS ${report.reference} (${e40ReportDate}): specimens ${report.values.join("/")} GPa; span ${report.span} mm; sample-specific result, not EN 13706 E40 certification`,
+  ]);
+  return toCsv([header, ...e23Rows, ...physicalRows, ...sgsRows]);
+}
+
+function calculatorValidationBenchmarksCsv(): string {
+  const header = [
+    "benchmark_section",
+    "shape",
+    "h_mm",
+    "b_mm",
+    "tw_mm",
+    "tf_mm",
+    "expected_area_mm2",
+    "engine_area_mm2",
+    "area_error_percent",
+    "expected_ix_mm4",
+    "engine_ix_mm4",
+    "ix_error_percent",
+    "tolerance_percent",
+    "status",
+  ];
+  const rows = runSectionPropertyBenchmarks().map((row) => [
+    row.name,
+    row.shape,
+    row.h,
+    row.b,
+    row.tw,
+    row.tf,
+    fixed(row.expectedArea, 6),
+    fixed(row.actualArea, 6),
+    fixed(row.areaErrorPercent, 6),
+    fixed(row.expectedIx, 6),
+    fixed(row.actualIx, 6),
+    fixed(row.ixErrorPercent, 6),
+    fixed(BENCHMARK_TOLERANCE_PERCENT, 4),
+    row.areaErrorPercent <= BENCHMARK_TOLERANCE_PERCENT && row.ixErrorPercent <= BENCHMARK_TOLERANCE_PERCENT ? "pass" : "fail",
+  ]);
+  return toCsv([header, ...rows]);
+}
+
 export interface DatasetFile {
   id: string;
   /** Public path of the CSV. */
@@ -66,7 +173,9 @@ export interface DatasetFile {
   name: string;
   description: string;
   version: string;
+  datePublished?: string;
   dateModified: string;
+  measurementTechnique?: string;
   keywords: string[];
   variableMeasured: string[];
   csv: () => string;
@@ -121,6 +230,52 @@ export const DATASET_FILES: DatasetFile[] = [
     variableMeasured: ["Depth (mm)", "Bearing-bar center (mm)", "Cross-bar center (mm)", "Nominal weight (kg/m²)", "Open area (%)"],
     csv: () => gratingSpecificationsCsv("pultruded"),
   },
+  {
+    id: "e23-laminate-properties",
+    path: `${DATA_DIR}/e23-laminate-properties.csv`,
+    pagePath: "/resources/technical-data",
+    name: "F1 Composite FRP Profile Technical Data — EN 13706 E23 Laminate & SGS Full-Section Modulus",
+    description: "Published mechanical and physical properties for pultruded E-glass isophthalic polyester profiles alongside EN 13706-3 E23/E17 minimums and sample-specific SGS EN 13706-2 Annex D full-section modulus reports (40.8 and 41.5 GPa).",
+    version: `${DESIGN_MANUAL.code} Rev. ${DESIGN_MANUAL.revision}`,
+    dateModified: evidenceRevision,
+    measurementTechnique:
+      "EN 13706-2 and EN 13706-3 coupon and full-section test methods (EN ISO 527-4, EN ISO 14125, EN ISO 14130, EN ISO 604, EN ISO 1183, EN ISO 1172, ASTM D2583, EN 13706-2 Annex D)",
+    keywords: [
+      "FRP mechanical properties",
+      "pultruded fiberglass specifications",
+      "E-glass polyester data sheet",
+      "EN 13706 Grade E23",
+      "SGS full-section flexural modulus",
+      "EN 13706-2 Annex D",
+    ],
+    variableMeasured: [
+      ...PROPERTY_ROWS.map((row) => `${row.label}${row.unit ? ` (${row.unit})` : ""}`),
+      "Density (g/cm³)",
+      "Glass content (% by weight)",
+      "Full-section flexural modulus (GPa)",
+    ],
+    csv: e23LaminatePropertiesCsv,
+  },
+  {
+    id: "calculator-validation-benchmarks",
+    path: `${DATA_DIR}/calculator-validation-benchmarks.csv`,
+    pagePath: "/frp-profile-calculator/validation",
+    name: "F1 Composite FRP Calculator Section-Property Validation Benchmarks",
+    description: "Twelve reproducible closed-form section-property benchmarks (gross area A and strong-axis second moment of area Ix) across five pultruded profile families, verified against the production geometry engine at build time.",
+    version: "1.0",
+    datePublished: "2026-07-30",
+    dateModified: "2026-07-30",
+    measurementTechnique: "Closed-form geometry benchmark recomputed during static site generation",
+    keywords: [
+      "FRP section properties",
+      "pultruded profile validation",
+      "moment of inertia benchmark",
+      "EN 13706",
+      "ASCE/SEI 74-23",
+    ],
+    variableMeasured: ["Cross-sectional area A (mm²)", "Second moment of area Ix (mm⁴)", "Relative error (%)"],
+    csv: calculatorValidationBenchmarksCsv,
+  },
 ];
 
 export function datasetFile(id: string): DatasetFile {
@@ -140,7 +295,9 @@ export function datasetSchema(id: string) {
     description: file.description,
     url: `${SITE_URL}${file.pagePath}`,
     version: file.version,
+    ...(file.datePublished ? { datePublished: file.datePublished } : {}),
     dateModified: file.dateModified,
+    ...(file.measurementTechnique ? { measurementTechnique: file.measurementTechnique } : {}),
     keywords: file.keywords,
     variableMeasured: file.variableMeasured,
     isPartOf: websiteRef,

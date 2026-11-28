@@ -1,0 +1,17 @@
+﻿category,property,published_value,en13706_e23_min,en13706_e17_min,unit,test_method,source_scope
+EN 13706 E23 laminate,Tensile modulus (longitudinal),23,23,17,GPa,EN ISO 527-4,F1 published general-purpose E23-ISO laminate (DOC-PF-2026-EN Rev. B); EN 13706-3:2002 Table 1 minimums
+EN 13706 E23 laminate,Tensile modulus (transverse),7,7,5,GPa,EN ISO 527-4,F1 published general-purpose E23-ISO laminate (DOC-PF-2026-EN Rev. B); EN 13706-3:2002 Table 1 minimums
+EN 13706 E23 laminate,Tensile strength (longitudinal),240,240,170,MPa,EN ISO 527-4,F1 published general-purpose E23-ISO laminate (DOC-PF-2026-EN Rev. B); EN 13706-3:2002 Table 1 minimums
+EN 13706 E23 laminate,Tensile strength (transverse),50,50,30,MPa,EN ISO 527-4,F1 published general-purpose E23-ISO laminate (DOC-PF-2026-EN Rev. B); EN 13706-3:2002 Table 1 minimums
+EN 13706 E23 laminate,Flexural strength (longitudinal),240,240,170,MPa,EN ISO 14125,F1 published general-purpose E23-ISO laminate (DOC-PF-2026-EN Rev. B); EN 13706-3:2002 Table 1 minimums
+EN 13706 E23 laminate,Flexural strength (transverse),100,100,70,MPa,EN ISO 14125,F1 published general-purpose E23-ISO laminate (DOC-PF-2026-EN Rev. B); EN 13706-3:2002 Table 1 minimums
+EN 13706 E23 laminate,Interlaminar shear strength (ILSS),30,25,15,MPa,EN ISO 14130,F1 published general-purpose E23-ISO laminate (DOC-PF-2026-EN Rev. B) above EN 13706-3:2002 Table 1 minimum
+EN 13706 E23 laminate,Pin-bearing strength (longitudinal),150,150,90,MPa,EN 13706-2 Annex E,F1 published general-purpose E23-ISO laminate (DOC-PF-2026-EN Rev. B); EN 13706-3:2002 Table 1 minimums
+EN 13706 E23 laminate,Pin-bearing strength (transverse),70,70,50,MPa,EN 13706-2 Annex E,F1 published general-purpose E23-ISO laminate (DOC-PF-2026-EN Rev. B); EN 13706-3:2002 Table 1 minimums
+EN 13706 E23 laminate,Compressive strength (longitudinal),240,Not specified,Not specified,MPa,EN ISO 604,Typical industry value pending F1 certified test data; not specified by EN 13706
+EN 13706 E23 laminate,Barcol hardness,45,Not specified,Not specified,,ASTM D2583,Typical industry value pending F1 certified test data; not specified by EN 13706
+EN 13706 E23 laminate,Water absorption (24 h),0.6,Not specified,Not specified,%,EN ISO 62,Typical industry value pending F1 certified test data; not specified by EN 13706
+EN 13706 E23 laminate,Density,1.9,Not specified,Not specified,g/cm³,EN ISO 1183,F1 published general-purpose E23-ISO laminate (Isophthalic unsaturated polyester)
+EN 13706 E23 laminate,Glass content,65–70% by weight,Not specified,Not specified,% by weight,EN ISO 1172,F1 published general-purpose E23-ISO laminate (Isophthalic unsaturated polyester)
+SGS full-section modulus report,"Full-section flexural modulus (spec 60605, specimen 2160 × 90 × 90 mm)",40.8,23,17,GPa,EN 13706-2 Annex D,"SGS SHIN2608002943CM01_EN (2026-09-07): specimens 41.2/41.1/40.1 GPa; span 1800 mm; sample-specific result, not EN 13706 E40 certification"
+SGS full-section modulus report,"Full-section flexural modulus (spec 90905, specimen 1440 × 60 × 60 mm)",41.5,23,17,GPa,EN 13706-2 Annex D,"SGS SHIN2608002943CM02_EN (2026-09-07): specimens 41.1/42.1/41.3 GPa; span 1200 mm; sample-specific result, not EN 13706 E40 certification"

@@ -80,7 +80,15 @@ export default function ToolsPage() {
           name: "FRP engineering tools",
           url: absoluteUrl(pagePath),
           description: pageDescription,
-          hasPart: allTools.map((tool) => ({ "@type": "WebApplication", name: tool.title, url: absoluteUrl(tool.href), applicationCategory: "EngineeringApplication" })),
+          hasPart: allTools.map((tool) => ({
+            "@type": "WebApplication",
+            name: tool.title,
+            url: absoluteUrl(tool.href),
+            applicationCategory: "EngineeringApplication",
+            operatingSystem: "Any",
+            isAccessibleForFree: true,
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          })),
         }}
       />
       <PageHeader

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
-import ChatPanel from "@/components/chat/ChatPanel";
+import ChatPanelShell from "@/components/chat/ChatPanelShell";
 import AskChatPanel from "./AskChatPanel";
 import PageHeader from "@/components/layout/PageHeader";
 import PageNav from "@/components/layout/PageNav";
@@ -110,7 +110,7 @@ export default function AskPage() {
       <ToolSection label="FRP engineering assistant">
         <div className="grid gap-[20px] lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-[24px]">
           <div className="min-h-[440px] overflow-clip rounded-card border border-border-default bg-white">
-            <Suspense fallback={<ChatPanel fullPage suggestions={exampleQuestions} />}>
+            <Suspense fallback={<ChatPanelShell fullPage suggestions={exampleQuestions} />}>
               <AskChatPanel suggestions={exampleQuestions} />
             </Suspense>
           </div>

@@ -10,7 +10,7 @@ import RelatedLinks from "@/components/sections/RelatedLinks";
 import JsonLd from "@/components/seo/JsonLd";
 import { FAQList } from "@/components/ui/FAQ";
 import UnitConverter from "@/components/tools/UnitConverter";
-import { absoluteUrl, buildPageMetadata } from "@/lib/seo";
+import { absoluteUrl, buildPageMetadata, orgRef, websiteRef } from "@/lib/seo";
 import {
   UNIT_CONVERSION_PAGES,
   unitConversionPagesUpdated,
@@ -23,6 +23,7 @@ import {
   convertPair,
   referenceRows,
   tableValue,
+  type ConversionQuantityId,
 } from "@/lib/unitConversionPages";
 
 interface PageProps {
@@ -46,6 +47,45 @@ const th = "px-[14px] py-[8px] font-semibold text-t1";
 const td = "px-[14px] py-[8px] tabular-nums text-t1";
 const link = "font-semibold text-teal-text hover:underline";
 
+const DERIVATION_NOTES: Record<ConversionQuantityId, string> = {
+  modulus:
+    "1 Msi is one million pounds per square inch (psi) and 1 ksi is one thousand. With 1 lbf = 4.4482216 N and 1 in = 25.4 mm exactly, 1 psi = 6,894.757 Pa, so 1 Msi = 6.894757 GPa = 6,894.757 MPa.",
+  stress:
+    "1 ksi is one thousand pounds per square inch (psi). With 1 lbf = 4.4482216 N and 1 in = 25.4 mm exactly, 1 psi = 6,894.757 Pa, so 1 ksi = 6.894757 MPa (N/mm²).",
+  "mass-length":
+    "With the exact NIST SP 811 definitions 1 lb = 0.45359237 kg and 1 ft = 0.3048 m, 1 kg/m = 0.671969 lb/ft and 1 lb/ft = 1.48816 kg/m.",
+  "line-load":
+    "With 1 lbf = 4.4482216152605 N (using standard gravity 9.80665 m/s²) and 1 ft = 0.3048 m exactly, 1 kN/m = 68.52177 lbf/ft (plf) and 1 lbf/ft = 0.0145939 kN/m.",
+  inertia:
+    "Because 1 in = 25.4 mm exactly, 1 in⁴ = 25.4⁴ mm⁴ = 416,231.4 mm⁴ and 1 mm⁴ = 2.40251 × 10⁻⁶ in⁴ (divide mm⁴ by 416,231.4 to obtain in⁴).",
+  "u-value":
+    "Using the International Table Btu (1,055.05585262 J), 1 ft = 0.3048 m and Δ1 °F = 5/9 K, 1 W/(m²·K) = 0.1761102 Btu/(h·ft²·°F) and 1 Btu/(h·ft²·°F) = 5.678263 W/(m²·K).",
+};
+
+const REFERENCE_FAQ_QUESTIONS: Record<ConversionQuantityId, string> = {
+  modulus: "What modulus does pultruded FRP have in both units?",
+  stress: "What strength does pultruded FRP have in both units?",
+  "mass-length": "What linear mass do pultruded FRP profiles have in both units?",
+  "line-load": "What guardrail line loads apply in both units?",
+  inertia: "What second moment of area do pultruded FRP beams have in both units?",
+  "u-value": "What window U-values apply in both units?",
+};
+
+const FACTOR_FAQ_ANSWERS: Record<ConversionQuantityId, string> = {
+  modulus:
+    "The exact definitions 1 in = 25.4 mm and 1 lb = 0.45359237 kg, with standard gravity 9.80665 m/s² for pound-force, as listed in NIST Special Publication 811. The table rounds to four significant figures; use the converter above for full precision.",
+  stress:
+    "The exact definitions 1 in = 25.4 mm and 1 lb = 0.45359237 kg, with standard gravity 9.80665 m/s² for pound-force, as listed in NIST Special Publication 811. The table rounds to four significant figures; use the converter above for full precision.",
+  "mass-length":
+    "The exact NIST SP 811 definitions 1 lb = 0.45359237 kg and 1 ft = 0.3048 m. The table rounds to four significant figures; use the converter above for full precision.",
+  "line-load":
+    "The exact NIST SP 811 definitions 1 lb = 0.45359237 kg, 1 ft = 0.3048 m and standard gravity 9.80665 m/s² for pound-force. The table rounds to four significant figures; use the converter above for full precision.",
+  inertia:
+    "The exact NIST SP 811 definition 1 in = 25.4 mm raised to the fourth power (1 in⁴ = 416,231.4256 mm⁴). The table rounds to four significant figures; use the converter above for full precision.",
+  "u-value":
+    "The NIST SP 811 International Table Btu (1,055.05585262 J), 1 ft = 0.3048 m and Δ1 °F = 5/9 K. Converting units does not make an EN ISO 10077-1 Uw interchangeable with an NFRC 100 U-factor.",
+};
+
 export default async function UnitConversionPage({ params }: PageProps) {
   const { pair } = await params;
   const page = conversionPage(pair);
@@ -56,10 +96,7 @@ export default async function UnitConversionPage({ params }: PageProps) {
   const path = conversionPath(page.slug);
   const reverse = UNIT_CONVERSION_PAGES.find((other) => other.from === page.to && other.to === page.from);
   const others = UNIT_CONVERSION_PAGES.filter((other) => other.slug !== page.slug);
-  const psiNote =
-    page.quantity === "modulus"
-      ? "1 Msi is one million pounds per square inch (psi) and 1 ksi is one thousand. With 1 lbf = 4.4482216 N and 1 in = 25.4 mm exactly, 1 psi = 6,894.757 Pa, so 1 Msi = 6.894757 GPa = 6,894.757 MPa."
-      : "1 ksi is one thousand pounds per square inch (psi). With 1 lbf = 4.4482216 N and 1 in = 25.4 mm exactly, 1 psi = 6,894.757 Pa, so 1 ksi = 6.894757 MPa (N/mm²).";
+  const derivationNote = DERIVATION_NOTES[page.quantity];
 
   const faqs = [
     {
@@ -68,30 +105,53 @@ export default async function UnitConversionPage({ params }: PageProps) {
     },
     {
       question: "Which conversion factors are these?",
-      answer:
-        "The exact definitions 1 in = 25.4 mm and 1 lb = 0.45359237 kg, with standard gravity 9.80665 m/s² for pound-force, as listed in NIST Special Publication 811. The table rounds to four significant figures; use the converter above for full precision.",
+      answer: FACTOR_FAQ_ANSWERS[page.quantity],
     },
     {
-      question: page.quantity === "modulus" ? "What modulus does pultruded FRP have in both units?" : "What strength does pultruded FRP have in both units?",
+      question: REFERENCE_FAQ_QUESTIONS[page.quantity],
       answer: `${references.map((row) => `${row.label}: ${row.from} ${from} = ${row.to} ${to}`).join("; ")}. Values for F1 profiles are on the technical data page.`,
     },
   ];
+
+  const pageUrl = absoluteUrl(path);
+  const webAppId = `${pageUrl}#webapp`;
 
   return (
     <>
       <JsonLd
         data={{
           "@context": "https://schema.org",
-          "@type": "WebApplication",
-          name: `${from} to ${to} converter`,
-          url: absoluteUrl(path),
-          description: conversionDescription(page),
-          applicationCategory: "EngineeringApplication",
-          operatingSystem: "Any",
-          isAccessibleForFree: true,
-          isPartOf: { "@id": `${absoluteUrl("/tools/frp-unit-converter")}#webapp` },
-          publisher: { "@id": "https://www.f1composite.com/#organization" },
-          dateModified: unitConversionPagesUpdated,
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": `${pageUrl}#webpage`,
+              name: conversionTitle(page),
+              url: pageUrl,
+              description: conversionDescription(page),
+              dateModified: unitConversionPagesUpdated,
+              isPartOf: websiteRef,
+              publisher: orgRef,
+              mainEntity: { "@id": webAppId },
+              speakable: {
+                "@type": "SpeakableSpecification",
+                cssSelector: ["h1", "#conversion-summary"],
+              },
+            },
+            {
+              "@type": "WebApplication",
+              "@id": webAppId,
+              name: `${from} to ${to} converter`,
+              url: pageUrl,
+              description: conversionDescription(page),
+              applicationCategory: "EngineeringApplication",
+              operatingSystem: "Any",
+              isAccessibleForFree: true,
+              offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+              isPartOf: { "@id": `${absoluteUrl("/tools/frp-unit-converter")}#webapp` },
+              publisher: orgRef,
+              dateModified: unitConversionPagesUpdated,
+            },
+          ],
         }}
       />
       <PageHeader
@@ -118,7 +178,10 @@ export default async function UnitConversionPage({ params }: PageProps) {
         <UnitConverter initialQuantity={page.quantity} initialFrom={page.from} initialValue="1" />
       </ToolSection>
 
-      <PageSection id="table" title={`${from} to ${to} conversion table`} intro={psiNote} tone="white">
+      <PageSection id="table" title={`${from} to ${to} conversion table`} tone="white">
+        <p id="conversion-summary" className="mb-[18px] max-w-[820px] text-f16 leading-golden text-t2">
+          <strong className="text-t1">1 {from} equals {factor.forward} {to}</strong> (1 {to} = {factor.reverse} {from}). {derivationNote}
+        </p>
         <div className="relative overflow-x-auto rounded-card border border-border-default bg-white sm:max-w-[520px]">
           <table className="w-full border-collapse text-left text-f14">
             <caption className="sr-only">{`${from} to ${to} conversion table`}</caption>

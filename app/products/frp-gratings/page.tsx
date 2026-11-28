@@ -11,6 +11,7 @@ import GratingHero from "@/components/sections/GratingHero";
 import GratingProjectPlanner from "@/components/sections/GratingProjectPlanner";
 import GratingVisualGuide from "@/components/sections/GratingVisualGuide";
 import GratingSelectionCriteria from "@/components/sections/GratingSelectionCriteria";
+import KeyFacts from "@/components/sections/KeyFacts";
 import { gratingInquiryHref, gratingRequestItems, pultrudedGratingSelection } from "@/lib/gratingInquiry";
 import { approximateInches } from "@/lib/productInquiry";
 import GratingClipGuide from "@/components/sections/GratingClipGuide";
@@ -163,6 +164,15 @@ const faqItems = [
   },
 ];
 
+const keyFacts = [
+  { label: "Construction", value: "One-way spanning pultruded I-bar and T-bar bearing bars joined by transverse cross-rods at 152.40 mm centers." },
+  { label: "Listed range", value: "36 configurations from 25 to 76 mm deep, 8.5 to 73.6 kg/m² nominal weight, and 12% to 83% nominal open area." },
+  { label: "Series families", value: "Pedestrian T-bar (25 and 38 mm), industrial I-bar (25, 30 and 38 mm), high-load (HI/HL) and high-open (SI-8315, 83% open)." },
+  { label: "Fixing hardware", value: "Compatible M saddle hold-downs, J support-hook assemblies and series-specific T clips in 316 stainless steel." },
+  { label: "Walking surfaces", value: "Profiled bearing-bar surface, bonded fine grit or coarse grit confirmed with the project slip-test requirement." },
+  { label: "Load & engineering data", value: "Listed weights and open areas are nominal selection references; project load and deflection tables are issued against span, load footprint and deflection limit." },
+] as const;
+
 const th = "px-[14px] py-[8px] font-semibold text-t1";
 
 export default function PultrudedGratingsPage() {
@@ -197,6 +207,14 @@ export default function PultrudedGratingsPage() {
         caption="Product construction reference. Confirm resin, surface and final geometry for the selected configuration."
         facts={[{ label: "Depth range", value: "25–76 mm" }, { label: "Listed configurations", value: "36 bearing-bar rows" }, { label: "Load direction", value: "Along bearing bars" }, { label: "Fixing hardware", value: "M/J/T · 316SS" }]} />
       <GratingProjectPlanner family="pultruded" />
+
+      <KeyFacts
+        title="Pultruded FRP grating: key facts"
+        tone="muted"
+        summary="Pultruded FRP grating is an open, one-way spanning glass-fiber panel assembled from continuous pultruded I-bar or T-bar bearing bars joined by cross-rods at 152.40 mm centers. F1 Composite lists 36 configurations from 25 to 76 mm deep (8.5–73.6 kg/m², 12–83% nominal open area) with matched 316 stainless steel M, J and T clips."
+        facts={keyFacts}
+        updated={updatedAt}
+      />
 
       <PageSection id="overview" title="Pultruded bearing bars for open, span-driven grating layouts">
         <div className="grid grid-cols-1 items-start gap-[28px] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-[48px]">

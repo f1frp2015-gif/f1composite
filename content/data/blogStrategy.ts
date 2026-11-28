@@ -14,6 +14,14 @@ export type BlogTopicSlug =
 
 type BlogLink = { label: string; href: string };
 
+export interface BlogTopicGuide {
+  title: string;
+  intro: string;
+  sections: Array<{ heading: string; body: string }>;
+  checklistTitle: string;
+  checklist: Array<{ parameter: string; reference: string; guidance: string }>;
+}
+
 export interface BlogTopic {
   slug: BlogTopicSlug;
   label: string;
@@ -23,6 +31,7 @@ export interface BlogTopic {
   questions: string[];
   startHere: string[];
   nextLinks: BlogLink[];
+  engineeringGuide?: BlogTopicGuide;
 }
 
 export interface BlogKeywordTarget {
@@ -113,6 +122,36 @@ export const blogTopics: BlogTopic[] = [
       { label: "Fasteners and fittings", href: "/products/frp-fasteners-fittings" },
       { label: "Quality and testing evidence", href: "/technology/quality-testing" },
     ],
+    engineeringGuide: {
+      title: "Engineering selection guide for FRP cable management systems",
+      intro: "A reliable cable tray specification separates geometry, structural load rating, resin chemistry, fire performance, and field installation rules before comparing unit prices.",
+      sections: [
+        {
+          heading: "1. Tray, ladder, and enclosed trunking geometry",
+          body: "Open FRP cable ladders carry heavy power feeders across 3 m to 6 m support spans with free ventilation and easy cable drops through the rungs. Perforated or ventilated cable trays suit control and instrumentation bundles needing continuous bottom support. Enclosed FRP cable trunking protects sensitive signal cables from falling debris, washdown spray, UV exposure, and salt crust in coastal, chemical, and tunnel corridors.",
+        },
+        {
+          heading: "2. Governing standards and load-span verification",
+          body: "North American industrial projects typically specify NEMA FG 1 for fiberglass cable tray systems, rating side-rail assemblies by support span and working load class (such as 8A through 20C) with a minimum safety factor of 1.5 against destruction. European and international IEC projects reference IEC 61537 for cable trays and ladders, IEC 61084-1 for enclosed trunking, and EN 13706 for pultruded structural support profiles. Always evaluate midspan deflection at the project's maximum service temperature, because composite modulus drops faster than steel above 65 °C.",
+        },
+        {
+          heading: "3. Resin system and fire-smoke qualification",
+          body: "Isophthalic polyester resin with UV-stabilized surfacing veil handles general outdoor, wastewater, and mild coastal exposures. Upgrade to epoxy vinyl ester where trays sit above hydrochloric acid, sodium hypochlorite, caustic soda, or solvent mist. Where tunnels, metro stations, offshore modules, or industrial substations impose fire and smoke limits, request specimen-specific ASTM E84 Class A, UL 94 V-0, or EN 45545-2 test reports rather than relying on generic fire-retardant labels.",
+        },
+        {
+          heading: "4. Splices, thermal expansion, and electrical grounding",
+          body: "Place straight splice plates near the quarter-span point (roughly 0.25L from a support), never directly over a support or at midspan where bending moment peaks. Because pultruded fiberglass expands thermally along long sunlit pipe racks, install slotted expansion splice plates at intervals defined by NEMA VE 2 (BI 50016), anchor the tray at the midpoint between expansion joints, and use hold-down guides at all remaining supports. Seal every field-cut edge with compatible catalyzed resin, and route a dedicated equipment grounding conductor because FRP is electrically non-conductive.",
+        },
+      ],
+      checklistTitle: "RFQ specification checklist for FRP cable trays and ladders",
+      checklist: [
+        { parameter: "Load class & support span", reference: "NEMA FG 1 / IEC 61537", guidance: "State cable weight per linear meter, support spacing, allowable L/200 deflection limit, and any wind, snow, or ice surcharge." },
+        { parameter: "System format & dimensions", reference: "IEC 61537 / IEC 61084-1", guidance: "Specify ladder, ventilated tray, or solid-bottom trunking, nominal width, loading depth, rung spacing, and cover clips." },
+        { parameter: "Chemical & UV exposure", reference: "EN 13706 / ASTM D543", guidance: "List chemical media, concentration, ambient temperature range, and whether UV surfacing veil is required for direct sunlight." },
+        { parameter: "Fire, smoke & toxicity", reference: "ASTM E84 / UL 94 / EN 45545-2", guidance: "Name the exact fire standard edition, flame-spread or smoke-density cap, and third-party test report required for approval." },
+        { parameter: "Hardware, supports & grounding", reference: "NEMA BI 50016 / IEC 61914", guidance: "Specify 316 stainless steel or FRP fasteners, expansion joint spacing, cable cleat short-circuit ratings, and separate grounding path." },
+      ],
+    },
   },
   {
     slug: "gfrp-rebar",

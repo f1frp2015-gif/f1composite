@@ -4,7 +4,8 @@ import PageHeader from "@/components/layout/PageHeader";
 import ProfileFigure from "@/components/datasheets/ProfileFigure";
 import JsonLd from "@/components/seo/JsonLd";
 import CalculatorCTA from "@/components/calculators/CalculatorCTA";
-import FAQDisclosure from "@/components/ui/FAQDisclosure";
+import KeyFacts from "@/components/sections/KeyFacts";
+import { FAQList } from "@/components/ui/FAQ";
 import ApplicationCards from "@/components/products/ApplicationCards";
 import FamilySizeTable from "@/components/products/FamilySizeTable";
 import HeroPhotos from "@/components/products/HeroPhotos";
@@ -15,11 +16,12 @@ import ProductRfq from "@/components/products/ProductRfq";
 import ProductSection from "@/components/products/ProductSection";
 import RelatedProfiles from "@/components/products/RelatedProfiles";
 import UseList from "@/components/products/UseList";
-import { supplyTerms } from "@/content/data/company";
+import { supplyTerms, weeks } from "@/content/data/company";
 import { commercialFacts } from "@/content/data/engineeringEvidence";
+import { E23_MIN } from "@/lib/catalog/en13706";
 import { loadFamilySizes } from "@/lib/catalog/familySizes";
 import { familyApplications } from "@/lib/familyApplications";
-import { profileFamilyFacts } from "@/lib/profileFacts";
+import { formatMetricRange, profileFamilyFacts } from "@/lib/profileFacts";
 import { buildRfqHref } from "@/lib/rfq";
 import { buildPageMetadata, buildProductFamilyPageSchema } from "@/lib/seo";
 
@@ -61,6 +63,16 @@ const faqItems = [
 
 export default async function ChannelPage() {
   const sizes = await loadFamilySizes("channel");
+  const depthRange = formatMetricRange(sizes.map((size) => size.d));
+  const flangeRange = formatMetricRange(sizes.map((size) => size.b));
+  const massRange = formatMetricRange(sizes.map((size) => size.mass));
+  const keyFacts = [
+    { label: "Catalog range", value: `${sizes.length} plain C and U channel sizes from ${depthRange} mm deep and ${flangeRange} mm flange width.` },
+    { label: "Published mass", value: `${massRange} kg/m nominal catalog mass, with calculated Ix and Wx listed per section for preliminary sizing.` },
+    { label: "Laminate reference", value: `EN 13706 E23 minimum ${E23_MIN.e_l_gpa} GPa longitudinal tensile modulus and ${E23_MIN.tensile_l_mpa} MPa tensile strength.` },
+    { label: "Fabrication scope", value: "Plain profile lengths; cut lengths, hole or slot patterns, RAL color and mating hardware are defined on the order drawing." },
+    { label: "Lengths & lead time", value: `${supplyTerms.standardLengthM} m standard lengths or cut to order; ${weeks(supplyTerms.catalogLeadTimeWeeks)} catalog production, ${supplyTerms.moqMeters.toLocaleString("en-US")} m MOQ per section.` },
+  ];
   return (
     <>
       <JsonLd
@@ -119,6 +131,13 @@ export default async function ChannelPage() {
           { id: "faq", label: "FAQ" },
           { id: "quote", label: "Quote" },
         ]}
+      />
+
+      <KeyFacts
+        title="FRP channel: key facts"
+        tone="muted"
+        summary={`Pultruded fiberglass (FRP) C and U channels are open structural sections for secondary framing, platform stringers and fabricated supports. F1 Composite lists ${sizes.length} catalog sizes from ${depthRange} mm deep (${massRange} kg/m), supplied in ${supplyTerms.standardLengthM} m standard lengths or cut and drilled to drawing with an EN 13706 E23 laminate reference (${E23_MIN.e_l_gpa} GPa longitudinal modulus).`}
+        facts={keyFacts}
       />
 
       <ProductSection id="overview" title="Overview">
@@ -207,11 +226,7 @@ export default async function ChannelPage() {
       </ProductSection>
 
       <ProductSection id="faq" title="Questions buyers ask" tone="muted">
-        <div className="grid items-start gap-[12px] md:grid-cols-2">
-          {faqItems.map((item) => (
-            <FAQDisclosure key={item.question} question={item.question} answer={item.answer} />
-          ))}
-        </div>
+        <FAQList items={faqItems} />
         <p className="mt-[18px] flex flex-wrap gap-x-[24px] gap-y-[8px] text-f14 font-semibold text-teal-text">
           <Link href="/technology/frp-vs-traditional-materials" className="underline underline-offset-4 hover:text-teal">
             FRP vs steel comparison

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import EmbedShell from "@/components/tools/EmbedShell";
 import SpanTablesContent from "@/components/tools/SpanTablesContent";
+import SpanTablesMarkup from "@/components/tools/SpanTablesMarkup";
 import { buildSpanTables, DESIGN_BASIS } from "@/lib/spanTables";
 
 export const metadata: Metadata = {
@@ -26,7 +27,9 @@ export default function SpanTablesEmbedPage() {
           </p>
         </div>
       </section>
-      <SpanTablesContent families={families} />
+      <SpanTablesContent>
+        <SpanTablesMarkup families={families} variant="embed" />
+      </SpanTablesContent>
     </EmbedShell>
   );
 }

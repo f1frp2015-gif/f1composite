@@ -74,7 +74,41 @@ export default async function BlogTopicPage({ params }: Props) {
         </ul>
       </PageSection>
 
-      <PageSection id="articles" title={furtherPosts.length ? "Continue reading" : "Explore more FRP guidance"} count={`${posts.length} articles in this topic`}>
+      {topic.engineeringGuide && (
+        <PageSection id="selection-guide" title={topic.engineeringGuide.title} intro={topic.engineeringGuide.intro}>
+          <div className="grid gap-[16px] md:grid-cols-2">
+            {topic.engineeringGuide.sections.map((section) => (
+              <article key={section.heading} className="rounded-card border border-border-default bg-white p-[20px] sm:p-[24px]">
+                <h3 className="text-f18 font-bold text-t1">{section.heading}</h3>
+                <p className="mt-[8px] text-f14 leading-golden text-t2">{section.body}</p>
+              </article>
+            ))}
+          </div>
+          <h3 className="mt-[32px] text-f20 font-bold text-t1">{topic.engineeringGuide.checklistTitle}</h3>
+          <div className="mt-[14px] overflow-x-auto rounded-card border border-border-default bg-white">
+            <table className="spec-table w-full min-w-[600px] border-collapse text-left text-f14">
+              <thead>
+                <tr className="border-b border-border-default bg-bg2">
+                  <th scope="col" className="px-[16px] py-[10px] font-semibold text-t1">Specification item</th>
+                  <th scope="col" className="px-[16px] py-[10px] font-semibold text-t1">Governing reference</th>
+                  <th scope="col" className="px-[16px] py-[10px] font-semibold text-t1">What to confirm before RFQ</th>
+                </tr>
+              </thead>
+              <tbody>
+                {topic.engineeringGuide.checklist.map((row) => (
+                  <tr key={row.parameter} className="border-b border-border-default last:border-b-0">
+                    <th scope="row" className="px-[16px] py-[12px] font-semibold text-t1">{row.parameter}</th>
+                    <td className="px-[16px] py-[12px] font-mono text-f12 text-t2">{row.reference}</td>
+                    <td className="px-[16px] py-[12px] leading-golden text-t2">{row.guidance}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </PageSection>
+      )}
+
+      <PageSection id="articles" title={furtherPosts.length ? "Continue reading" : "Explore more FRP guidance"} tone={topic.engineeringGuide ? "muted" : "white"} count={`${posts.length} articles in this topic`}>
         {furtherPosts.length ? (
           <ul className="grid gap-[16px] sm:grid-cols-2 lg:grid-cols-3">
             {furtherPosts.map((post) => <li key={post.slug}><BlogCard post={post} /></li>)}

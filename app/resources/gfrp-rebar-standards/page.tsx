@@ -3,10 +3,12 @@ import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
 import PageNav from "@/components/layout/PageNav";
 import PageSection from "@/components/layout/PageSection";
+import ArticleCitationBlock from "@/components/sections/ArticleCitationBlock";
 import InnerCTA from "@/components/sections/InnerCTA";
 import RelatedLinks from "@/components/sections/RelatedLinks";
 import { FAQList } from "@/components/ui/FAQ";
 import JsonLd from "@/components/seo/JsonLd";
+import { citationMetaTags, type CitationInput } from "@/lib/citation";
 import { ASTM_D7957_REQUIREMENTS, ASTM_D7957_SIZE_MINIMUMS, GFRP_STANDARDS_CROSSWALK, astmMinTensileStressMPa } from "@/lib/gfrpRebar";
 import { buildRfqHref } from "@/lib/rfq";
 import { absoluteUrl, buildPageMetadata } from "@/lib/seo";
@@ -23,7 +25,17 @@ const pageTitle = "GFRP Rebar Standards: ASTM D7957, CSA S807, ISO 10406";
 const pageDescription =
   "GFRP rebar standards by market: ASTM D7957 minimums, ACI 440.11, CSA S807 grades, ISO 10406-1, EN 1992 Annex R, AS 5204, GB/T 26743, and what to ask for.";
 
-export const metadata: Metadata = buildPageMetadata({ title: pageTitle, description: pageDescription, path: pagePath });
+const citation: CitationInput = {
+  title: pageTitle,
+  path: pagePath,
+  authorName: "F1 Composite",
+  publishedAt: PAGE_UPDATED,
+};
+
+export const metadata: Metadata = {
+  ...buildPageMetadata({ title: pageTitle, description: pageDescription, path: pagePath }),
+  other: citationMetaTags(citation),
+};
 
 const roles = ["Product", "Design", "Test methods", "Approval / listing", "Construction"] as const;
 
@@ -178,6 +190,8 @@ export default function GfrpRebarStandardsPage() {
       <PageSection id="faq" title="GFRP rebar standards questions" tone="white">
         <FAQList items={faqs} />
       </PageSection>
+
+      <ArticleCitationBlock variant="standalone" {...citation} />
 
       <RelatedLinks
         background="bg2"

@@ -4,7 +4,8 @@ import PageHeader from "@/components/layout/PageHeader";
 import ProfileFigure from "@/components/datasheets/ProfileFigure";
 import JsonLd from "@/components/seo/JsonLd";
 import CalculatorCTA from "@/components/calculators/CalculatorCTA";
-import FAQDisclosure from "@/components/ui/FAQDisclosure";
+import KeyFacts from "@/components/sections/KeyFacts";
+import { FAQList } from "@/components/ui/FAQ";
 import ApplicationCards from "@/components/products/ApplicationCards";
 import FamilySizeTable from "@/components/products/FamilySizeTable";
 import HeroPhotos from "@/components/products/HeroPhotos";
@@ -16,8 +17,9 @@ import ProductSection from "@/components/products/ProductSection";
 import RelatedProfiles from "@/components/products/RelatedProfiles";
 import { supplyTerms, weeks } from "@/content/data/company";
 import { commercialFacts } from "@/content/data/engineeringEvidence";
+import { E23_MIN } from "@/lib/catalog/en13706";
 import { loadFamilySizes } from "@/lib/catalog/familySizes";
-import { profileFamilyFacts } from "@/lib/profileFacts";
+import { formatMetricRange, profileFamilyFacts } from "@/lib/profileFacts";
 import { buildRfqHref } from "@/lib/rfq";
 import { buildPageMetadata, buildProductFamilyPageSchema } from "@/lib/seo";
 
@@ -145,6 +147,16 @@ const applications = [
 
 export default async function IBeamPage() {
   const sizes = await loadFamilySizes("i-beam");
+  const depthRange = formatMetricRange(sizes.map((size) => size.d));
+  const flangeRange = formatMetricRange(sizes.map((size) => size.b));
+  const massRange = formatMetricRange(sizes.map((size) => size.mass));
+  const keyFacts = [
+    { label: "Catalog range", value: `${sizes.length} pultruded sizes from ${depthRange} mm deep and ${flangeRange} mm flange width, including wide-flange I 305×305×12.7.` },
+    { label: "Published mass", value: `${massRange} kg/m nominal catalog mass; Ix and Wx in the size table are calculated from nominal section geometry.` },
+    { label: "Laminate reference", value: `EN 13706 E23 minimum ${E23_MIN.e_l_gpa} GPa longitudinal tensile modulus, ${E23_MIN.tensile_l_mpa} MPa tensile strength and ${E23_MIN.shear_mpa} MPa ILSS.` },
+    { label: "Design codes", value: "Sized under ASCE/SEI 74-23 (North America), CEN/TS 19101 (Europe) or GB 50608 (China); deflection and shear deformation usually govern." },
+    { label: "Lengths & lead time", value: `${supplyTerms.standardLengthM} m standard lengths or cut to drawing; ${weeks(supplyTerms.catalogLeadTimeWeeks)} catalog production, ${supplyTerms.moqMeters.toLocaleString("en-US")} m MOQ per section.` },
+  ];
 
   return (
     <>
@@ -206,6 +218,13 @@ export default async function IBeamPage() {
           { id: "faq", label: "FAQ" },
           { id: "quote", label: "Quote" },
         ]}
+      />
+
+      <KeyFacts
+        title="FRP I-beam: key facts"
+        tone="muted"
+        summary={`Pultruded fiberglass (FRP) I-beams are continuous-fiber structural profiles with parallel flanges and a central web. F1 Composite lists ${sizes.length} catalog sizes from ${depthRange} mm deep (${massRange} kg/m), including wide-flange I 305×305×12.7. Standard sections use an EN 13706 E23 reference laminate (${E23_MIN.e_l_gpa} GPa longitudinal modulus, ${E23_MIN.tensile_l_mpa} MPa tensile strength) in ${supplyTerms.standardLengthM} m lengths.`}
+        facts={keyFacts}
       />
 
       <ProductSection id="overview" title="Overview">
@@ -377,11 +396,7 @@ export default async function IBeamPage() {
       </ProductSection>
 
       <ProductSection id="faq" title="Questions buyers ask" tone="muted">
-        <div className="grid items-start gap-[12px] md:grid-cols-2">
-          {faqItems.map((item) => (
-            <FAQDisclosure key={item.question} question={item.question} answer={item.answer} />
-          ))}
-        </div>
+        <FAQList items={faqItems} />
         <p className="mt-[18px] flex flex-wrap gap-x-[24px] gap-y-[8px] text-f14 font-semibold text-teal-text">
           <Link href="/what-is-frp" className="underline underline-offset-4 hover:text-teal">
             What is FRP?

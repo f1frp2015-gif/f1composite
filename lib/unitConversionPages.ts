@@ -8,9 +8,11 @@ import { convertAll, formatValue, quantity } from "@/lib/unitConverter";
  * disagree with the tool.
  */
 
+export type ConversionQuantityId = "modulus" | "stress" | "mass-length" | "line-load" | "inertia" | "u-value";
+
 export interface UnitConversionPage {
   slug: string;
-  quantity: "modulus" | "stress";
+  quantity: ConversionQuantityId;
   from: string;
   to: string;
   /** Values in the table, in the "from" unit. */
@@ -20,11 +22,11 @@ export interface UnitConversionPage {
 }
 
 /**
- * Content date of the single-pair pages (all six were published together on
- * 2026-11-06, #206). Feeds the visible date, the JSON-LD dateModified and the
+ * Content date of the single-pair pages (expanded from 6 to 10 pairs on
+ * 2026-11-28). Feeds the visible date, the JSON-LD dateModified and the
  * sitemap <lastmod>; change it when the pages or their values change.
  */
-export const unitConversionPagesUpdated = "2026-11-06";
+export const unitConversionPagesUpdated = "2026-11-28";
 
 export const UNIT_CONVERSION_PAGES: readonly UnitConversionPage[] = [
   {
@@ -75,6 +77,38 @@ export const UNIT_CONVERSION_PAGES: readonly UnitConversionPage[] = [
     values: [5, 10, 25, 50, 75, 100, 150, 170, 200, 240, 250, 300, 350, 400, 500, 600],
     context: "Converting a metric strength, such as the 240 MPa EN 13706 E23 tensile minimum, for a US specification or submittal in ksi.",
   },
+  {
+    slug: "kg-m-to-lb-ft",
+    quantity: "mass-length",
+    from: "kg/m",
+    to: "lb/ft",
+    values: [0.25, 0.5, 1, 1.4, 2, 2.5, 3, 4, 5, 5.8, 7.5, 10, 12, 15, 20, 21.5],
+    context: "Metric pultruded FRP catalogs list profile linear mass in kg/m; US drawings, freight schedules and structural bills of material use lb/ft.",
+  },
+  {
+    slug: "kn-m-to-lb-ft",
+    quantity: "line-load",
+    from: "kN/m",
+    to: "lbf/ft",
+    values: [0.3, 0.5, 0.73, 0.74, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 15, 20],
+    context: "Metric beam span tables and EN ISO 14122 guardrail checks express distributed line loads in kN/m; US calculations and IBC rules use lbf/ft (plf).",
+  },
+  {
+    slug: "mm4-to-in4",
+    quantity: "inertia",
+    from: "mm4",
+    to: "in4",
+    values: [100000, 250000, 500000, 1000000, 2000000, 5000000, 10000000, 15000000, 22900000, 30000000, 40000000, 50000000, 75000000, 100000000, 150000000, 200000000],
+    context: "Metric structural catalogs and CAD exports report second moment of area (Ix, Iy) in mm⁴; US deflection calculations and ASCE checks use in⁴.",
+  },
+  {
+    slug: "w-m2k-to-btu",
+    quantity: "u-value",
+    from: "W/m2K",
+    to: "Btu/hft2F",
+    values: [0.5, 0.6, 0.7, 0.78, 0.8, 0.9, 1.0, 1.1, 1.22, 1.4, 1.6, 1.8, 2.0, 2.5, 3.0, 4.0],
+    context: "EN ISO 10077-1 and Passive House window certificates give thermal transmittance (Uw, Uf) in W/(m²·K); North American U-factors use Btu/(h·ft²·°F).",
+  },
 ];
 
 const unit = (quantityId: string, id: string) => {
@@ -83,8 +117,8 @@ const unit = (quantityId: string, id: string) => {
   return found;
 };
 
-/** Plain label without the parenthetical: "Msi (10⁶ psi)" → "Msi". */
-const short = (label: string) => label.replace(/\s*\(.*\)$/, "");
+/** Plain label without a trailing space-separated parenthetical: "Msi (10⁶ psi)" → "Msi", while keeping "W/(m²·K)". */
+const short = (label: string) => label.replace(/\s+\([^)]*\)$/, "");
 
 export function conversionPage(slug: string): UnitConversionPage | undefined {
   return UNIT_CONVERSION_PAGES.find((page) => page.slug === slug);
@@ -128,14 +162,29 @@ export function referenceRows(page: UnitConversionPage) {
 
 export function conversionTitle(page: UnitConversionPage): string {
   const { from, to } = conversionLabels(page);
-  return `${from} to ${to} Converter: 1 ${from} = ${tableValue(convertPair(page, 1))} ${to}`;
+  const full = `${from} to ${to} Converter: 1 ${from} = ${tableValue(convertPair(page, 1))} ${to}`;
+  if (full.length <= 60) return full;
+  const compact = `${from} to ${to} Converter (×${tableValue(convertPair(page, 1))})`;
+  return compact.length <= 60 ? compact : `${from} to ${to} Converter`;
 }
+
+const DESCRIPTION_REFS: Record<ConversionQuantityId, string> = {
+  modulus: "FRP and steel moduli",
+  stress: "EN 13706 FRP strengths",
+  "mass-length": "FRP profile weights",
+  "line-load": "IBC and UK guard line loads",
+  inertia: "FRP I-beam inertia values",
+  "u-value": "Passive House window U-values",
+};
 
 export function conversionDescription(page: UnitConversionPage): string {
   const { from, to } = conversionLabels(page);
   const { forward } = conversionFactor(page);
-  const refs = page.quantity === "modulus" ? "FRP and steel moduli" : "EN 13706 FRP strengths";
+  const refs = DESCRIPTION_REFS[page.quantity];
   const range = `${formatValue(page.values[0])} to ${formatValue(page.values[page.values.length - 1])} ${from}`;
   const base = `Convert ${from} to ${to}: 1 ${from} = ${forward} ${to}, so multiply by ${forward}. Conversion table from ${range}, plus ${refs} in both units.`;
-  return base.length <= 160 ? base : `Convert ${from} to ${to}: multiply by ${forward}. Conversion table from ${range}, plus ${refs} in both units.`;
+  if (base.length <= 160) return base;
+  const mid = `Convert ${from} to ${to}: multiply by ${forward}. Conversion table from ${range}, plus ${refs} in both units.`;
+  if (mid.length <= 160) return mid;
+  return `Convert ${from} to ${to} (multiply by ${forward}). Reference table for ${range}, plus ${refs} in both units.`;
 }

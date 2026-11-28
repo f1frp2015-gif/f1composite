@@ -3,7 +3,8 @@ import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
 import ProfileFigure from "@/components/datasheets/ProfileFigure";
 import JsonLd from "@/components/seo/JsonLd";
-import FAQDisclosure from "@/components/ui/FAQDisclosure";
+import KeyFacts from "@/components/sections/KeyFacts";
+import { FAQList } from "@/components/ui/FAQ";
 import ApplicationCards from "@/components/products/ApplicationCards";
 import FamilySizeTable from "@/components/products/FamilySizeTable";
 import HeroPhotos from "@/components/products/HeroPhotos";
@@ -14,11 +15,12 @@ import ProductRfq from "@/components/products/ProductRfq";
 import ProductSection from "@/components/products/ProductSection";
 import RelatedProfiles from "@/components/products/RelatedProfiles";
 import UseList from "@/components/products/UseList";
-import { supplyTerms } from "@/content/data/company";
+import { supplyTerms, weeks } from "@/content/data/company";
 import { commercialFacts } from "@/content/data/engineeringEvidence";
+import { E23_MIN } from "@/lib/catalog/en13706";
 import { loadFamilySizes } from "@/lib/catalog/familySizes";
 import { familyApplications } from "@/lib/familyApplications";
-import { profileFamilyFacts } from "@/lib/profileFacts";
+import { formatMetricRange, profileFamilyFacts } from "@/lib/profileFacts";
 import { buildRfqHref } from "@/lib/rfq";
 import { buildPageMetadata, buildProductFamilyPageSchema } from "@/lib/seo";
 
@@ -85,6 +87,15 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default async function RodPage() {
   const sizes = await loadFamilySizes("rod");
+  const diameterRange = formatMetricRange(sizes.map((size) => size.d));
+  const massRange = formatMetricRange(sizes.map((size) => size.mass));
+  const keyFacts = [
+    { label: "Catalog range", value: `${sizes.length} solid round fiberglass rod diameters from Ø${diameterRange} mm with nominal area A and Ix.` },
+    { label: "Published mass", value: `${massRange} kg/m nominal catalog mass across the standard E-glass pultruded rod range.` },
+    { label: "Laminate reference", value: `EN 13706 E23 minimum ${E23_MIN.e_l_gpa} GPa longitudinal modulus and ${E23_MIN.flexural_l_mpa} MPa flexural strength; bend limit scales with diameter (surface stress E × d / 2R).` },
+    { label: "Dedicated routes", value: "Concrete rebar, rock bolts, plant stakes, live-line cores and carbon fiber rods follow their own specification routes rather than plain rod stock." },
+    { label: "Lengths & lead time", value: `${supplyTerms.standardLengthM} m standard lengths or cut and machined blanks; ${weeks(supplyTerms.catalogLeadTimeWeeks)} catalog production, ${supplyTerms.moqMeters.toLocaleString("en-US")} m MOQ per section.` },
+  ];
   return (
     <>
       <JsonLd
@@ -143,6 +154,13 @@ export default async function RodPage() {
           { id: "faq", label: "FAQ" },
           { id: "quote", label: "Quote" },
         ]}
+      />
+
+      <KeyFacts
+        title="FRP round rod: key facts"
+        tone="muted"
+        summary={`Pultruded fiberglass (FRP) round rods are solid continuous-fiber sections supplied as cut lengths and blanks for machined or pinned parts. F1 Composite lists ${sizes.length} catalog diameters from Ø${diameterRange} mm (${massRange} kg/m) in ${supplyTerms.standardLengthM} m lengths, referencing EN 13706 E23 (${E23_MIN.e_l_gpa} GPa modulus, ${E23_MIN.flexural_l_mpa} MPa flexural strength); concrete rebar and electrical cores have dedicated routes.`}
+        facts={keyFacts}
       />
 
       <ProductSection id="overview" title="Overview">
@@ -252,11 +270,7 @@ export default async function RodPage() {
       </ProductSection>
 
       <ProductSection id="faq" title="Questions buyers ask" tone="muted">
-        <div className="grid items-start gap-[12px] md:grid-cols-2">
-          {faqItems.map((item) => (
-            <FAQDisclosure key={item.question} question={item.question} answer={item.answer} />
-          ))}
-        </div>
+        <FAQList items={faqItems} />
         <p className="mt-[18px] flex flex-wrap gap-x-[24px] gap-y-[8px] text-f14 font-semibold text-teal-text">
           <Link href="/technology/frp-vs-traditional-materials" className="underline underline-offset-4 hover:text-teal">
             FRP vs steel comparison

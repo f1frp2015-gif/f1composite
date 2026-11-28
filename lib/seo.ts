@@ -65,6 +65,96 @@ export function personRef(
   };
 }
 
+type KnowsAboutTopic = (typeof company.knowsAbout)[number];
+
+interface KnowsAboutEntity {
+  "@type": "Thing" | "DefinedTerm";
+  name: string;
+  url: string;
+  sameAs: string | string[];
+  termCode?: string;
+  inDefinedTermSet?: string;
+}
+
+const KNOWS_ABOUT_METADATA: Record<
+  KnowsAboutTopic,
+  { type: "Thing" | "DefinedTerm"; path: string; sameAs: string | string[]; termCode?: string; inDefinedTermSet?: string }
+> = {
+  Pultrusion: {
+    type: "Thing",
+    path: "/technology/pultrusion-process",
+    sameAs: "https://www.wikidata.org/wiki/Q2140481",
+  },
+  "Pultruded FRP profiles": {
+    type: "DefinedTerm",
+    path: "/pultruded-frp-profiles",
+    sameAs: ["https://www.wikidata.org/wiki/Q263125", "https://www.wikidata.org/wiki/Q2140481"],
+  },
+  "Fiberglass structural shapes": {
+    type: "DefinedTerm",
+    path: "/products/fiberglass-structural-shapes",
+    sameAs: ["https://www.wikidata.org/wiki/Q7224880", "https://www.wikidata.org/wiki/Q1780087"],
+  },
+  "Custom pultruded profiles": {
+    type: "DefinedTerm",
+    path: "/products/custom-pultruded-profiles",
+    sameAs: "https://www.wikidata.org/wiki/Q2140481",
+  },
+  "FRP grating": {
+    type: "DefinedTerm",
+    path: "/products/grating",
+    sameAs: "https://www.wikidata.org/wiki/Q1527816",
+  },
+  "FRP window and door profiles": {
+    type: "DefinedTerm",
+    path: "/products/frp-window-frames",
+    sameAs: "https://www.wikidata.org/wiki/Q35473",
+  },
+  "GFRP rebar": {
+    type: "DefinedTerm",
+    path: "/products/frp-rebar",
+    sameAs: "https://www.wikidata.org/wiki/Q150425",
+  },
+  "FRP fasteners": {
+    type: "DefinedTerm",
+    path: "/products/frp-fasteners-fittings",
+    sameAs: "https://www.wikidata.org/wiki/Q2002016",
+  },
+  "FRP profile machining": {
+    type: "DefinedTerm",
+    path: "/technology/frp-profile-machining",
+    sameAs: "https://www.wikidata.org/wiki/Q192047",
+  },
+  "EN 13706": {
+    type: "DefinedTerm",
+    path: "/resources/technical-data",
+    sameAs: "https://www.wikidata.org/wiki/Q263125",
+    termCode: "EN 13706",
+    inDefinedTermSet: "European Committee for Standardization (CEN)",
+  },
+  "ASTM D3917": {
+    type: "DefinedTerm",
+    path: "/resources/technical-data",
+    sameAs: "https://www.wikidata.org/wiki/Q263125",
+    termCode: "ASTM D3917",
+    inDefinedTermSet: "ASTM International",
+  },
+};
+
+export function buildKnowsAbout(): KnowsAboutEntity[] {
+  return company.knowsAbout.map((topic) => {
+    const meta = KNOWS_ABOUT_METADATA[topic];
+    return {
+      "@type": meta.type,
+      name: topic,
+      url: `${SITE_URL}${meta.path}`,
+      sameAs: meta.sameAs,
+      ...(meta.termCode ? { termCode: meta.termCode } : {}),
+      ...(meta.inDefinedTermSet ? { inDefinedTermSet: meta.inDefinedTermSet } : {}),
+    };
+  });
+}
+
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -105,7 +195,7 @@ export const organizationSchema = {
   },
   naics: "326199",
   areaServed: "Worldwide",
-  knowsAbout: [...company.knowsAbout],
+  knowsAbout: buildKnowsAbout(),
   sameAs: [...company.sameAs],
 };
 

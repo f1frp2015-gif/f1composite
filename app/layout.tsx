@@ -104,21 +104,14 @@ export default function RootLayout({
     <html lang="en" className={`${dmSans.variable} ${dmMono.variable}`}>
       <head>
         {shouldLoadTracking && (
-          <>
-            {/* Consent Mode v2: defaults (denied in the EEA, UK and Switzerland)
-                and any stored choice are queued before the tag config. */}
-            <script
-              id="google-ads-init"
-              dangerouslySetInnerHTML={{
-                __html: consentBootstrapScript([GA4_MEASUREMENT_ID, GOOGLE_ADS_ID]),
-              }}
-            />
-            <script
-              id="google-ads-base"
-              async
-              src={`https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}`}
-            />
-          </>
+          /* Consent Mode v2: defaults (denied in the EEA, UK and Switzerland)
+             and any stored choice are queued synchronously before gtag.js loads. */
+          <script
+            id="google-ads-init"
+            dangerouslySetInnerHTML={{
+              __html: consentBootstrapScript([GA4_MEASUREMENT_ID, GOOGLE_ADS_ID]),
+            }}
+          />
         )}
       </head>
       <body className="min-h-screen font-sans antialiased">
@@ -147,6 +140,15 @@ export default function RootLayout({
         {/* WhatsApp / email / phone click events, and the mobile quote + WhatsApp bar. */}
         <ContactClickTracker />
         <MobileContactBar />
+        {/* Load gtag.js after hydration so it does not compete with critical CSS,
+            self-hosted fonts, or the LCP hero image; dataLayer above replays in order. */}
+        {shouldLoadTracking && (
+          <Script
+            id="google-ads-base"
+            src={`https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}`}
+            strategy="afterInteractive"
+          />
+        )}
         {/* Ahrefs is secondary analytics. Load it during browser idle time so it
             cannot compete with the page's LCP image or primary content. */}
         <Script

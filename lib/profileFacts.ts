@@ -5,6 +5,15 @@ type Fact = { label: string; value: string };
 
 const trim = (value: number) => String(Number(value.toFixed(2)));
 
+/** Format a numeric catalog column as "min–max" using the same rounding as header facts. */
+export function formatMetricRange(values: (string | number | null | undefined)[]): string {
+  const nums = values.map(Number).filter((value) => Number.isFinite(value) && value > 0);
+  if (!nums.length) return "—";
+  const min = Math.min(...nums);
+  const max = Math.max(...nums);
+  return min === max ? trim(min) : `${trim(min)}–${trim(max)}`;
+}
+
 export function profileFamilyFacts({
   count,
   rangeLabel,

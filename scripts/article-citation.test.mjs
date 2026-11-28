@@ -58,6 +58,10 @@ const citablePages = [
   "app/what-is-frp/page.tsx",
   "app/resources/gfrp-rebar-size-chart/page.tsx",
   "app/resources/gfrp-rebar-applications/page.tsx",
+  "app/resources/gfrp-rebar-standards/page.tsx",
+  "app/resources/technical-data/page.tsx",
+  "app/resources/frp-profile-design-manual/page.tsx",
+  "app/case-studies/beam-bridge/page.tsx",
   "app/resources/how-to-choose-frp-pultrusion-supplier/page.tsx",
 ];
 

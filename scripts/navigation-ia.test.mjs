@@ -107,6 +107,28 @@ test("desktop and mobile navigation use controlled, route-aware disclosures", as
   assert.match(navbar, /document\.body\.style\.overflow = "hidden"/);
   assert.equal([...navbar.matchAll(/hidden=\{!expanded\}/g)].length, 2);
   assert.doesNotMatch(navbar, /item\.sections && expanded &&/);
+  // Collapsed desktop menus render only slim CoreHubLinks (no hidden SectionGlyph SVGs);
+  // full ProductsMenu / SectionsMenu mount on demand once expanded.
+  assert.match(navbar, /\{expanded \? \(/);
+  assert.match(navbar, /<CoreHubLinks item=\{item\} \/>/);
+  const { mainNav } = loadProjectModule("content/data/navigation.ts");
+  const { coreHubLinksFor } = loadProjectModule("components/layout/Navbar.tsx");
+  const ssrHubLinks = mainNav.flatMap((item) => coreHubLinksFor(item));
+  // 9 top-bar links (logo, 6 primaries, desktop+mobile quote) + slim hub links stay <= 60 total.
+  assert.ok(ssrHubLinks.length + 9 <= 60, `SSR header links (${ssrHubLinks.length + 9}) should stay <= 60`);
+  assert.ok(ssrHubLinks.length >= 30, `SSR header should retain core hubs, found ${ssrHubLinks.length}`);
+  for (const required of [
+    "/pultruded-frp-profiles",
+    "/products/fiberglass-structural-shapes",
+    "/products/frp-window-frames",
+    "/products/grating",
+    "/frp-span-tables",
+    "/frp-profile-calculator",
+    "/resources/evidence",
+    "/resources/downloads",
+  ]) {
+    assert.ok(ssrHubLinks.some((link) => link.href === required), `SSR hub links missing ${required}`);
+  }
   assert.match(navbar, /prefetch=\{false\}/);
   assert.match(navbar, /pointerType !== "mouse"/);
   assert.match(navbar, /desktopOpenCauseRef\.current === "hover"/);

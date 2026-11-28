@@ -3,7 +3,8 @@ import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
 import ProfileFigure from "@/components/datasheets/ProfileFigure";
 import JsonLd from "@/components/seo/JsonLd";
-import FAQDisclosure from "@/components/ui/FAQDisclosure";
+import KeyFacts from "@/components/sections/KeyFacts";
+import { FAQList } from "@/components/ui/FAQ";
 import ApplicationCards from "@/components/products/ApplicationCards";
 import FamilySizeTable from "@/components/products/FamilySizeTable";
 import HeroPhotos from "@/components/products/HeroPhotos";
@@ -14,11 +15,12 @@ import ProductRfq from "@/components/products/ProductRfq";
 import ProductSection from "@/components/products/ProductSection";
 import RelatedProfiles from "@/components/products/RelatedProfiles";
 import UseList from "@/components/products/UseList";
-import { supplyTerms } from "@/content/data/company";
+import { supplyTerms, weeks } from "@/content/data/company";
 import { commercialFacts } from "@/content/data/engineeringEvidence";
+import { E23_MIN } from "@/lib/catalog/en13706";
 import { loadFamilySizes } from "@/lib/catalog/familySizes";
 import { familyApplications } from "@/lib/familyApplications";
-import { profileFamilyFacts } from "@/lib/profileFacts";
+import { formatMetricRange, profileFamilyFacts } from "@/lib/profileFacts";
 import { buildRfqHref } from "@/lib/rfq";
 import { buildPageMetadata, buildProductFamilyPageSchema } from "@/lib/seo";
 
@@ -70,6 +72,16 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default async function FlatBarPage() {
   const sizes = await loadFamilySizes("flat-bar");
+  const widthRange = formatMetricRange(sizes.map((size) => size.d));
+  const thicknessRange = formatMetricRange(sizes.map((size) => size.t));
+  const massRange = formatMetricRange(sizes.map((size) => size.mass));
+  const keyFacts = [
+    { label: "Catalog range", value: `${sizes.length} solid rectangular flat bar sizes from ${widthRange} mm wide and ${thicknessRange} mm thick.` },
+    { label: "Fiberglass strips", value: "Thin narrow rows (12 × 3, 20 × 3, 25 × 3 and 30 × 4 mm) serve as rigid pultruded strips, battens and shims; wider flat stock uses fiberglass sheets." },
+    { label: "Published mass", value: `${massRange} kg/m nominal catalog mass; table lists nominal area A, edgewise Ix and flatwise Iy.` },
+    { label: "Laminate reference", value: `EN 13706 E23 minimum ${E23_MIN.e_l_gpa} GPa longitudinal tensile modulus and ${E23_MIN.tensile_l_mpa} MPa tensile strength.` },
+    { label: "Lengths & lead time", value: `${supplyTerms.standardLengthM} m standard lengths or cut and machined to drawing; ${weeks(supplyTerms.catalogLeadTimeWeeks)} catalog production, ${supplyTerms.moqMeters.toLocaleString("en-US")} m MOQ per section.` },
+  ];
   return (
     <>
       <JsonLd
@@ -128,6 +140,13 @@ export default async function FlatBarPage() {
           { id: "faq", label: "FAQ" },
           { id: "quote", label: "Quote" },
         ]}
+      />
+
+      <KeyFacts
+        title="FRP flat bar: key facts"
+        tone="muted"
+        summary={`Pultruded fiberglass (FRP) flat bars and strips are solid rectangular bar stock for spacers, stiffeners, battens and fabricated blanks. F1 Composite lists ${sizes.length} catalog sizes from ${widthRange} mm wide and ${thicknessRange} mm thick (${massRange} kg/m) in ${supplyTerms.standardLengthM} m lengths or cut to drawing, referencing EN 13706 E23 (${E23_MIN.e_l_gpa} GPa longitudinal modulus).`}
+        facts={keyFacts}
       />
 
       <ProductSection id="overview" title="Overview">
@@ -212,11 +231,7 @@ export default async function FlatBarPage() {
       </ProductSection>
 
       <ProductSection id="faq" title="Questions buyers ask" tone="muted">
-        <div className="grid items-start gap-[12px] md:grid-cols-2">
-          {faqItems.map((item) => (
-            <FAQDisclosure key={item.question} question={item.question} answer={item.answer} />
-          ))}
-        </div>
+        <FAQList items={faqItems} />
         <p className="mt-[18px] flex flex-wrap gap-x-[24px] gap-y-[8px] text-f14 font-semibold text-teal-text">
           <Link href="/technology/frp-vs-traditional-materials" className="underline underline-offset-4 hover:text-teal">
             FRP vs steel comparison

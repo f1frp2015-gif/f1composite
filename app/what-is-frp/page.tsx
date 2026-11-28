@@ -204,6 +204,10 @@ export default function WhatIsFrpPage() {
       "EN 13706 — Reinforced plastics composites — Specifications for pultruded profiles",
       "ASCE/SEI 74-23 — Load and Resistance Factor Design (LRFD) for Pultruded Fiber Reinforced Polymer (FRP) Structures",
     ],
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "#frp-definition-summary"],
+    },
   };
 
   return (
@@ -237,7 +241,7 @@ export default function WhatIsFrpPage() {
       {/* Definition */}
       <PageSection id="definition" title="What is glass fiber reinforced plastic?" tone="white">
         {/* P0: snippet-optimized definition block — targets "frp meaning" / "frp full form" / "frp definition" (GSC 2026-10: pos 4.5–6.3) */}
-        <div className="max-w-[820px] rounded-card border-l-4 border-l-teal bg-bg2 p-[20px]">
+        <div id="frp-definition-summary" className="max-w-[820px] rounded-card border-l-4 border-l-teal bg-bg2 p-[20px]">
           <p className="text-f16 leading-golden text-t1">
             <strong>FRP meaning and full form:</strong> FRP stands for
             fiber-reinforced polymer, also called fiber-reinforced plastic. It

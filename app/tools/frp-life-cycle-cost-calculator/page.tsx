@@ -69,6 +69,7 @@ export default function LifeCycleCostPage() {
           applicationCategory: "BusinessApplication",
           operatingSystem: "Any",
           isAccessibleForFree: true,
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
           publisher: { "@id": "https://www.f1composite.com/#organization" },
         }}
       />

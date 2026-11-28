@@ -135,12 +135,18 @@ interface ChatPanelProps {
   /** The /ask page: a panel sized to the window that waits for the visitor before taking focus. */
   fullPage?: boolean;
   initialPrompt?: string;
+  initialDraft?: string;
   /** Starting questions shown before the first message. */
   suggestions?: string[];
 }
 
-export default function ChatPanel({ fullPage = false, initialPrompt, suggestions = SUGGESTIONS }: ChatPanelProps) {
-  const [input, setInput] = useState("");
+export default function ChatPanel({
+  fullPage = false,
+  initialPrompt,
+  initialDraft = "",
+  suggestions = SUGGESTIONS,
+}: ChatPanelProps) {
+  const [input, setInput] = useState(initialDraft);
   // Touch usePathname so the panel re-renders on route changes; we read
   // the live pathname/title from window at send-time inside the transport,
   // which keeps the closure free of React refs.

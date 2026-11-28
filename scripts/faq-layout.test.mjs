@@ -4,12 +4,14 @@ import test from "node:test";
 
 const readSource = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 
-test("FAQ cards use native, initially collapsed disclosures", async () => {
+test("FAQ cards use native, initially collapsed disclosures with semantic h3 headings", async () => {
   const disclosure = await readSource("components/ui/FAQDisclosure.tsx");
 
   assert.match(disclosure, /<details/);
   assert.match(disclosure, /<summary/);
   assert.doesNotMatch(disclosure, /<details[^>]*\sopen(?:\s|=|>)/);
+  assert.match(disclosure, /<summary[^>]*>[\s\S]*?<h3\b/);
+  assert.doesNotMatch(disclosure, /<span className="flex items-start justify-between/);
   assert.match(disclosure, /aria-hidden="true"/);
   assert.match(disclosure, /group-open:rotate-45/);
 });
@@ -32,6 +34,8 @@ test("every reusable FAQ surface is one column on mobile and two columns from md
     );
     assert.match(source, /md:grid-cols-2/, `${paths[index]} should become a two-column grid`);
     assert.match(source, /FAQDisclosure/, `${paths[index]} should use the shared disclosure card`);
+    assert.match(source, /buildFaqPageSchema/, `${paths[index]} should emit compliant FAQPage JSON-LD`);
+    assert.match(source, /omitSchema/, `${paths[index]} should support omitSchema to avoid duplicate FAQPage`);
     assert.equal(
       classTokens.includes("grid-cols-2"),
       false,

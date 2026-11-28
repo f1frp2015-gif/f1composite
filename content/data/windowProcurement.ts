@@ -11,7 +11,7 @@ export const windowProcurement = {
       "Pultruded fiberglass window and door profiles for fabricators. Specify frame, sash, mullion and sill sections, cut lengths, machining and supporting documents.",
     h1: "FRP window & door system profiles",
     intro:
-      "F1 Composite supplies FRP window and door profiles, also called fiberglass lineals or GRP profiles, for local fabrication. This route covers the profile set and agreed accessories; cutting, joining, glazing and final assembly are defined with the fabricator.",
+      "Factory-direct pultruded fiberglass window and door lineals (GRP profile sets) supplied to window manufacturers, local fabricators, and OEM teams. This route covers frame, sash, mullion, transom, and sill extrusions plus agreed accessories; cutting, corner joining, glazing, hardware fitting, and finished-window certification remain with the fabricator.",
     image:
       "/images/products/window-systems/profile-samples.webp",
     imageAlt: "Five dark gray FRP window and door profile samples showing their cross-sections",

@@ -7,8 +7,8 @@ import PageSection from "@/components/layout/PageSection";
 import RelatedLinks from "@/components/sections/RelatedLinks";
 import InnerCTA from "@/components/sections/InnerCTA";
 import { BENCHMARK_TOLERANCE_PERCENT, runSectionPropertyBenchmarks } from "@/lib/frpCalculatorValidation";
-import { OPEN_DATA_LICENSE } from "@/lib/datasetFiles";
-import { absoluteUrl, buildPageMetadata, orgRef, websiteRef } from "@/lib/seo";
+import { datasetFile, datasetSchema } from "@/lib/datasetFiles";
+import { buildPageMetadata } from "@/lib/seo";
 
 const pagePath = "/frp-profile-calculator/validation";
 const publishedAt = "2026-07-30";
@@ -42,36 +42,16 @@ export default function CalculatorValidationPage() {
   const th = "px-[14px] py-[8px] font-semibold text-t1";
   const td = "px-[14px] py-[10px] text-right tabular-nums";
 
+  const validationCsv = datasetFile("calculator-validation-benchmarks").path;
+  const validationDataset = {
+    ...datasetSchema("calculator-validation-benchmarks"),
+    datePublished: publishedAt,
+    dateModified: updatedAt,
+  };
+
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Dataset",
-          "@id": `${absoluteUrl(pagePath)}#dataset`,
-          name: "F1 Composite FRP Calculator Section-Property Validation Benchmarks",
-          description: "Twelve reproducible closed-form benchmarks for area and strong-axis second moment of area across five profile families.",
-          url: absoluteUrl(pagePath),
-          version: "1.0",
-          datePublished: publishedAt,
-          dateModified: updatedAt,
-          inLanguage: "en",
-          isAccessibleForFree: true,
-          isPartOf: websiteRef,
-          creator: orgRef,
-          publisher: orgRef,
-          license: OPEN_DATA_LICENSE,
-          keywords: [
-            "FRP section properties",
-            "pultruded profile validation",
-            "moment of inertia benchmark",
-            "EN 13706",
-            "ASCE/SEI 74-23",
-          ],
-          variableMeasured: ["Cross-sectional area A (mm²)", "Second moment of area Ix (mm⁴)", "Relative error (%)"],
-          measurementTechnique: "Closed-form geometry benchmark recomputed during static site generation",
-        }}
-      />
+      <JsonLd data={validationDataset} />
       <PageHeader
         tag="Tools"
         title="FRP calculator validation benchmarks"
@@ -132,6 +112,12 @@ export default function CalculatorValidationPage() {
             </tbody>
           </table>
         </div>
+        <p className="mt-[12px] text-f14 leading-golden text-t2">
+          <a href={validationCsv} download className={link}>
+            Download all 12 calculator validation benchmarks (CSV)
+          </a>{" "}
+          — generated from the same build-time check as the table above.
+        </p>
       </PageSection>
 
       <PageSection id="scope" title="What the benchmarks cover" tone="muted">

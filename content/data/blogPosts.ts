@@ -571,6 +571,12 @@ For further material background, explore [pultruded FRP profiles](/pultruded-frp
       { label: "What is FRP? Complete guide", href: "/what-is-frp" },
       { label: "FRP technical data", href: "/resources/technical-data" },
     ],
+    sourceLinks: [
+      { label: "BSI: EN 13706 specification for pultruded profiles", href: "https://landingpage.bsigroup.com/LandingPage/Series?UPI=BS+EN+13706" },
+      { label: "ASTM D3917: Dimensional Tolerance of Pultruded FRP Shapes", href: "https://store.astm.org/standards/d3917" },
+      { label: "ASTM D638: Tensile Properties of Plastics", href: "https://store.astm.org/standards/d638" },
+      { label: "FHWA-HIF-18-041: Fiber Reinforced Polymer Composites Overview", href: "https://www.fhwa.dot.gov/bridge/pubs/hif18041.pdf" },
+    ],
     content: `**Fiberglass reinforced plastic** is a composite material in which glass fibers reinforce a cured polymer resin. It is also called GFRP, glass fiber reinforced polymer, glass reinforced plastic, GRP, or simply fiberglass. These labels describe the same basic material architecture: strong, stiff fibers carry most of the load while a continuous resin matrix binds the fibers together and protects them from the service environment.
 
 That definition sounds simple, but fiberglass reinforced plastic is not a single recipe. A corrosion-resistant tank, a molded boat hull, a ladder rail, and a pultruded I-beam can all be GFRP while using different resins, fiber arrangements, glass contents, and manufacturing processes. Those choices decide whether the finished part is structural, chemically resistant, fire-retardant, thermally insulating, or economical to produce at scale.
@@ -658,6 +664,12 @@ If the project needs a catalog shape, compare the dimensions and section propert
       { label: "Fiberglass reinforced plastic guide", href: "/resources/blog/fiberglass-reinforced-plastic" },
       { label: "Pultrusion resin systems", href: "/technology/pultrusion-resin-systems" },
     ],
+    sourceLinks: [
+      { label: "ASCE/SEI 74-23: LRFD for Pultruded FRP Structures", href: "https://doi.org/10.1061/9780784415771" },
+      { label: "BSI: EN 13706-3:2002 specific requirements for pultruded profiles", href: "https://knowledge.bsigroup.com/products/reinforced-plastics-composites-specifications-for-pultruded-profiles-specific-requirements" },
+      { label: "ASTM D790: Flexural Properties of Plastics", href: "https://store.astm.org/standards/d790" },
+      { label: "Strongwell metric structural composite data (Section 2)", href: "https://www.strongwell.com/wp-content/uploads/2024/11/Section02m-1124.pdf" },
+    ],
     content: `**FRP material** is not one standardized substance in the way that 6061-T6 aluminum or A36 steel identifies a familiar grade. It is a designed material system made from reinforcement, matrix resin, additives, and a manufacturing process. Change the fiber direction, resin, glass fraction, cure, or process and the resulting laminate can have different strength, stiffness, chemical resistance, fire behavior, and cost.
 
 That variability is an advantage when it is controlled and documented. It allows an engineer to place strength where the load travels and select a matrix for the actual environment. It becomes a risk when a specification says only “FRP” and assumes every supplier's laminate is interchangeable. This guide shows how to turn the generic term into a selection that can be checked on a drawing, datasheet, quotation, and inspection report.
@@ -710,7 +722,7 @@ Avoid copying the highest numbers from several brochures into one impossible “
     title: "FRP Full Form and Meaning: Polymer or Plastic?",
     seoTitle: "FRP Full Form: Fiber Reinforced Polymer or Plastic?",
     answerBox:
-      "The full form of FRP in construction is fiber reinforced polymer or fiber reinforced plastic. It names a composite family in which fibers reinforce a polymer matrix; GFRP and GRP identify the glass-fiber branch. A structural specification must go beyond the acronym by naming the reinforcement, resin, process, and grade, such as EN 13706 E23, plus tolerances such as ASTM D3917.",
+      "In construction, FRP stands for fiber reinforced polymer or fiber reinforced plastic, naming composites where fibers reinforce a polymer matrix (GFRP and GRP denote glass fiber). A structural specification must go beyond the acronym by naming reinforcement, resin, process, and grade, such as EN 13706 E23, plus dimensional tolerances like ASTM D3917.",
     category: "FRP Fundamentals",
     date: "2026-07-30",
     updatedAt: "2026-08-31",
@@ -884,7 +896,7 @@ For example, “pultruded E-glass/vinyl ester channel, EN 13706 E23, dimensions 
     title: "How to Qualify a Chinese Fiberglass Window Profile Supplier: A 9-Point Checklist",
     seoTitle: "Qualify a Chinese Fiberglass Window Profile Supplier",
     answerBox:
-      "Qualifying a Chinese fiberglass window profile supplier comes down to nine verifiable checks: legal-entity and factory verification, production capability (own lines and dies), ASTM D3917 or tighter drawing tolerances in writing, material-system verification with coupon tests, the certification stack (EN 14351-1 / NAFS / PHI component), a paid first article with dimensional report, run-to-run consistency evidence across batches, finish qualification (AAMA 2604/2605 or the thermoset-profile AAMA 624/625 coater reports), and commercial terms that pass the logistics test (HS classification, DDP capability, staged-order structure). Any supplier confident in its process will agree to all nine without hesitation.",
+      "Qualifying a Chinese fiberglass window profile supplier requires nine checks: legal-entity and factory verification, in-house pultrusion lines and dies, written ASTM D3917 or tighter tolerances, coupon-verified material systems, applicable certifications (EN 14351-1, NAFS, or PHI component), a paid first article with dimensional report, batch consistency records, AAMA 2604/2605 or 624/625 finish reports, and clear DDP/HS logistics terms.",
     category: "Industry Analysis",
     date: "2026-07-07",
     updatedAt: "2026-10-26",
@@ -977,7 +989,7 @@ There is a tenth check hiding inside the nine: **how the supplier reacts to the 
     title: "What Drives the Price of Fiberglass Window Profiles? An Honest Breakdown",
     seoTitle: "Fiberglass Window Profile Pricing — What Drives Cost",
     answerBox:
-      "Fiberglass window profile pricing is driven by eight factors: resin system (polyester is the baseline; vinyl ester adds ~10–25%; polyurethane sits at the top of the range), glass content and fiber architecture, section complexity and wall thickness, die tooling amortization (the main reason MOQs exist), surface finish (mill finish vs AAMA 2604/2605 powder coating in custom RAL colors), certification and testing overhead, order volume and scheduling, and logistics terms (EXW vs FOB vs DDP with duty). Published catalog pricing for F1's fenestration profile range spans roughly €8–110 per linear meter depending on series and configuration, but B2B pricing is quoted per RFQ because these eight factors interact.",
+      "Fiberglass window profile pricing reflects eight drivers: resin system (polyester baseline, vinyl ester +10–25%, polyurethane highest), glass content and layup, section complexity, die tooling amortization (which sets MOQs), finish (mill vs AAMA 2604/2605 powder coat), testing overhead, volume, and Incoterms (EXW/FOB/DDP). F1's reference range spans roughly €8–110/m, with project pricing confirmed per RFQ.",
     category: "Industry Analysis",
     date: "2026-07-07",
     updatedAt: "2026-10-26",
@@ -1012,6 +1024,12 @@ There is a tenth check hiding inside the nine: **how the supplier reacts to the 
       { label: "Fenestration Systems — Nine-Series Range", href: "/products/frp-window-frames" },
       { label: "DDP, Tariffs & HS Codes Guide", href: "/resources/frp-pultrusion-fob-ddp-export-guide" },
       { label: "FRP Window Profile Market Analysis", href: "/resources/blog/frp-window-profile-market-suppliers-demand" },
+    ],
+    sourceLinks: [
+      { label: "ASTM D3917: Dimensional Tolerance of Pultruded FRP Shapes", href: "https://store.astm.org/standards/d3917" },
+      { label: "BSI: EN 13706 specification for pultruded profiles", href: "https://landingpage.bsigroup.com/LandingPage/Series?UPI=BS+EN+13706" },
+      { label: "FGIA: AAMA 625-25 Superior Performance Coatings on Thermoset Profiles", href: "https://store.fgiaonline.org/aama-625-25" },
+      { label: "ICC: Incoterms 2020 trade rules", href: "https://iccwbo.org/business-solutions/incoterms-rules/" },
     ],
     content: `Ask five suppliers to quote "a fiberglass window frame profile" and you will get five numbers spread across a 40% band, and no way to tell whether the spread is quality, margin, or scope. That opacity is not in anyone's long-term interest, least of all ours: an unexplained cheap quote wins orders that end in disputes, and an unexplained expensive quote loses orders it deserved. So here is how the per-meter price of a pultruded window profile is actually built, driver by driver.
 
@@ -1059,7 +1077,7 @@ The practical takeaway for buyers: **make quotes decomposable.** Ask every suppl
     title: "Fabricating Fiberglass Window Lineals: What Changes When You Switch from uPVC or Aluminum",
     seoTitle: "Fabricating Fiberglass Window Lineals — Switching Guide",
     answerBox:
-      "Switching a window fabrication line from uPVC or aluminum to fiberglass lineals changes less than most fabricators expect. Cutting moves to carbide or diamond blades with dust extraction (fiberglass machines rather than melts). Corner joining is the biggest process change: mechanical corner keys with adhesive replace uPVC fusion welding. No welders, shorter cycle, but a new QC point at joint squareness. Hardware installation improves: pultruded walls hold screws directly with higher pull-out retention than uPVC without steel. Glazing and gasketing are largely unchanged, and co-pultruded gasket channels remove a gluing step. Most fabricators run mixed uPVC/fiberglass production during transition on the same saws and glazing line.",
+      "Switching a window line from uPVC or aluminum to fiberglass lineals requires fewer shop changes than expected. Cutting shifts to carbide or diamond blades with dust extraction; adhesive-bonded mechanical corner keys replace uPVC fusion welding. Pultruded walls hold hardware screws directly without steel reinforcement, and glazing or gasketing stays largely unchanged on existing lines.",
     category: "Fenestration",
     date: "2026-07-07",
     updatedAt: "2026-07-07",
@@ -1094,6 +1112,12 @@ The practical takeaway for buyers: **make quotes decomposable.** Ask every suppl
       { label: "Polyurethane Pultrusion Windows (GFRP-PU)", href: "/technology/polyurethane-pultrusion-windows" },
       { label: "Powder-Coated FRP Window Profiles", href: "/resources/blog/frp-window-profiles-powder-coating-aluminum-finish" },
       { label: "China Alternative to Tencom & Creative Pultrusions", href: "/technology/china-alternative-to-tencom-creative-pultrusions-windows" },
+    ],
+    sourceLinks: [
+      { label: "ASTM D3917: Dimensional Tolerance of Pultruded FRP Shapes", href: "https://store.astm.org/standards/d3917" },
+      { label: "FGIA: AAMA 624-17a Coatings on Fiber Reinforced Thermoset Profiles", href: "https://store.fgiaonline.org/AAMA-624-17a/" },
+      { label: "Strongwell: FRP Fabrication and Repair Manual", href: "https://www.strongwell.com/wp-content/uploads/2024/10/Strongwell-Fabrication-and-Repair-Manual.pdf" },
+      { label: "Exel Composites: Machining and installation considerations", href: "https://exelcomposites.com/knowledge-center/working-with-composites/" },
     ],
     content: `Every fabricator considering fiberglass lineals runs the same mental audit: I have saws, welders, corner cleaners, a hardware station, and a glazing line tuned for uPVC (or a machining center tuned for aluminum). How much of that survives the switch?
 
@@ -1141,7 +1165,7 @@ The honest summary: one station genuinely changes (corners), one improves (hardw
     title: "Why Aluminum Window Frames Stream Water in Cold Climates — the Physics and the Fix",
     seoTitle: "Why Aluminum Window Frames Condense in Cold Climates",
     answerBox:
-      "Aluminum window frames condense and frost in cold climates because aluminum conducts heat at ≈160 W/m·K (roughly 500× the rate of insulating frame materials) so the interior frame surface drops below the room air's dew point on cold nights. Thermal breaks help but leave bridges at screw ports, corner keys, and hardware penetrations, and the condensation resistance factor (CRF) of even thermally-broken aluminum sits well below intrinsically insulating frames. The fixes, in order of effect: raise interior surface temperature with a low-conductivity frame material (pultruded fiberglass at ≈0.3 W/m·K; F1's PHI-certified 90 series has a temperature factor fRsi of 0.77–0.78, which keeps the coldest frame surface near 11–12°C at 21°C inside and −20°C outside), warm-edge IGU spacers, and managed indoor humidity. Field reference: GFRP-PU frames are installed at a −25°C design-low industrial campus and at an Antarctic station with a −60°C design low.",
+      "Aluminum conducts heat at ≈160 W/m·K (about 500× insulating frames), dropping interior frame surfaces below room dew point despite thermal breaks at screw ports and corners. Low-conductivity pultruded fiberglass (≈0.3 W/m·K; F1's PHI-certified 90 series achieves fRsi 0.77–0.78, keeping surfaces near 11–12 °C at −20 °C outside) plus warm-edge spacers stops frame condensation, proven to −60 °C.",
     category: "Thermal Performance",
     date: "2026-07-07",
     updatedAt: "2026-10-26",
@@ -1173,6 +1197,12 @@ The honest summary: one station genuinely changes (corners), one improves (hardw
       { label: "Window U-Value Calculator", href: "/technology/frp-u-value-calculator" },
       { label: "Qinling Antarctic Windows Case Study", href: "/case-studies/qinling-station-antarctic-passive-windows" },
       { label: "Thermal Performance of FRP Window Frames", href: "/resources/blog/frp-fenestration-thermal-performance" },
+    ],
+    sourceLinks: [
+      { label: "ISO 10077-1:2017: Thermal performance of windows, doors and shutters", href: "https://www.iso.org/standard/67090.html" },
+      { label: "ISO 13788:2012: Internal surface temperature to avoid condensation", href: "https://www.iso.org/standard/51615.html" },
+      { label: "PHI: Criteria for Certified Transparent Building Components v5.6", href: "https://passivehouse.com/downloads/03_certification_criteria_transparent_components_en.pdf" },
+      { label: "FGIA: Fenestration thermal performance standards", href: "https://fgiaonline.org" },
     ],
     content: `The failure arrives on a schedule. First cold snap of the year: a call about "leaking windows". Nothing is leaking; the water pooling on the sill condensed there. Deep winter: frost growing on the interior of the frame itself. Spring: a mold remediation quote for the drywall returns below the windows. Building managers in Winnipeg, Oslo, Harbin, and Ulaanbaatar know this sequence by heart, and it repeats because it is not a defect. It is the frame material obeying physics.
 
@@ -1220,7 +1250,7 @@ To check where a specific frame and glazing build lands before specifying, run i
     title: "The FRP Window Profile Market: Demand Drivers, Supplier Landscape, and What Buyers Should Verify",
     seoTitle: "FRP Window Profile Market — Suppliers & Demand Drivers",
     answerBox:
-      "The FRP window profile market splits into two businesses: pultruded lineals sold to window fabricators, and finished fiberglass windows. Demand is pulled by energy codes (Germany's GEG as amended by the 2026 Gebäudemodernisierungsgesetz, BC Step Code, ENERGY STAR, Passive House), aluminum's thermal-bridge ceiling, and uPVC's span and dark-color limits. Supply is concentrated: North American lineal specialists (Tencom, Creative Pultrusions, Inline Fiberglass), vertically integrated window brands with in-house pultrusion (Marvin, Pella), and factory-direct exporters like F1 Composite. Buyers should verify dimensional consistency (ASTM D3917, batch mill certificates), the certification stack (EN 14351-1 / NAFS / PHI), and run staged qualification orders.",
+      "The FRP window profile market splits into pultruded lineals for fabricators and finished fiberglass windows, driven by energy codes (Germany's GEG/2026 GModG, BC Step Code, ENERGY STAR, Passive House). Supply centers on North American lineal specialists (Tencom, Creative Pultrusions, Inline), integrated brands (Marvin, Pella), and factory-direct exporters like F1 Composite; verify ASTM D3917 tolerances and EN 14351-1/NAFS/PHI scope.",
     category: "Industry Analysis",
     date: "2026-07-07",
     updatedAt: "2026-10-26",
@@ -1333,7 +1363,7 @@ The FRP window profile market rewards exactly one kind of participant on each si
     title: "FRP Thermal Break Profiles for Curtain Walls: The Isolator Is a Structural Member, Not a Spacer",
     seoTitle: "FRP Thermal Break Profiles for Curtain Walls",
     answerBox:
-      "In a stick curtain wall the thermal break profile is a structural member, not a spacer: pressure-plate screws clamp through it, wind suction loads it in transverse tension, and on transoms it carries the glass dead load. A triple IGU at 45 kg/m² puts 1.5–2 kN of sustained point load near each setting block for the 25–50-year service life that project specifications commonly set for the envelope. Conventional pultrusion runs its 0°:90° modulus ratio at roughly 3–5:1, leaving those transverse loads on the resin matrix. F1 Composite laminates curtain-wall isolator profiles with multi-layer multiaxial (0°/90°/±45°) stitched fabrics that pull the ratio toward 1:1, so sustained transverse load is carried by glass fiber, which barely creeps, instead of polymer matrix, which does.",
+      "Curtain-wall thermal break profiles are structural members carrying clamping screws, wind suction in transverse tension, and 1.5–2 kN sustained glass dead loads per setting block from 45 kg/m² triple IGUs over 25–50-year envelopes. Because standard pultrusion runs 3–5:1 axial-to-transverse modulus, F1 uses multiaxial (0°/90°/±45°) stitched fabrics approaching 1:1 so low-creep glass fibers carry transverse load.",
     category: "Engineering Deep-Dive",
     date: "2026-07-01",
     updatedAt: "2026-10-26",
@@ -1479,7 +1509,7 @@ Conventional pultrusion met most of that list and missed the last item. Balancin
     title: "Pultruded FRP Pipe in Oil and Gas: Where Pultrusion Actually Fits",
     seoTitle: "Pultruded FRP Pipe in Oil & Gas Piping",
     answerBox:
-      "In oil and gas piping, high-pressure trunklines are filament winding's job, because hoop stress needs fiber wound at about ±54°; pultruded FRP is not used there. Pultrusion wins where loads run axially or pressure is low to moderate: small-bore threaded line pipe made by pull-winding (a pultrusion variant with a wound hoop layer), API 15LR gathering lines (rated up to 1,000 psig cyclic), UL 971 double-wall fuel-station pipe, and fiberglass sucker rods, whose high-temperature grades are rated to 285 °F (140 °C). Spoolable API 15S line pipe is a neighboring technology. Pultruded pipe can cost less than filament-wound pipe at the same diameter, and in a representative 25-year example its lifecycle cost comes out well below coated carbon steel with cathodic protection. F1 Composite ships this as Series 01: pultruded GRE / GRVE surface-gathering pipe in serial production, DN50–DN300, 0.7–3.5 MPa, +140 °C continuous (short-term peak +160 °C), built and tested to API 15LR, ISO 14692, NORSOK M-622, ASTM D2992, and SY/T 6266, with qualification reports provided on request.",
+      "High-pressure oil and gas trunklines require ±54° filament winding, whereas pultruded and pull-wound FRP excel in axial or moderate-pressure service: API 15LR gathering lines (to 1,000 psig), UL 971 fuel piping, and sucker rods (to 140 °C). F1 Series 01 GRE/GRVE gathering pipe spans DN50–DN300, 0.7–3.5 MPa, and +140 °C continuous, built to API 15LR, ISO 14692, and ASTM D2992.",
     category: "Oil & Gas",
     date: "2026-06-02",
     updatedAt: "2026-10-26",
@@ -1626,7 +1656,7 @@ For high-pressure wound line pipe we still tell engineers to specify winding. Fo
     title: "Pultruded FRP Pipe for Coal Mine Gas Drainage: Anti-Static and Flame-Retardant by Design",
     seoTitle: "FRP Pipe for Coal Mine Gas Drainage",
     answerBox:
-      "Coal-mine gas (methane) drainage is the piping application where pultrusion fits best. The duty is moderate pressure (0.6–1.6 MPa / 90–230 psi) with two hard safety requirements: the pipe must be flame-retardant and anti-static so it cannot ignite methane underground. China's FRP mine-pipe standard, MT/T 558.3, requires gas-drainage pipe to test below 1.0 × 10⁶ Ω surface resistance on both walls and to pass an alcohol-burner flame test. Pultruded GFRP pipe in DN25–300 gives a smooth bore, no rust and a fraction of steel's weight. F1 Composite ships this as Series 02: pultruded GFRP CMM drainage pipe in serial production, DN25–DN300, 0.6–1.6 MPa, tested to the MT/T 558.3 / GB 16413 / MT 113 methods, catalog surface resistance ≤ 3 × 10⁸ Ω, LOI ≥ 28%, and UL 94 V-0, with test reports and ASTM E84 Class I results on request.",
+      "Underground coal-mine methane drainage (0.6–1.6 MPa, DN25–DN300) is pultruded FRP pipe's strongest fit, requiring anti-static and flame-retardant safety alongside low weight and smooth, corrosion-free bores. China's MT/T 558.3 caps surface resistance below 1.0 × 10⁶ Ω with alcohol-burner testing. F1 Series 02 CMM pipe is tested to MT/T 558.3, GB 16413, MT 113, LOI ≥ 28%, and UL 94 V-0.",
     category: "Coal Mine Safety",
     date: "2026-06-02",
     updatedAt: "2026-10-26",
@@ -1667,6 +1697,12 @@ For high-pressure wound line pipe we still tell engineers to specify winding. Fo
       { label: "Fire Resistance of FRP Profiles", href: "/resources/blog/frp-fire-resistance-ratings-guide" },
       { label: "Custom Pultrusions", href: "/products/custom-pultruded-profiles" },
       { label: "Round Tube Profiles", href: "/products/fiberglass-structural-shapes/frp-tube" },
+    ],
+    sourceLinks: [
+      { label: "ASTM E84: Surface Burning Characteristics of Building Materials", href: "https://store.astm.org/standards/e84" },
+      { label: "UL: Understanding UL 94 rating certifications and limitations", href: "https://code-authorities.ul.com/about/blog/understanding-ul-94-rating-certifications-and-limitations/" },
+      { label: "IEC 62631-3-2:2023: Surface resistance and surface resistivity", href: "https://webstore.iec.ch/en/publication/62315" },
+      { label: "ISO 9001:2015: Quality management systems", href: "https://www.iso.org/standard/62085.html" },
     ],
     content: `Underground coal mining releases methane, and the gas has to be drained through a piped network before it can build to an explosive concentration. That pipe carries a flammable gas through an environment where one spark can be fatal, so it answers to two requirements most pipe never sees: it must not build a static charge, and it must not sustain a flame. Pultruded glass-fiber pipe meets both at the material level, which is why this is one of the few piping jobs where pultrusion is the first choice rather than a fallback.
 
@@ -1771,6 +1807,12 @@ For a mine operator weighing a switch from steel or PE, the case rests on fewer 
       { label: "Infrastructure", href: "/industries/infrastructure" },
       { label: "FRP Profile Calculator", href: "/frp-profile-calculator" },
     ],
+    sourceLinks: [
+      { label: "BSI: EN 13706 specification for pultruded profiles", href: "https://landingpage.bsigroup.com/LandingPage/Series?UPI=BS+EN+13706" },
+      { label: "ASTM D638: Tensile Properties of Plastics", href: "https://store.astm.org/standards/d638" },
+      { label: "ASTM G154: Fluorescent Ultraviolet (UV) Exposure of Non-Metallic Materials", href: "https://store.astm.org/standards/g154" },
+      { label: "Strongwell metric material comparison (Section 2)", href: "https://www.strongwell.com/wp-content/uploads/2024/11/Section02m-1124.pdf" },
+    ],
     content: `When engineers evaluate materials for structural profiles, steel has been the default choice for over a century. But pultruded fiber reinforced polymer composites are increasingly displacing steel in applications where corrosion resistance, weight reduction, or electrical insulation are critical. This article presents a practical, data-driven comparison.
 
 ## Weight: FRP Is About 75 Percent Lighter
@@ -1847,6 +1889,12 @@ At F1 Composite, we help engineers compare materials based on actual service con
       { label: "Construction", href: "/industries/construction" },
       { label: "FRP vs Aluminum Windows (full comparison)", href: "/technology/frp-vs-aluminum-windows" },
       { label: "U-Value Calculator", href: "/technology/frp-u-value-calculator" },
+    ],
+    sourceLinks: [
+      { label: "ISO 10077-1:2017: Thermal performance of windows, doors and shutters", href: "https://www.iso.org/standard/67090.html" },
+      { label: "ISO 10077-2:2017: Numerical method for frames", href: "https://www.iso.org/standard/64995.html" },
+      { label: "Passipedia: PHI window certification and climate zones", href: "https://passipedia.org/planning/thermal_protection/windows/window_certification/start" },
+      { label: "PHI Component Database: Certified windows", href: "https://database.passivehouse.com/en/components/list/group_4" },
     ],
     content: `Aluminum window frames dominate the global fenestration market. But their fundamental weakness, thermal conductivity of roughly 160 watts per meter-kelvin, creates thermal bridges that undermine building envelope performance. Pultruded FRP window frames, with thermal conductivity around 0.3 watts per meter-kelvin, remove that problem at the material level.
 
@@ -2048,7 +2096,7 @@ Send the route drawing, cable schedule, support spacing, exposure, temperature a
     title: "FRP Bridge Deck Design: Engineering Considerations and Specification Guide",
     seoTitle: "FRP Bridge Deck Design — Engineering Guide",
     answerBox:
-      "FRP bridge deck panels weigh roughly 20% of equivalent concrete decks, install in a fraction of conventional time, and are designed for the project's specified loads: HL-93 vehicular loading under AASHTO LRFD, H-5 or H-10 maintenance vehicles on pedestrian bridges, or EN 1991-2 load models in Europe. Project specifications for FRP decks commonly call for design lives well beyond those of steel decks in the same exposure, because the deck has no steel to corrode; the achievable life depends on the laminate, the loads, the exposure and the inspection plan, with documented 30-year installed evidence in Europe and the US.",
+      "FRP bridge deck panels weigh roughly 20% of equivalent concrete decks, speed installation, and are engineered for AASHTO LRFD HL-93 vehicular loads, H-5/H-10 pedestrian maintenance vehicles, or Eurocode EN 1991-2 models. Because FRP has no steel to corrode, projects target extended service lives backed by 30-year European and US installations, governed by laminate, loading, exposure, and inspection.",
     category: "Infrastructure",
     date: "2024-06-15",
     updatedAt: "2026-10-26",
@@ -2115,7 +2163,7 @@ F1 Composite supports bridge and access-structure teams with load-deflection ana
     title: "FRP Windows in Hurricane and High-Wind Zones: What ASTM E1996 and Miami-Dade NOA Actually Require",
     seoTitle: "FRP Windows in Hurricane Zones: ASTM E1996 Explained",
     answerBox:
-      "ASTM E1996 sets the windborne-debris impact levels for hurricane-zone fenestration, a large missile (a 9 lb section of 2×4 lumber) and a small missile (gravel-sized debris), tested per the impact-then-pressure-cycling sequence of ASTM E1886. Miami-Dade County's HVHZ additionally requires TAS 201/202/203 testing at design wind speeds up to 175 mph. These standards qualify the finished window assembly, not the frame material alone: pultruded FRP's fiber architecture and impact retention at both high and sub-zero temperatures make it a strong structural candidate, but assembly-level NOA/E1996 certification is a project-specific undertaking, not a blanket material claim.",
+      "ASTM E1996 sets hurricane windborne-debris impact levels (a 9 lb 2×4 large missile and gravel-sized small missile), tested via ASTM E1886 impact-and-pressure cycling; Miami-Dade HVHZ adds TAS 201/202/203 up to 175 mph. These standards qualify complete window assemblies, not frame materials alone: pultruded FRP offers strong impact retention, but NOA or E1996 compliance requires project-specific assembly testing.",
     category: "Fenestration",
     date: "2026-07-05",
     updatedAt: "2026-10-26",
@@ -2219,6 +2267,12 @@ F1 Composite engineers pultruded FRP window and door frame systems for high-wind
       { label: "Quality Testing", href: "/technology/quality-testing" },
       { label: "Knowhow Services", href: "/technology/knowhow-services" },
     ],
+    sourceLinks: [
+      { label: "ASCE/SEI 74-23: LRFD for Pultruded FRP Structures", href: "https://doi.org/10.1061/9780784415771" },
+      { label: "EuCIA via Composites UK: Update on the future Eurocode for composites (CEN/TS 19101)", href: "https://compositesuk.co.uk/eucia-publishes-update-on-future-eurocode-for-composites/" },
+      { label: "EPTA: European Pultrusion Technology Association", href: "https://pultruders.com" },
+      { label: "ACMA: American Composites Manufacturers Association", href: "https://acmanet.org" },
+    ],
     content: `The pultrusion industry in 2026 is no longer spending most of its energy explaining what the process is. The market now understands the basic value proposition: lightweight sections, corrosion resistance, repeatable constant cross-sections, electrical insulation, and fast installed systems. The harder discussion today is about qualification, predictability, and scale. These are the seven questions that now dominate serious customer conversations.
 
 ## 1. Which design standard should the engineer trust?
@@ -2260,7 +2314,7 @@ At F1 Composite, the projects that move fastest are the ones where the buyer has
     title: "The 10 Questions Engineers Ask Most Before Specifying Pultruded FRP",
     seoTitle: "10 Questions Engineers Ask Before Specifying FRP",
     answerBox:
-      "Ten engineering questions come up most often before an FRP specification moves forward: strength, stiffness (elastic modulus of roughly 17–28 GPa versus about 200 GPa for steel), the design code (ASCE/SEI 74-23, CEN/TS 19101, EN 13706), connection design, elevated temperature and fire, creep under sustained load, dimensional tolerance (ASTM D3917 for standard shapes, tighter drawing limits where interfaces need them), quality documents, field installation, and MOQ and tooling lead time. This guide explains what a credible answer to each one contains.",
+      "Ten engineering checks govern pultruded FRP specifications: directional strength, stiffness (17–28 GPa modulus vs ~200 GPa steel), design codes (ASCE/SEI 74-23, CEN/TS 19101, EN 13706), bolted/bonded connections, fire and temperature limits, sustained-load creep, ASTM D3917 or tighter drawing tolerances, quality documentation, field cutting and sealing, and MOQ plus tooling lead times.",
     category: "Engineering FAQ",
     date: "2025-11-14",
     updatedAt: "2026-10-26",
@@ -2289,6 +2343,12 @@ At F1 Composite, the projects that move fastest are the ones where the buyer has
       { label: "FRP vs Traditional Materials", href: "/technology/frp-vs-traditional-materials" },
       { label: "Quality Testing", href: "/technology/quality-testing" },
       { label: "Custom Pultrusions", href: "/products/custom-pultruded-profiles" },
+    ],
+    sourceLinks: [
+      { label: "ASCE/SEI 74-23: LRFD for Pultruded FRP Structures", href: "https://doi.org/10.1061/9780784415771" },
+      { label: "BSI: EN 13706-2:2002 test methods and general requirements", href: "https://knowledge.bsigroup.com/products/reinforced-plastics-composites-specifications-for-pultruded-profiles-method-of-test-and-general-requirements" },
+      { label: "ASTM D3917: Dimensional Tolerance of Pultruded FRP Shapes", href: "https://store.astm.org/standards/d3917" },
+      { label: "EuCIA via Composites UK: Update on CEN/TS 19101", href: "https://compositesuk.co.uk/eucia-publishes-update-on-future-eurocode-for-composites/" },
     ],
     content: `Engineers rarely reject pultruded FRP because the material seems exotic. More often, they pause because a few practical questions remain unanswered. If those questions are answered with numbers, standards, and realistic section behavior, specification confidence rises quickly. These are the ten questions we hear most often.
 
@@ -2373,6 +2433,12 @@ F1 Composite supports engineers with design coordination, tolerance planning, qu
       { label: "Knowhow Services", href: "/technology/knowhow-services" },
       { label: "Quality Testing", href: "/technology/quality-testing" },
       { label: "Contact", href: "/contact" },
+    ],
+    sourceLinks: [
+      { label: "ASCE/SEI 74-23: LRFD for Pultruded FRP Structures", href: "https://doi.org/10.1061/9780784415771" },
+      { label: "ASTM D7290: Characteristic Values for Polymeric Composites in Civil Structures", href: "https://store.astm.org/d7290-06r22.html" },
+      { label: "BSI: EN 13706 specification for pultruded profiles", href: "https://landingpage.bsigroup.com/LandingPage/Series?UPI=BS+EN+13706" },
+      { label: "ISO 9001:2015: Quality management systems", href: "https://www.iso.org/standard/62085.html" },
     ],
     content: `Pultrusion already has the technical capability to produce strong, corrosion-resistant, electrically insulating, repeatable composite sections for demanding markets. That part of the story is established. The biggest pain point in 2026 is something else: qualification speed. Projects still move too slowly from concept to approved specification, and that delay creates commercial friction all the way through design, procurement, and production.
 
@@ -2654,7 +2720,7 @@ The shift from steel to pultruded FRP in coastal infrastructure is not driven by
     title: "FRP Fenestration: How Pultruded Window Frames Achieve Passivhaus Certification",
     seoTitle: "PHI-Certified GFRP Window Frames — U_w 0.78, Cert 2491wi03",
     answerBox:
-      "F1 Composite's Fengdu Passive GFRP 90 Series carries PHI Component Certificate 2491wi03: U_w 0.78 W/m²·K, phB class, U_f uniform across all sections. Tested with Ug 0.70 + Swisspacer Ultimate; installed U_w 0.82–0.84 depending on wall type. Its PHI data can be entered in PHPP energy models for Passive House projects in Europe and North America; Phius certification runs its own window program.",
+      "F1 Composite's Fengdu Passive GFRP 90 Series holds PHI Component Certificate 2491wi03: phB class, whole-window Uw 0.78 W/m²·K with Ug 0.70 glazing and Swisspacer Ultimate, and installed Uw 0.82–0.84 W/m²·K by wall type. Its PHI parameters enter PHPP models across Europe and North America; Phius operates a separate US window certification program.",
     category: "Thermal Performance",
     date: "2026-04-03",
     updatedAt: "2026-10-26",
@@ -2691,6 +2757,12 @@ The shift from steel to pultruded FRP in coastal infrastructure is not driven by
       { label: "U-Value Calculator", href: "/technology/frp-u-value-calculator" },
       { label: "Polyurethane Pultrusion Windows (GFRP-PU)", href: "/technology/polyurethane-pultrusion-windows" },
       { label: "What Is FRP? Material and Properties", href: "/what-is-frp" },
+    ],
+    sourceLinks: [
+      { label: "PHI: Criteria for Certified Transparent Building Components v5.6", href: "https://passivehouse.com/downloads/03_certification_criteria_transparent_components_en.pdf" },
+      { label: "PHI Component Database: Certified windows", href: "https://database.passivehouse.com/en/components/list/group_4" },
+      { label: "ISO 10077-1:2017: Thermal performance of windows, doors and shutters", href: "https://www.iso.org/standard/67090.html" },
+      { label: "ISO 10077-2:2017: Numerical method for frames", href: "https://www.iso.org/standard/64995.html" },
     ],
     content: `The Passivhaus standard sets the most rigorous energy performance requirements in mainstream building certification. Among its criteria, the demands placed on window systems are particularly exacting: installed window U-values must typically fall below 0.85 W/m²·K, and frame components must minimize thermal bridging to a degree that conventional aluminum frames struggle to achieve even with thermal break technology. Pultruded fiber reinforced polymer (FRP) window frames are emerging as one of the most technically credible solutions to this challenge.
 
@@ -2820,6 +2892,12 @@ For architects and engineers specifying windows for Passivhaus or other high-per
       { label: "FRP vs Traditional Materials", href: "/technology/frp-vs-traditional-materials" },
       { label: "Fenestration Systems", href: "/products/frp-window-frames" },
       { label: "Custom Pultrusions", href: "/products/custom-pultruded-profiles" },
+    ],
+    sourceLinks: [
+      { label: "EUR-Lex: Directive 2000/53/EC on End-of-Life Vehicles", href: "https://eur-lex.europa.eu/eli/dir/2000/53/oj" },
+      { label: "EUR-Lex: Directive 2008/98/EC on Waste (Waste Framework Directive)", href: "https://eur-lex.europa.eu/eli/dir/2008/98/oj" },
+      { label: "ISO 14001:2015: Environmental management systems", href: "https://www.iso.org/standard/60857.html" },
+      { label: "EuCIA: Composites circularity at the North American Pultrusion Conference", href: "https://eucia.eu/eucia-discusses-circularity-at-north-american-pultrusion-conference/" },
     ],
     content: `"FRP composites cannot be recycled." For decades, this claim has been the single strongest objection raised against fiber reinforced polymer profiles in lifecycle assessments, green building certifications, and procurement specifications. Thermoset resins (polyester, vinyl ester, phenolic) cure through irreversible cross-linking, creating a three-dimensional polymer network that cannot be melted or reshaped. Unlike thermoplastic materials or metals, there was no practical way to recover the constituent fibers and resin from a cured composite part.
 
@@ -3839,7 +3917,7 @@ For specifiers seeking a fiberglass option that does not require an aesthetic co
     title: "How to Source Pultruded FRP Profiles Directly from China — 2026 Buyer's Guide",
     seoTitle: "Sourcing FRP from China — 2026 US Buyer's Guide",
     answerBox:
-      "US buyers sourcing pultruded FRP from China in 2026 face three import checks: Section 301 duties (25% on List 1–3 tariff lines; the rate depends on the HTS classification), UFLPA supply-chain documentation, and whether any antidumping or countervailing duty order covers the product. US tariff measures changed repeatedly in 2025–2026, so a direct-from-factory DDP quote should itemize the duties in force at shipment. Buying direct removes the distributor margin; compare landed cost line by line.",
+      "US buyers importing pultruded FRP from China in 2026 must verify three trade checks: Section 301 tariffs (25% on List 1–3 lines, HTS-dependent), UFLPA supply-chain documentation, and any applicable AD/CVD orders. Because 2025–2026 US tariff rules shifted repeatedly, request a direct factory DDP quote itemizing active duties and compare landed cost line by line.",
     category: "Procurement Guide",
     date: "2026-05-05",
     updatedAt: "2026-10-26",
@@ -4202,6 +4280,12 @@ For a planning figure on a specific section, use the [fiberglass pultruded profi
       { label: "Downloads", href: "/resources/downloads" },
       { label: "FRP Profile Calculator", href: "/frp-profile-calculator" },
     ],
+    sourceLinks: [
+      { label: "DNV-ST-0376: Rotor blades for wind turbines", href: "https://www.dnv.com/energy/standards-guidelines/dnv-st-0376-rotor-blades-for-wind-turbines/" },
+      { label: "ISO 1172:2023: Glass and mineral-filler content by calcination", href: "https://www.iso.org/standard/84260.html" },
+      { label: "US DOE Wind Energy Technologies Office: Wind manufacturing and supply chain", href: "https://www.energy.gov/eere/wind/wind-manufacturing-and-supply-chain" },
+      { label: "ISO/TC 61 Reinforced Plastics Standards (ICS 83.120)", href: "https://committee.iso.org/ics/83.120/x/" },
+    ],
     content: `Glass-fiber pultruded laminates still carry the spar caps of most medium-length wind blades in commercial production today. WE-G80 is F1 Composite's high glass-content version of this family, a unidirectional pultruded laminate built for blades where stiffness-to-cost dominates the design rather than absolute mass. The article below works through the tension-tension fatigue endurance that certification bodies require over a 10⁷-cycle design life.
 
 ## Why GFRP still wins on most blades
@@ -4297,6 +4381,13 @@ The complete fatigue table for WE-G80 (P50 and P95 columns across 10³ to 10⁸ 
       { label: "GFRP Spar-Cap Laminate (Fatigue)", href: "/resources/blog/gfrp-pultruded-spar-cap-fatigue-wind-blade" },
       { label: "Downloads", href: "/resources/downloads" },
       { label: "FRP Profile Calculator", href: "/frp-profile-calculator" },
+    ],
+    sourceLinks: [
+      { label: "DNV-ST-0376: Rotor blades for wind turbines", href: "https://www.dnv.com/energy/standards-guidelines/dnv-st-0376-rotor-blades-for-wind-turbines/" },
+      { label: "ASTM D7078: Shear Properties of Composite Materials by V-Notched Rail Shear Method", href: "https://store.astm.org/standards/d7078" },
+      { label: "ISO 14125: Flexural properties of fibre-reinforced plastic composites", href: "https://www.iso.org/standard/23637.html" },
+      { label: "ISO 14130: Apparent interlaminar shear strength by short-beam method", href: "https://www.iso.org/standard/23642.html" },
+      { label: "ISO 11357-2:2020: Glass transition temperature by DSC", href: "https://www.iso.org/standard/77310.html" },
     ],
     content: `Carbon-fiber pultruded laminates take over from glass once wind blades pass roughly 80 meters in length. At that scale the spar cap has to carry more bending moment than a glass laminate can deliver at acceptable thickness, and the mass saving of carbon combined with its higher modulus outweighs the higher per-kilogram price. WE-C100 is F1 Composite's unidirectional carbon / epoxy grade in this family, built for the spar caps of long blades. The article below walks through the full static mechanical data and explains how blade designers should read the characteristic value Rk that DNVGL-ST-0376 requires as the design input.
 
@@ -4469,7 +4560,7 @@ For a project-specific FRP solar mounting specification, full pultruded section 
     title: "FRP Pultruded Curtain Wall Mullions and Transoms: Why E23 Runs Out, and What Carbon/Glass Hybrid, Braided Pultrusion Is Built to Solve",
     seoTitle: "FRP Curtain Wall Mullions — Carbon-Glass Hybrid Pultrusion",
     answerBox:
-      "Standard pultruded FRP (EN 13706 E23, ~23 GPa) and F1's own E40 sunshade-grade laminate solve the thermal-bridge problem in curtain wall framing, but hit a stiffness ceiling on the largest unitized bays and the combined bending-torsion load case a primary structural mullion or transom sees that a thermal-break isolator never does. F1 Composite is developing an E50-class carbon/glass hybrid, braided pultruded laminate for primary mullions and transoms, extending the fiber-volume and fatigue-qualification discipline already proven in its WE-C100 carbon spar-cap laminate (147 GPa tensile modulus, 1920 MPa tensile strength, characteristic values per DNVGL-ST-0376) from a wind blade's largely uniaxial bending case to a mullion's combined bending, torsion, and sustained glass dead load.",
+      "Standard EN 13706 E23 (~23 GPa) and E40 sunshade pultrusions eliminate curtain-wall thermal bridging but reach stiffness limits on tall unitized mullions under combined bending and torsion. F1 Composite is developing an E50 carbon/glass braided hybrid laminate, extending WE-C100 spar-cap qualification (147 GPa modulus, 1,920 MPa tensile strength per DNVGL-ST-0376) to primary mullions carrying sustained glass dead load.",
     category: "Engineering Deep-Dive",
     date: "2026-07-06",
     updatedAt: "2026-10-26",
@@ -4563,7 +4654,7 @@ For engineers and facade consultants tracking this development, or interested in
     title: "How the Whole-Window U-Value Is Actually Calculated (EN ISO 10077-1)",
     seoTitle: "Whole-Window U-Value Calculation — EN ISO 10077-1",
     answerBox:
-      "EN ISO 10077-1 computes the whole-window U-value as Uw = (Ag·Ug + Af·Uf + lg·Ψg) / (Ag + Af): glazing area times glazing U-value, plus frame area times frame U-value, plus glass-edge perimeter times the spacer's linear thermal bridge Ψg, divided by total window area. On the standard 1.23 × 1.48 m reference window the frame is roughly a quarter to a third of the area, so a triple-glazed unit at Ug 0.70 W/m²K still lands near Uw 0.88 with a Uf 1.0 frame: the frame and spacer, not the glass, decide whether a window reaches program targets like the Passive House 0.80 limit.",
+      "EN ISO 10077-1 calculates whole-window transmittance as Uw = (Ag·Ug + Af·Uf + lg·Ψg) / (Ag + Af), combining glazing U-value, frame U-value, and spacer edge thermal bridge Ψg. On the standard 1.23 × 1.48 m reference window, frames cover 25–33% of area, so Ug 0.70 triple glazing with a Uf 1.0 frame still reaches Uw ≈ 0.88 W/m²·K.",
     category: "Thermal Performance",
     date: "2026-07-11",
     updatedAt: "2026-10-26",
@@ -4662,7 +4753,7 @@ To run the EN ISO 10077-1 arithmetic on your own frame, glazing, and spacer comb
     title: "Passive House Window U-Value Requirements: PHI Climate Zones, Phius, and What Qualifies",
     seoTitle: "Passive House Window U-Value Requirements (PHI & Phius)",
     answerBox:
-      "PHI certifies windows by climate zone: whole-window Uw ≤ 0.40 W/m²K arctic, 0.60 cold, 0.80 cool-temperate (central Europe, with Uw,installed ≤ 0.85), 1.00 warm-temperate, and 1.20 warm, per the Transparent Components criteria v5.6. The limits derive from a comfort rule (interior window surface within 4.2 K of operative room temperature) plus a hygiene (anti-mold) temperature factor. Phius (US) publishes climate-zone-specific verified window data instead of one number, and since 2023 reports whole-window U without penalty. Practical consequence: cool-temperate certification usually needs triple glazing plus an insulating frame such as pultruded fiberglass, timber or uPVC; only a few highly insulated aluminum systems are certified. F1's GFRP-PU system is certified under PHI component certificate 2491wi03.",
+      "PHI Transparent Components criteria v5.6 cap whole-window Uw by climate zone: ≤ 0.40 W/m²K arctic, 0.60 cold, 0.80 cool-temperate (Uw,installed ≤ 0.85), 1.00 warm-temperate, and 1.20 warm, meeting comfort (≤ 4.2 K surface drop) and hygiene limits. Cool-temperate certification typically requires triple glazing plus insulating frames; F1's GFRP-PU system holds PHI certificate 2491wi03 (Phius certifies separately).",
     category: "Thermal Performance",
     date: "2026-07-11",
     updatedAt: "2026-10-26",
@@ -4758,7 +4849,7 @@ To test a specific frame + glazing + spacer combination against the PHI zone lim
     title: "U-Value vs SHGC: The Two Window Numbers and How to Set Them by Climate",
     seoTitle: "U-Value vs SHGC — Specifying Windows by Climate",
     answerBox:
-      "U-value (thermal transmittance, W/m²K or Btu/h·ft²·°F) measures how fast a window loses heat by conduction; SHGC (solar heat gain coefficient, 0–1, per NFRC 200) measures what fraction of incident solar energy gets in. They answer different questions: U-value is always-on envelope loss, SHGC is a solar valve. Heating climates want low U with a usefully high SHGC (ENERGY STAR 7.0 Northern zone: U ≤ 0.22 IP ≈ 1.25 W/m²K with SHGC ≥ 0.17 on the prescriptive path); cooling climates flip priorities (Southern zone: SHGC ≤ 0.23). Europe's g-value is the same physics as SHGC but usually quoted glazing-only, while NFRC's SHGC includes the frame: check the basis before comparing datasheets.",
+      "U-value (W/m²K or Btu/h·ft²·°F) measures conductive heat loss; SHGC (0–1 per NFRC 200) measures transmitted solar heat gain. Heating climates prioritize low U with moderate SHGC (ENERGY STAR 7.0 Northern: U ≤ 0.22 IP ≈ 1.25 W/m²K, SHGC ≥ 0.17), whereas Southern cooling zones cap SHGC ≤ 0.23. Note European g-value is usually glass-only, while NFRC SHGC includes frame.",
     category: "Thermal Performance",
     date: "2026-07-11",
     updatedAt: "2026-10-26",
@@ -4832,7 +4923,7 @@ To see both numbers interact on a real build (your frame, glazing package, and s
     title: "Pultruded Thermal Break Profiles for Aluminum Windows: What Changes When the Break Is GFRP, Not Polyamide",
     seoTitle: "Pultruded Thermal Break Profiles vs Polyamide (PA66)",
     answerBox:
-      "Thermal breaks in aluminum windows are dominated by extruded PA66-GF25 polyamide strips (Technoform, Ensinger insulbar) at ≈0.30 W/m·K conductivity, qualified to EN 14024 with roll-in knurled shear joints rated ≥24 N/mm. Pultruded GFRP thermal break profiles match that 0.30 W/m·K class while roughly doubling tensile strength, absorbing about a tenth of the moisture of PA66, and (because pultrusion handles hollow multi-chamber geometry that strip extrusion cannot) scaling to the deep, foam-filled break zones that wide sliding-door and lift-slide sections need. F1 Composite produces pultruded thermal break profiles in serial volume, with multiple completed system-window projects in China.",
+      "Aluminum window thermal breaks mostly use extruded PA66-GF25 strips (≈0.30 W/m·K, EN 14024 shear ≥24 N/mm). Pultruded GFRP thermal break profiles match the 0.30 W/m·K class while roughly doubling tensile strength, absorbing one-tenth the moisture, and forming deep hollow multi-chamber, foam-filled sections for wide sliding and lift-slide doors. F1 Composite supplies them in serial production.",
     category: "Thermal Performance",
     date: "2026-07-11",
     updatedAt: "2026-10-26",
@@ -4919,7 +5010,7 @@ To see what a deeper, lower-conductance break zone does to a whole frame, run th
     title: "FRP Density Explained: How Fibers, Mats, Fabrics and Resin Set the Density of a Pultruded Profile",
     seoTitle: "FRP Density: What Determines Fiberglass Profile Density",
     answerBox:
-      "Pultruded FRP density typically runs 1.7–2.1 g/cm³ (0.062–0.070 lb/in³ by ASTM D792). The number follows the rule of mixtures: E-glass fiber is 2.54 g/cm³ and cured unfilled polyester resin roughly 1.1–1.2, so a laminate at 65–70% glass by weight (F1 Composite's published EN 13706 grade E23 recipe) computes to 1.83–1.90 g/cm³. Roving-dominant profiles run denser than mat-heavy ones; mineral fillers such as ATH (2.41 g/cm³) push density up; voids pull it down.",
+      "Pultruded FRP density typically runs 1.7–2.1 g/cm³ (0.062–0.070 lb/in³ per ASTM D792). By the rule of mixtures, E-glass (2.54 g/cm³) at 65–70 wt% in unfilled polyester (1.1–1.2 g/cm³), matching F1's EN 13706 E23 recipe, yields 1.83–1.90 g/cm³. Roving-dominant layups and ATH fillers (2.41 g/cm³) raise density; mat-heavy sections and voids pull it down.",
     category: "Material Science",
     date: "2026-07-16",
     updatedAt: "2026-11-25",
@@ -5062,7 +5153,7 @@ If your project needs a different point on the density map (an E-CR glass lamina
     slug: "frp-handrail-guardrail-requirements-osha-ibc-iso-14122",
     title: "FRP Handrail and Guardrail Requirements: OSHA 1910.29, IBC and EN ISO 14122-3",
     seoTitle: "FRP Guardrail Requirements: OSHA, IBC and ISO 14122-3",
-    answerBox: "OSHA 1910.29 sets the guardrail top edge at 42 in (107 cm), plus or minus 3 in, and requires it to withstand 200 lb, with midrails that withstand 150 lb and toeboards at least 3.5 in high. EN ISO 14122-3 sets a 1,100 mm minimum height, openings of no more than 500 mm, a toe plate and stanchions no more than 1,500 mm apart. An FRP handrail system meets either rule only as a detailed and verified assembly, so the RFQ should name the governing standard.",
+    answerBox: "OSHA 1910.29 requires guardrail top edges at 42±3 in (107 cm) resisting 200 lb, midrails resisting 150 lb, and toeboards ≥3.5 in high. EN ISO 14122-3 sets 1,100 mm minimum height, ≤500 mm openings, a toe plate, and ≤1,500 mm stanchion spacing. Compliance applies only to verified assemblies; name the governing standard in the RFQ.",
     category: "Access & Safety",
     date: "2026-09-24",
     updatedAt: "2026-10-26",
@@ -5213,7 +5304,7 @@ Send a plan and elevations with every run, corner, gate and stair flight; the go
     slug: "fixed-ladder-requirements-osha-iso-14122-4",
     title: "Fixed Ladder Requirements for FRP Ladders: OSHA 1910.23, 1910.28 and EN ISO 14122-4",
     seoTitle: "FRP Fixed Ladder Requirements: OSHA and ISO 14122-4",
-    answerBox: "OSHA general-industry rules space fixed-ladder rungs 10 to 14 in apart, require at least 16 in clear width and 7 in clearance behind the rungs, and extend side rails 42 in above the landing. Fixed ladders that extend more than 24 ft above a lower level need a ladder safety or personal fall arrest system if installed on or after November 19, 2018, and every such ladder needs one by November 18, 2036. EN ISO 14122-4 requires a safety cage or a guided fall arrester where the fall height exceeds 3 m.",
+    answerBox: "OSHA fixed-ladder rules require 10–14 in rung spacing, ≥ 16 in clear width, 7 in rear clearance, and 42 in rail extensions above landings. Ladders over 24 ft need ladder safety or personal fall arrest systems (required since Nov. 2018 for new installs; all ladders by Nov. 2036). EN ISO 14122-4 mandates fall arresters or cages above 3 m.",
     category: "Access & Safety",
     date: "2026-09-24",
     updatedAt: "2026-09-24",
@@ -5335,7 +5426,7 @@ Send the vertical rise; the top and bottom landing geometry and the top exit (th
     slug: "gfrp-rebar-specification-guide-aci-440-astm-d7957",
     title: "GFRP Rebar Specification Guide: ACI 440.11, ASTM D7957, CSA S807 and What to Submit",
     seoTitle: "GFRP Rebar Specification Guide: ACI 440.11 & ASTM D7957",
-    answerBox: "A GFRP rebar specification names three things: the design code (ACI CODE-440.11-22 for buildings, the AASHTO GFRP-2 guide specification for bridges, or an owner rule such as UFC 3-301-01), the product standard with its edition (ASTM D7957/D7957M or CSA S807), and the submittals, from qualification reports and lot tests to bent-bar data and handling instructions. Design for serviceability as well as strength: tested GFRP bar moduli of about 40 to 55 GPa are roughly a quarter of steel's.",
+    answerBox: "A GFRP rebar specification defines three elements: the design code (ACI CODE-440.11-22 for buildings, AASHTO GFRP-2 for bridges, or UFC 3-301-01), the product standard with edition (ASTM D7957/D7957M or CSA S807), and required submittals (qualification reports, lot tests, bent-bar data, and handling rules). Always check serviceability: 40–55 GPa GFRP modulus is roughly a quarter of steel.",
     category: "Concrete Reinforcement",
     date: "2026-09-24",
     updatedAt: "2026-10-26",
@@ -5472,7 +5563,7 @@ F1 supplies GFRP straight bars, factory-formed stirrups and reinforcement mesh m
     slug: "gfrp-bent-bars-stirrups-mesh-ordering-guide",
     title: "GFRP Bent Bars, Stirrups and Mesh: How to Detail, Schedule and Order Them",
     seoTitle: "Can You Bend Fiberglass Rebar? GFRP Bends & Stirrups",
-    answerBox: "No: cured fiberglass (GFRP) bars cannot be bent, heated or welded on site, so every stirrup, hook and bend is formed in the factory from an approved drawing before shipment. Schedule each shape with a bar mark, diameter, leg dimensions, inside bend radius and quantity, and request test data for the bent portion, which carries less tensile force than the straight bar. Pre-manufactured mesh is outside ASTM D7957, so it needs its own drawing and test scope.",
+    answerBox: "No: cured fiberglass (GFRP) bars cannot be bent, heated, or welded on site, so stirrups, hooks, and bends must be factory-formed from approved drawings before shipment. Schedule each shape by bar mark, diameter, leg lengths, inside bend radius, and quantity, and request bent-portion tensile test data. Pre-manufactured GFRP mesh falls outside ASTM D7957 and needs separate drawings and test scope.",
     category: "Concrete Reinforcement",
     date: "2026-09-24",
     updatedAt: "2026-10-26",
@@ -5591,7 +5682,7 @@ Before the schedule goes to production, confirm that every shape has a mark, a s
     slug: "how-to-install-frp-grating",
     title: "How to Install FRP Grating: Supports, Hold-Down Clips, Cutting and Edge Sealing",
     seoTitle: "How to Install FRP Grating: Supports, Clips and Cutting",
-    answerBox: "Set FRP grating on level supports with at least 38 mm (1.5 in) of bearing and, for pultruded grating, the bearing bars spanning between supports. Fasten every panel with at least four panel-to-support hold-downs, at least two on each support line and no more than 1,200 mm (4 ft) apart. Cut with carbide or diamond tools under dust extraction, support cut bearing-bar ends, seal every cut surface with a compatible resin and recheck the clip layout. The approved drawing sets the final layout.",
+    answerBox: "Set FRP grating on level supports with ≥ 38 mm (1.5 in) bearing and pultruded bearing bars spanning supports. Fasten each panel with at least four hold-downs (two per support line, ≤ 1,200 mm / 4 ft apart). Cut with carbide or diamond tools under dust extraction, support cut bar ends, resin-seal cut edges, and follow approved drawings.",
     category: "Grating",
     date: "2026-09-24",
     updatedAt: "2026-09-24",
@@ -5717,7 +5808,7 @@ To choose the grating itself, compare [molded and pultruded fiberglass grating](
     slug: "how-to-read-frp-grating-load-table",
     title: "How to Read an FRP Grating Load Table: Span, Load Type and Deflection",
     seoTitle: "How to Read an FRP Grating Load Table (Span & Deflection)",
-    answerBox: "An FRP grating load table lists, for one grating type and depth, the deflection or allowable load at each clear span, usually for a uniform load in kPa or lb/ft² and for a concentrated load at midspan. Find the clear span, read across to the design load, and compare the deflection with the project limit. Deflection usually governs FRP because its stiffness is far below steel's. Read the table's stated support, temperature and orientation assumptions; for pultruded grating, identify the bearing-bar direction.",
+    answerBox: "An FRP grating load table pairs one panel type and depth with allowable loads or deflections at each clear span, typically for uniform (kPa or lb/ft²) and midspan concentrated loads. Locate your clear span, match the design load, and check deflection first, since low modulus makes deflection govern FRP. Verify support, temperature, and pultruded bearing-bar direction notes.",
     category: "Grating",
     date: "2026-09-24",
     updatedAt: "2026-10-11",
@@ -5834,7 +5925,7 @@ Ask for the table for the exact series, depth, mesh and resin; its load definiti
     slug: "how-to-install-frp-cable-tray",
     title: "How to Install FRP Cable Tray and Cable Ladder: Supports, Splices, Expansion and Grounding",
     seoTitle: "How to Install FRP Cable Tray: Supports, Splices, Grounding",
-    answerBox: "Space FRP cable tray and ladder supports from the offered system's load table, and put splices about a quarter of the span from a support, never over a support or at midspan. Support each fitting within 600 mm (2 ft) of its ends. On long or outdoor runs, add expansion splices, anchor the support nearest the midpoint between them and let the rest guide. FRP does not conduct, so the grounding path comes from the cables or a separate conductor. Seal cut edges, and never use the tray as a walkway.",
+    answerBox: "Space FRP cable tray supports per the load table, placing splices at quarter-span (never over supports or midspan) and supporting fittings within 600 mm (2 ft). Add expansion splices on outdoor runs, anchoring the midpoint and guiding remaining supports. Seal cut edges, route a separate grounding conductor, and never walk on trays.",
     category: "Electrical Infrastructure",
     date: "2026-09-25",
     updatedAt: "2026-10-26",
@@ -5984,7 +6075,7 @@ To choose between tray and ladder, and between FRP and metal, read the [cable tr
     slug: "how-to-install-frp-handrail",
     title: "How to Install FRP Handrail: Layout, Post Bases, Anchors, Fittings and Cut-Edge Sealing",
     seoTitle: "How to Install FRP Handrail: Posts, Anchors and Fittings",
-    answerBox: "Install FRP handrail from an approved layout drawing. Keep posts within the system's spacing limit (1,500 mm in F1's catalog layouts, 72 in in the US DoD guide specification UFGS 06 82 14), set them plumb within 1/16 in per 3 ft and keep rails within 1/4 in per 12 ft. Fix post bases with corrosion-resistant anchors sized for the design load, join rails with the system's bonded and riveted or screwed fittings, and coat every cut with resin before the rail goes into service.",
+    answerBox: "Install FRP handrail strictly from approved drawings. Hold post spacing within system limits (1,500 mm in F1 layouts; 72 in under US DoD UFGS 06 82 14), keep posts plumb within 1/16 in per 3 ft and rails within 1/4 in per 12 ft. Anchor bases with load-rated corrosion-resistant fasteners, bond and pin/screw rail fittings, and resin-seal every field cut.",
     category: "Access & Safety",
     date: "2026-09-25",
     updatedAt: "2026-09-25",
@@ -6114,7 +6205,7 @@ To choose a system, compare the square- and round-tube options on our [fiberglas
     slug: "how-to-install-gfrp-rebar",
     title: "How to Install GFRP Rebar: Handling, Storage, Cutting, Supports, Ties and Concrete Placement",
     seoTitle: "How to Install GFRP Rebar: Handling, Supports and Ties",
-    answerBox: "Handle GFRP bars so their surface is never damaged: lift bundles with a spreader bar at several pick-up points, never drag them, and store them off the ground, shaded and below 120 °F (49 °C). Cut them with a saw, never bend or shear them on site, and replace any bar whose surface damage exceeds the project's acceptance criteria. Support mats on dielectric chairs, tie them with coated wire or nylon ties, and tie them down firmly, because a GFRP bar is lighter than fresh concrete and can float during placement.",
+    answerBox: "Protect GFRP rebar surfaces: lift bundles with a spreader bar, never drag bars, and store shaded off the ground below 120 °F (49 °C). Saw-cut only, never bend or shear on site, and replace damaged bars. Support mats on dielectric chairs using coated or nylon ties, and tie down firmly because buoyant GFRP bars float in wet concrete.",
     category: "Concrete Reinforcement",
     date: "2026-09-25",
     updatedAt: "2026-10-26",
@@ -6229,7 +6320,7 @@ For the specification side, see our [GFRP rebar specification guide](/resources/
     slug: "fiberglass-rebar-cost-per-foot",
     title: "Fiberglass Rebar Cost per Foot: How to Compare GFRP Prices on the Same Basis",
     seoTitle: "Fiberglass Rebar Cost per Foot: GFRP Price Guide",
-    answerBox: "Fiberglass (GFRP) rebar is priced by the foot or meter for each bar size, and published US retail listings for 3/8 in to 1/2 in bars fell in a range of roughly $0.30 to $0.40 per foot in October 2026; project prices are confirmed by quotation (RFQ). A price per foot only compares when the size basis matches: divide it by the certified area or the guaranteed tensile load, and add bends, certification, cutting and freight before comparing GFRP with steel.",
+    answerBox: "Fiberglass (GFRP) rebar is priced per foot or meter by bar size; October 2026 US retail listings for 3/8 in to 1/2 in bars ran roughly $0.30–$0.40/ft, while project pricing requires an RFQ. Compare prices only on equal certified cross-sectional area or guaranteed tensile load, adding factory bends, certification, cutting, and freight before comparing GFRP with steel.",
     category: "Concrete Reinforcement",
     date: "2026-10-23",
     updatedAt: "2026-10-26",
@@ -6353,7 +6444,7 @@ Send the bar schedule with diameters or bar numbers, cut lengths, quantities, be
     slug: "how-to-cut-fiberglass-rebar",
     title: "How to Cut Fiberglass Rebar: Tools, Blades, Dust Control and Cut Ends",
     seoTitle: "How to Cut Fiberglass Rebar: Tools, Blades & Safety",
-    answerBox: "Cut fiberglass (GFRP) rebar with a diamond or abrasive blade on an angle grinder, circular saw or chop saw, or with a fine-toothed saw for small bars. Support the bar on both sides of the cut, use dust extraction and eye, skin and respiratory protection, and never shear, flame-cut, heat or bend the bar. Follow the supplier's instructions on sealing cut ends, and order bends and long cut lists from the factory.",
+    answerBox: "Cut fiberglass (GFRP) rebar using a diamond or masonry abrasive blade on an angle grinder, circular saw, or chop saw, or a fine-toothed saw for small bars. Clamp both sides of the cut, use dust extraction and full eye, skin, and respiratory PPE, never shear, flame-cut, heat, or bend bars, and seal cut ends per supplier instructions.",
     category: "Concrete Reinforcement",
     date: "2026-10-23",
     updatedAt: "2026-10-26",
@@ -6462,7 +6553,7 @@ For the rest of the site process, from lifting and storage to ties and flotation
     slug: "basalt-rebar-vs-fiberglass-rebar",
     title: "Basalt Rebar vs Fiberglass Rebar: Standards, Properties, Cost and When to Use Each",
     seoTitle: "Basalt Rebar vs Fiberglass Rebar: Standards & Selection",
-    answerBox: "Basalt (BFRP) and fiberglass (GFRP) rebar are both fiber reinforced polymer bars that do not corrode like steel. The practical difference is the code path: ASTM D7957 and ACI CODE-440.11-22 cover glass fiber bars only, while CSA S807:19 in Canada also covers basalt. Basalt fiber costs more than E-glass, so choose basalt where the governing standard accepts it and certified bar data justify it, and GFRP where the project is designed to ACI 440.11.",
+    answerBox: "Basalt (BFRP) and fiberglass (GFRP) rebar are both corrosion-resistant polymer bars. The decisive difference is the code path: ASTM D7957 and ACI CODE-440.11-22 govern glass-fiber bars only, whereas Canada's CSA S807:19 covers both glass and basalt. Because basalt fiber costs more than E-glass, specify GFRP for ACI 440.11 projects and basalt only where codes and certified data justify it.",
     category: "Concrete Reinforcement",
     date: "2026-10-23",
     updatedAt: "2026-11-01",
@@ -6570,7 +6661,7 @@ Basalt fiber costs more than E-glass fiber, and glass fiber bars have the larger
     slug: "frp-grating-specification-guide",
     title: "FRP Grating Specification: What to Write in Each Part, With a Downloadable Guide Spec",
     seoTitle: "FRP Grating Specification: Guide Spec & Checklist",
-    answerBox: "An FRP grating specification names the grating type (molded or pultruded), the design loads and deflection limit for the span, the resin system for the exposure, fire and slip performance, the walking surface, clips and fabrication rules, and the submittals that prove each requirement. Manufacturers usually file it under MasterFormat 06 74 13; US Department of Defense projects use UFGS 06 73 01. Download the editable F1 guide specification and fill in the project values.",
+    answerBox: "An FRP grating specification defines grating type (molded or pultruded), design loads and deflection limits per span, resin system, fire and slip performance, walking surface, hold-down clips, field cutting rules, and required submittals. Commercial specs use MasterFormat 06 74 13; US DoD projects use UFGS 06 73 01. Download F1's editable guide specification to fill in project values.",
     category: "Industrial Systems",
     date: "2026-10-23",
     updatedAt: "2026-10-23",
@@ -6684,7 +6775,7 @@ The [F1 FRP grating guide specification](/downloads/f1-frp-grating-guide-specifi
     slug: "gfrp-rebar-manufacturers-how-to-qualify-a-supplier",
     title: "GFRP Rebar Manufacturers: What the Leading Producers Publish and How to Qualify a Supplier",
     seoTitle: "GFRP Rebar Manufacturers: Leaders & Supplier Checklist",
-    answerBox: "The GFRP rebar market is fragmented: MarketsandMarkets puts the top five producers at only about 15 to 20% combined share of a market it sizes at about USD 0.54 billion in 2025, and other analysts' estimates run higher. The most visible producers (Dextra, Pultrall, Mateenbar/Pultron, Schöck and Neuvokas) win on published guaranteed values, 46 to 60 GPa modulus tiers, resin disclosure and producer-specific approvals (ICC-ES reports, DOT listings, DIBt), not on scale. Qualify any supplier, including an exporter, on the same seven items: size-by-size test reports, modulus tier, resin and glass type, durability data, bent-bar data, lot traceability and a plain statement of approvals held.",
+    answerBox: "The GFRP rebar market is fragmented: MarketsandMarkets estimates top-five producers hold 15–20% of a ~USD 0.54B (2025) market. Leaders (Dextra, Pultrall, Mateenbar/Pultron, Schöck, Neuvokas) compete on guaranteed values, 46–60 GPa modulus tiers, resin disclosure, and approvals (ICC-ES, DOT, DIBt). Qualify any supplier on seven items: size-by-size tests, modulus tier, resin/glass, durability, bent-bar data, lot traceability, and written approval scope.",
     category: "Concrete Reinforcement",
     date: "2026-10-25",
     updatedAt: "2026-10-26",
@@ -6815,7 +6906,7 @@ F1 Composite is the export company of FengDu New Material, which makes GFRP reba
     slug: "importing-gfrp-rebar-container-loading-documents",
     title: "Importing GFRP Rebar: Container Loading, Documents, MOQ and Lead Time",
     seoTitle: "Importing GFRP Rebar: Container Loading, Docs & MOQ",
-    answerBox: "A tonne of GFRP rebar is about 4,400 m of Ø12 mm bar or 2,500 m of Ø16 mm, four times the length of a tonne of steel, so GFRP is bought per container rather than per tonne. A 40 ft high-cube carries straight bars up to about 11.8 m and, depending on diameter and packing, roughly 12 to 20 tonnes; a 20 ft box takes bars up to 5.8 m. Request a qualification report per size, production-lot certificates, handling instructions and a certificate of origin with the shipping documents; GFRP bars are generally classified under HS heading 3916, and the duty stack is confirmed by your broker.",
+    answerBox: "One tonne of GFRP rebar equals ~4,400 m of Ø12 mm or ~2,500 m of Ø16 mm (4× steel length), so buyers order by container. A 40 ft HC carries ~12–20 tonnes up to 11.8 m; a 20 ft container takes 5.8 m. Require per-size test reports, lot certificates, handling sheets, origin certificate, and broker-confirmed HS 3916 duties.",
     category: "Concrete Reinforcement",
     date: "2026-10-25",
     updatedAt: "2026-10-26",
@@ -6944,7 +7035,7 @@ Send the bar schedule or the size mix, the lengths and shapes, the standard and 
     slug: "fiberglass-rebar-for-residential-concrete",
     title: "Fiberglass Rebar for Residential Concrete: Driveways, Slabs, Pool Shells, Footings and ICF Walls",
     seoTitle: "Fiberglass Rebar for Residential Concrete: Slabs to ICF",
-    answerBox: "Residential flatwork is the largest-volume use of fiberglass (GFRP) rebar: a No. 3 bar weighs about 0.16 kg per metre, a quarter of steel, does not rust or stain, and is cut with a grinder. In the United States one producer's No. 3 bar replaces No. 4 steel as horizontal reinforcement in prescriptive IRC concrete walls under ICC-ES report EER-5548, and hardware chains stock 4 ft, 10 ft and 20 ft lengths; for every other bar the engineer designs to ACI 440.11 or ACI 332 using the bar's test data. Bars cannot be bent on site, float in wet concrete until tied down, and vertical use is limited by wall height.",
+    answerBox: "Residential flatwork is GFRP rebar's largest market: a No. 3 bar weighs ~0.16 kg/m (a quarter of steel), resists rust, and cuts with a grinder. Under ICC-ES EER-5548, one producer's No. 3 bar replaces No. 4 steel horizontally in prescriptive IRC walls; other designs follow ACI 440.11 or ACI 332. Bars cannot be field-bent and float unless tied down.",
     category: "Concrete Reinforcement",
     date: "2026-10-26",
     updatedAt: "2026-10-26",

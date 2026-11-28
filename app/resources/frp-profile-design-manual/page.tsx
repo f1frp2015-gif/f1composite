@@ -4,10 +4,12 @@ import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
 import PageNav from "@/components/layout/PageNav";
 import PageSection from "@/components/layout/PageSection";
+import ArticleCitationBlock from "@/components/sections/ArticleCitationBlock";
 import InnerCTA from "@/components/sections/InnerCTA";
 import RelatedLinks from "@/components/sections/RelatedLinks";
 import JsonLd from "@/components/seo/JsonLd";
 import { DESIGN_MANUAL, DESIGN_MANUAL_CONTENTS } from "@/content/data/designManual";
+import { citationMetaTags, type CitationInput } from "@/lib/citation";
 import { buildImageObject } from "@/lib/imageSeo";
 import { absoluteUrl, buildPageMetadata } from "@/lib/seo";
 
@@ -21,11 +23,21 @@ const coverAlt = "Cover of the F1 Composite FRP Profile Design Manual, Rev. B, O
 const description =
   "Free 46-page FRP profile design manual (PDF): EN 13706 E23 laminate data, ASCE/SEI 74-23 design basis, 114 section property rows and 1–6 m load tables.";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "FRP Profile Design Manual (PDF): Section & Load Tables",
-  description,
+const citation: CitationInput = {
+  title: `${DESIGN_MANUAL.title} (${DESIGN_MANUAL.code} Rev. ${DESIGN_MANUAL.revision})`,
   path: pagePath,
-});
+  authorName: "F1 Composite",
+  publishedAt: "2026-10-01",
+};
+
+export const metadata: Metadata = {
+  ...buildPageMetadata({
+    title: "FRP Profile Design Manual (PDF): Section & Load Tables",
+    description,
+    path: pagePath,
+  }),
+  other: citationMetaTags(citation),
+};
 
 const link = "font-semibold text-teal-text hover:underline";
 
@@ -153,6 +165,8 @@ export default function DesignManualPage() {
           </p>
         </div>
       </PageSection>
+
+      <ArticleCitationBlock variant="standalone" {...citation} />
 
       <RelatedLinks
         groups={[

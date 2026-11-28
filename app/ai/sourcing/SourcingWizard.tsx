@@ -1,11 +1,14 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useState } from "react";
-import { experimental_useObject as useObject } from "@ai-sdk/react";
-import { sourcingRecommendationSchema } from "@/lib/sourcingSchema";
-import { getAcquisition } from "@/lib/acquisitionClient";
+import { useCallback, useRef, useState } from "react";
 import { ResultLeadCapture } from "@/components/calculators/leadCapture";
+import type { SourcingObject, SourcingRuntimeState } from "./SourcingWizardRuntime";
+
+// Lazy-load the @ai-sdk/react + zod runtime only after user interaction
+// (focus, click, or submit) so initial /ai/sourcing loads stay lightweight.
+const SourcingWizardRuntime = dynamic(() => import("./SourcingWizardRuntime"), { ssr: false });
 
 interface Example {
   label: string;
@@ -15,13 +18,6 @@ interface Example {
 interface SourcingWizardProps {
   examples: Example[];
 }
-
-type SourcingObject = Partial<{
-  summary: string;
-  profileFamily: Partial<{ name: string; why: string }>;
-  resinSystem: Partial<{ recommended: string; why: string }>;
-  standards: Array<string | null | undefined>;
-}>;
 
 function buildSourcingMessage(userPrompt: string, object: SourcingObject | undefined) {
   const lines: string[] = [];
@@ -63,28 +59,64 @@ function buildContactPrefillHref(userPrompt: string, object: SourcingObject | un
   return `/contact?${params.toString()}`;
 }
 
+const INITIAL_RUNTIME: SourcingRuntimeState = {
+  object: undefined,
+  isLoading: false,
+  error: undefined,
+  stop: () => {},
+  ready: false,
+};
+
 export default function SourcingWizard({ examples }: SourcingWizardProps) {
   const [value, setValue] = useState("");
-  const { object, submit, isLoading, stop, error } = useObject({
-    api: "/api/sourcing",
-    schema: sourcingRecommendationSchema,
-  });
+  const [runtimeActive, setRuntimeActive] = useState(false);
+  const [request, setRequest] = useState<{ id: number; prompt: string } | null>(null);
+  const [runtime, setRuntime] = useState<SourcingRuntimeState>(INITIAL_RUNTIME);
+  const requestIdRef = useRef(0);
 
-  const handleSubmit = (prompt: string) => {
-    if (prompt.trim().length < 10) return;
-    submit({ prompt: prompt.trim(), acquisition: getAcquisition() });
+  const handleRuntimeState = useCallback((next: SourcingRuntimeState) => {
+    setRuntime(next);
+  }, []);
+
+  const activateRuntime = () => {
+    if (!runtimeActive) setRuntimeActive(true);
   };
 
+  const handleSubmit = (prompt: string) => {
+    const trimmed = prompt.trim();
+    if (trimmed.length < 10) return;
+    setRuntimeActive(true);
+    requestIdRef.current += 1;
+    setRequest({ id: requestIdRef.current, prompt: trimmed });
+  };
+
+  const handleStop = () => {
+    if (runtime.ready) {
+      runtime.stop();
+    } else {
+      setRequest(null);
+    }
+  };
+
+  const { object, error } = runtime;
+  const isWaitingForRuntime = request !== null && !runtime.ready;
+  const isLoading = runtime.isLoading || isWaitingForRuntime;
   const hasResult = !!object && Object.keys(object).length > 0;
 
   return (
     <div className="rounded-card border border-border-default bg-bg2 p-[20px]">
+      {runtimeActive && <SourcingWizardRuntime request={request} onStateChange={handleRuntimeState} />}
+
       <label className="font-mono text-f12 uppercase tracking-[0.06em] text-t3 block">
         Describe your project
       </label>
       <textarea
         value={value}
-        onChange={(e) => setValue(e.target.value)}
+        onFocus={activateRuntime}
+        onChange={(e) => {
+          activateRuntime();
+          setValue(e.target.value);
+        }}
         rows={5}
         placeholder="For example: I need FRP structural beams and grating for a 300 m coastal walkway in Saudi Arabia. It will carry pedestrian loads and face salt and chlorine splash. We need a lightweight system with a 25-year design life and minimal maintenance. What do you recommend?"
         className="mt-[8px] w-full rounded-card border border-border-default bg-white px-[16px] py-[12px] text-f16 leading-golden text-t1 outline-none focus:border-teal"
@@ -98,7 +130,7 @@ export default function SourcingWizard({ examples }: SourcingWizardProps) {
           {isLoading ? (
             <button
               type="button"
-              onClick={stop}
+              onClick={handleStop}
               className="rounded-control border border-border-default bg-white px-[20px] py-[10px] text-f14 font-bold text-t1 transition-colors hover:border-teal-border hover:text-teal-text"
             >
               Stop
