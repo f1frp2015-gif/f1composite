@@ -56,7 +56,6 @@ export const knowledgeBlogPosts: BlogPost[] = [
       { label: "FRP pedestrian bridges", href: "/applications/frp-pedestrian-bridge-superstructures" },
     ],
     sourceLinks: [
-      { label: "Wikipedia: Golden Bridge (Vietnam)", href: "https://en.wikipedia.org/wiki/Golden_Bridge_(Vietnam)" },
       { label: "Dezeen: Golden Bridge by TA Landscape Architecture, August 2018", href: "https://www.dezeen.com/2018/08/09/golden-bridge-vietnam-hands-ta-landscape-architecture/" },
       { label: "Danang Fantasticity (city tourism portal): Golden Bridge", href: "https://danangfantasticity.com/en/discovery/golden-bridge-a-new-brand-of-tourism-in-danang" },
       { label: "The Irish Times / Reuters: Vietnam's Golden Bridge, June 2018", href: "https://www.irishtimes.com/news/world/asia-pacific/handy-engineering-vietnam-s-golden-bridge-has-giant-support-1.3583229" },
@@ -91,7 +90,7 @@ The deck sits on seven pillars and two abutments: steel pipe piers on reinforced
 
 ## What the hands are made of
 
-The hands look like carved stone, but they are a sculptural shell. The designers and the city portal describe a frame of steel with wire mesh shaped over it, finished with fiberglass and then painted with cracks and moss to look aged. [Dezeen](https://www.dezeen.com/2018/08/09/golden-bridge-vietnam-hands-ta-landscape-architecture/) and [Wikipedia](https://en.wikipedia.org/wiki/Golden_Bridge_(Vietnam)) report the same construction. One Reuters report, reprinted by [The Irish Times](https://www.irishtimes.com/news/world/asia-pacific/handy-engineering-vietnam-s-golden-bridge-has-giant-support-1.3583229), called the hands concrete; we found no technical source that confirms a concrete shell.
+The hands look like carved stone, but they are a sculptural shell. The designers and the city portal describe a frame of steel with wire mesh shaped over it, finished with fiberglass and then painted with cracks and moss to look aged. [Dezeen](https://www.dezeen.com/2018/08/09/golden-bridge-vietnam-hands-ta-landscape-architecture/) and [Danang Fantasticity](https://danangfantasticity.com/en/discovery/golden-bridge-a-new-brand-of-tourism-in-danang) report the same construction. One Reuters report, reprinted by [The Irish Times](https://www.irishtimes.com/news/world/asia-pacific/handy-engineering-vietnam-s-golden-bridge-has-giant-support-1.3583229), called the hands concrete; we found no technical source that confirms a concrete shell.
 
 The important point for anyone studying the structure is that the hands do not carry the bridge. The steel piers do. The hands wrap around the structure as decoration, which is why a lightweight shell over a steel frame makes sense: it gives a large, durable sculptural surface without adding much weight to the mountainside.
 
@@ -160,7 +159,6 @@ Ba Na Hills is reached by cable car from the foot of the mountain. The resort re
       { label: "FRP pedestrian bridges", href: "/applications/frp-pedestrian-bridge-superstructures" },
     ],
     sourceLinks: [
-      { label: "Wikipedia: Tower Bridge (Sacramento, California)", href: "https://en.wikipedia.org/wiki/Tower_Bridge_(Sacramento,_California)" },
       { label: "Caltrans and City of Sacramento: Tower Bridge pedestrian/bicycle improvement project (presentation, Western Bridge Engineers' Seminar 2009)", href: "https://wsdot.wa.gov/eesc/bridge/WBES/2009/A/9A3/9A3.pdf" },
       { label: "California CEQA database: Tower Bridge sidewalk widening environmental document", href: "https://ceqanet.lci.ca.gov/2004012020/4" },
       { label: "Caltrans Mile Marker 2019 Q2: movable bridges", href: "https://dot.ca.gov/-/media/dot-media/programs/risk-strategic-management/documents/mile-marker/mm-2019-q2-movable-bridges-a11y.pdf" },
@@ -374,7 +372,8 @@ OSHA treats ramps in workplaces as walking-working surfaces under 29 CFR 1910, b
       { label: "USDA APHIS: Lacey Act declaration", href: "https://www.aphis.usda.gov/plant-imports/lacey-act/filing-declaration" },
       { label: "The Wood Database: Cumaru, Garapa, Goncalo alves, Black locust", href: "https://www.wood-database.com/cumaru/" },
       { label: "Greenpeace: ipe logging in Pará, 2018", href: "https://www.greenpeace.org/international/press-release/15437/illegal-logging-of-ipe-tree-is-causing-irreversible-damage-to-the-amazon/" },
-      { label: "Wikipedia: Thermally modified wood; Wood-plastic composite", href: "https://en.wikipedia.org/wiki/Thermally_modified_wood" },
+      { label: "ASTM D7032: Performance Ratings for Wood-Plastic Composite and Plastic Lumber Deck Boards", href: "https://store.astm.org/standards/d7032" },
+      { label: "International ThermoWood Association: Thermally Modified Wood overview", href: "https://www.thermowood.fi/" },
     ],
     faq: {
       title: "Ipe alternative questions",
@@ -654,7 +653,7 @@ F1 Composite does not manufacture utility poles. For overhead lines it supplies 
     title: "Composite Utility Pole Cost: Price, Installed Cost and Life",
     seoTitle: "Composite Utility Pole Cost: Price, Installed Cost, Life",
     answerBox:
-      "A composite utility pole costs more to buy than a wood pole: nearly twice as much for distribution sizes in an Oak Ridge National Laboratory review, three to four times according to Manitoba Hydro, and 2 to 10 times for non-wood poles in a 2024 US Department of Energy report. A 40 ft wood pole is typically under $1,000. Published pole replacement costs run from about $7,500 to more than $10,000, so the pole is a small part of the installed cost.",
+      "A composite utility pole costs more upfront than wood: nearly 2× in an Oak Ridge National Laboratory review, 3–4× per Manitoba Hydro, and 2–10× in a 2024 US DOE report. While a 40 ft wood pole costs under $1,000, published pole replacements run $7,500 to over $10,000, making hardware a small share of installed cost.",
     category: "Industry Perspectives",
     date: "2026-11-25",
     updatedAt: "2026-11-25",
@@ -778,7 +777,7 @@ F1 Composite does not manufacture utility poles and does not quote them. For ove
     title: "Composite Retaining Wall: Types, Heights and Design Checks",
     seoTitle: "Composite Retaining Wall: Types, Heights and Design Checks",
     answerBox:
-      "A composite retaining wall holds back soil with a fiber-reinforced polymer or other composite facing in place of timber, steel or concrete. The term covers two products: interlocking FRP sheet piles driven for seawalls, bulkheads and canal banks, and composite sleepers or panels stacked between posts for landscape walls. One manufacturer builds FRP sheet pile walls from 3 ft to over 20 ft; landscape walls usually stay under the 4 ft or 1 m permit threshold.",
+      "A composite retaining wall retains soil using fiber-reinforced polymer facing instead of timber, steel, or concrete. The term covers two systems: interlocking FRP sheet piles driven for seawalls, bulkheads, and canal banks (from 3 ft to over 20 ft tall), and composite sleepers or panels stacked for landscape walls, typically under the 4 ft (1 m) permit threshold.",
     category: "Design Guide",
     date: "2026-11-25",
     updatedAt: "2026-11-25",

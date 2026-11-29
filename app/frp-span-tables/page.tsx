@@ -15,6 +15,7 @@ import { FAQList } from "@/components/ui/FAQ";
 import EmbedCode from "@/components/tools/EmbedCode";
 import ToolCitationBlock from "@/components/tools/ToolCitationBlock";
 import SpanTablesContent from "@/components/tools/SpanTablesContent";
+import SpanTablesMarkup from "@/components/tools/SpanTablesMarkup";
 import RelatedLinks from "@/components/sections/RelatedLinks";
 import { ToolNextSteps } from "@/components/tools/ToolNextSteps";
 import { getSeoQueryTarget } from "@/content/data/seoQueryTargets";
@@ -114,7 +115,9 @@ export default function SpanTablesPage() {
         </p>
       </PageSection>
 
-      <SpanTablesContent families={families} datasheetHrefs={datasheetHrefs} variant="page" />
+      <SpanTablesContent>
+        <SpanTablesMarkup families={families} datasheetHrefs={datasheetHrefs} variant="page" />
+      </SpanTablesContent>
 
       <ToolNextSteps
         id="next-steps"

@@ -4,7 +4,8 @@ import PageHeader from "@/components/layout/PageHeader";
 import ProfileFigure from "@/components/datasheets/ProfileFigure";
 import JsonLd from "@/components/seo/JsonLd";
 import CalculatorCTA from "@/components/calculators/CalculatorCTA";
-import FAQDisclosure from "@/components/ui/FAQDisclosure";
+import KeyFacts from "@/components/sections/KeyFacts";
+import { FAQList } from "@/components/ui/FAQ";
 import ApplicationCards from "@/components/products/ApplicationCards";
 import FamilySizeTable from "@/components/products/FamilySizeTable";
 import HeroPhotos from "@/components/products/HeroPhotos";
@@ -15,11 +16,12 @@ import ProductRfq from "@/components/products/ProductRfq";
 import ProductSection from "@/components/products/ProductSection";
 import RelatedProfiles from "@/components/products/RelatedProfiles";
 import UseList from "@/components/products/UseList";
-import { supplyTerms } from "@/content/data/company";
+import { supplyTerms, weeks } from "@/content/data/company";
 import { commercialFacts } from "@/content/data/engineeringEvidence";
+import { E23_MIN } from "@/lib/catalog/en13706";
 import { loadFamilySizes } from "@/lib/catalog/familySizes";
 import { familyApplications } from "@/lib/familyApplications";
-import { profileFamilyFacts } from "@/lib/profileFacts";
+import { formatMetricRange, profileFamilyFacts } from "@/lib/profileFacts";
 import { buildRfqHref } from "@/lib/rfq";
 import { buildPageMetadata, buildProductFamilyPageSchema } from "@/lib/seo";
 
@@ -61,6 +63,16 @@ const faqItems = [
 
 export default async function AnglePage() {
   const sizes = await loadFamilySizes("angle");
+  const legRange = formatMetricRange(sizes.map((size) => size.d));
+  const thicknessRange = formatMetricRange(sizes.map((size) => size.t));
+  const massRange = formatMetricRange(sizes.map((size) => size.mass));
+  const keyFacts = [
+    { label: "Catalog range", value: `${sizes.length} equal-leg L-profile sizes from ${legRange} mm leg width and ${thicknessRange} mm wall thickness.` },
+    { label: "Published mass", value: `${massRange} kg/m nominal catalog mass; Ix and Wx are computed about the centroidal axis parallel to a leg.` },
+    { label: "Laminate reference", value: `EN 13706 E23 minimum ${E23_MIN.e_l_gpa} GPa longitudinal tensile modulus and ${E23_MIN.tensile_l_mpa} MPa tensile strength.` },
+    { label: "Unequal legs & cleats", value: "Unequal-leg angles are quoted via custom pultrusion review; connection cleats require hole patterns, fasteners and local bearing checks." },
+    { label: "Lengths & lead time", value: `${supplyTerms.standardLengthM} m standard lengths or cut to drawing; ${weeks(supplyTerms.catalogLeadTimeWeeks)} catalog production, ${supplyTerms.moqMeters.toLocaleString("en-US")} m MOQ per section.` },
+  ];
   return (
     <>
       <JsonLd
@@ -119,6 +131,13 @@ export default async function AnglePage() {
           { id: "faq", label: "FAQ" },
           { id: "quote", label: "Quote" },
         ]}
+      />
+
+      <KeyFacts
+        title="FRP angle: key facts"
+        tone="muted"
+        summary={`Pultruded fiberglass (FRP) angles are solid equal-leg L-profiles for bracing, platform ledgers, edge supports and fabricated cleats. F1 Composite lists ${sizes.length} catalog sizes from ${legRange} mm leg width (${massRange} kg/m) in ${supplyTerms.standardLengthM} m lengths, with an EN 13706 E23 reference laminate (${E23_MIN.e_l_gpa} GPa modulus, ${E23_MIN.tensile_l_mpa} MPa tensile strength) and custom review for unequal legs.`}
+        facts={keyFacts}
       />
 
       <ProductSection id="overview" title="Overview">
@@ -204,11 +223,7 @@ export default async function AnglePage() {
       </ProductSection>
 
       <ProductSection id="faq" title="Questions buyers ask" tone="muted">
-        <div className="grid items-start gap-[12px] md:grid-cols-2">
-          {faqItems.map((item) => (
-            <FAQDisclosure key={item.question} question={item.question} answer={item.answer} />
-          ))}
-        </div>
+        <FAQList items={faqItems} />
         <p className="mt-[18px] flex flex-wrap gap-x-[24px] gap-y-[8px] text-f14 font-semibold text-teal-text">
           <Link href="/technology/frp-vs-traditional-materials" className="underline underline-offset-4 hover:text-teal">
             FRP vs steel comparison

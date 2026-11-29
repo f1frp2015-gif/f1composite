@@ -34,15 +34,9 @@ export default function FAQDisclosure({
       } ${size === "large" ? "p-[28px]" : "px-[20px] py-[16px]"}`}
     >
       <summary className="cursor-pointer list-none text-t1 transition-colors hover:text-teal-text [&::-webkit-details-marker]:hidden">
-        {size === "large" ? (
-          <h3 className="flex items-start justify-between gap-[12px] text-f18 font-bold">
-            {questionRow}
-          </h3>
-        ) : (
-          <span className="flex items-start justify-between gap-[12px] text-f16 font-bold">
-            {questionRow}
-          </span>
-        )}
+        <h3 className={`flex items-start justify-between gap-[12px] font-bold ${size === "large" ? "text-f18" : "text-f16"}`}>
+          {questionRow}
+        </h3>
       </summary>
       <p className="mt-[12px] text-f16 leading-golden text-t2">{answer}</p>
     </details>

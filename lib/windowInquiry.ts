@@ -1,15 +1,24 @@
 import { attributionPath, attributionToken } from "./rfq";
+import {
+  FINISHED_WINDOW_SERIES,
+  PROFILE_WINDOW_SERIES,
+  WINDOW_SERIES,
+  WINDOW_STAGES,
+  isWindowSeriesAllowed,
+  windowSeriesOptions,
+  type WindowMode,
+} from "./windowInquiryEnums";
 
-export const PROFILE_WINDOW_SERIES = ["50", "55", "60", "65", "70", "80", "90-casement", "90-sliding", "140"] as const;
-export const FINISHED_WINDOW_SERIES = ["pu-65", "pu-72", "pu-83", "pu-85", "pu-95", "pu-103", "pu-103-microvent", "pu-114", "pu-entry", "pu-132", "pu-145"] as const;
-// Legacy profile IDs remain valid for existing finished-window links.
-export const WINDOW_SERIES = [...PROFILE_WINDOW_SERIES, ...FINISHED_WINDOW_SERIES] as const;
-export function windowSeriesOptions(mode: WindowMode): readonly string[] {
-  return mode === "profiles" ? PROFILE_WINDOW_SERIES : [...FINISHED_WINDOW_SERIES, ...PROFILE_WINDOW_SERIES];
-}
-export function isWindowSeriesAllowed(mode: WindowMode, series: string): boolean {
-  return series === "unknown" || windowSeriesOptions(mode).includes(series);
-}
+export {
+  FINISHED_WINDOW_SERIES,
+  PROFILE_WINDOW_SERIES,
+  WINDOW_SERIES,
+  WINDOW_STAGES,
+  isWindowSeriesAllowed,
+  windowSeriesOptions,
+  type WindowMode,
+};
+
 export function changeWindowInquiryMode(inquiry: WindowInquiry, mode: WindowMode): WindowInquiry {
   const result: WindowInquiry = { ...inquiry, mode };
   if (result.series && !isWindowSeriesAllowed(mode, result.series)) delete result.series;
@@ -25,7 +34,6 @@ export function windowInquiryFromSearchParams(params: { get(name: string): strin
   }
   return result;
 }
-export const WINDOW_STAGES = ["sample", "budget", "quote", "technical"] as const;
 export const WINDOW_ROLES = ["fabricator", "oem", "profile-distributor", "finished-distributor", "contractor", "specifier", "architect", "owner", "other", "distributor"] as const;
 export const WINDOW_OPTION_LABELS: Record<string, string> = {
   "pu-65": "65 Casement Window", "pu-72": "72 Casement Window", "pu-83": "83 Flush Window",
@@ -39,7 +47,6 @@ export const WINDOW_OPTION_LABELS: Record<string, string> = {
   unknown: "Not sure — please advise", "rough-opening": "Rough opening", "frame-size": "Overall frame size", pieces: "Pieces", metres: "Metres", feet: "Feet", kg: "Kilograms", mm: "Millimetres", inches: "Inches",
   "section-cut": "Cut profile sections", "corner-sample": "Fabricated corner sample", "system-kit": "Profile system / accessory kit", "drawing-review": "Drawing review before sampling",
 };
-export type WindowMode = "profiles" | "finished";
 export type WindowInquiry = { mode: WindowMode } & Record<string, string>;
 export const WINDOW_FIELDS: Record<string, { label: string; max: number; values?: readonly string[] }> = {
   series: { label: "System series", max: 30, values: [...WINDOW_SERIES, "unknown"] },

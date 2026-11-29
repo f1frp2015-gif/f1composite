@@ -139,10 +139,50 @@ body {
     text-align: right;
     font-variant-numeric: tabular-nums;
   }
+
+  /* Span table interactive cells: style once in CSS instead of repeating
+     utility strings across 700+ cells, and render governing check (d/b/v)
+     without extra wrapper DOM nodes. */
+  .span-cell {
+    scroll-margin-top: 100px;
+    white-space: nowrap;
+    padding: 6px 10px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .span-cite-cell {
+    cursor: pointer;
+    border-radius: var(--radius-control);
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .span-cite-cell:hover,
+  .span-cite-cell:focus-visible {
+    background-color: var(--color-teal-bg);
+    color: var(--color-teal-text);
+  }
+
+  .span-cite-cell::after {
+    content: attr(data-gov);
+    font-size: 0.72em;
+    line-height: 0;
+    vertical-align: super;
+    margin-left: 1px;
+    color: var(--color-t3);
+  }
+
+  .span-cite-cell[data-copied="true"] {
+    background-color: var(--color-teal-bg2);
+    color: var(--color-teal-text);
+    font-weight: 700;
+  }
 }
 
 /* A product page ends with its own quote block (ProductRfq); the footer's
-   generic quote band would repeat it straight after. */
+   generic quote band would repeat it straight after. Must stay `body:has(...)`
+   because LightningCSS drops sibling combinator `main:has(...) ~ footer` rules
+   during the Tailwind v4 production build (see WEBSITE.md). */
 body:has([data-page-rfq]) [data-footer-cta] {
   display: none;
 }
@@ -229,7 +269,11 @@ body:has([data-page-rfq]) [data-footer-cta] {
   body:has(#grating-print-summary) #grating-print-summary { display: block; position: static; margin: 0; width: 100%; max-height: none; overflow: visible; color: black; background: white; font-size: 11pt; }
 }
 
-/* Pages that render their own bottom action bar hide the sitewide mobile contact bar. */
-body:has([data-page-bottom-bar]) [data-site-contact-bar] {
-  display: none;
+/* Pages that render their own bottom action bar hide the sitewide mobile contact bar.
+   Scoped to mobile viewports only so desktop calculators never pay :has() invalidation
+   cost, while preserving `body:has(...)` for Tailwind v4 / LightningCSS build safety. */
+@media (width < 48rem) {
+  body:has([data-page-bottom-bar]) [data-site-contact-bar] {
+    display: none;
+  }
 }

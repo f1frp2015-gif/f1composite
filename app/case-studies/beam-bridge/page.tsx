@@ -3,7 +3,9 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import FAQ from "@/components/ui/FAQ";
+import ArticleCitationBlock from "@/components/sections/ArticleCitationBlock";
 import JsonLd from "@/components/seo/JsonLd";
+import { citationMetaTags, type CitationInput } from "@/lib/citation";
 import { absoluteUrl, buildPageMetadata, orgRef, websiteRef } from "@/lib/seo";
 import { BEAM_BRIDGE_METHOD_SOURCES } from "@/lib/engineering/beam-bridge";
 import BeamExplorer from "./BeamExplorer";
@@ -15,12 +17,21 @@ const pagePath = "/case-studies/beam-bridge";
 const title = "FRP Beam Bridge Design: Four Manufacturing Routes";
 const description =
   "Explore four FRP pedestrian bridge concepts, F1 fabrication capabilities, transparent beam calculations and documented bridge case studies.";
-export const metadata: Metadata = buildPageMetadata({
+const citation: CitationInput = {
   title,
-  description,
   path: pagePath,
-  image: `${pagePath}/opengraph-image`,
-});
+  authorName: "F1 Composite",
+  publishedAt: "2026-08-31",
+};
+export const metadata: Metadata = {
+  ...buildPageMetadata({
+    title,
+    description,
+    path: pagePath,
+    image: `${pagePath}/opengraph-image`,
+  }),
+  other: citationMetaTags(citation),
+};
 const inquiry = "/contact?source=beam-bridge-guide&inquiry_type=engineering";
 const pengshuiPath =
   "/resources/blog/china-first-all-composite-truss-bridge-pengshui";
@@ -820,7 +831,7 @@ export default function BeamBridgeCaseStudiesPage() {
               </Link>
             </div>
           </div>
-          <FAQ items={questions} />
+          <FAQ items={questions} omitSchema />
         </div>
       </section>
       <section id="sources" className="bb-sources">
@@ -907,6 +918,7 @@ export default function BeamBridgeCaseStudiesPage() {
           </p>
         </div>
       </section>
+      <ArticleCitationBlock variant="standalone" {...citation} />
     </div>
   );
 }

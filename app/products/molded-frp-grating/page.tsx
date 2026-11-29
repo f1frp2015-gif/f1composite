@@ -11,6 +11,7 @@ import GratingHero from "@/components/sections/GratingHero";
 import GratingProjectPlanner from "@/components/sections/GratingProjectPlanner";
 import GratingVisualGuide from "@/components/sections/GratingVisualGuide";
 import GratingSelectionCriteria from "@/components/sections/GratingSelectionCriteria";
+import KeyFacts from "@/components/sections/KeyFacts";
 import { gratingInquiryHref, gratingRequestItems, moldedGratingSelection } from "@/lib/gratingInquiry";
 import { approximateInches } from "@/lib/productInquiry";
 import GratingClipGuide from "@/components/sections/GratingClipGuide";
@@ -107,6 +108,15 @@ const faqItems = [
   },
 ];
 
+const keyFacts = [
+  { label: "Construction", value: "One-piece bidirectional panel of interlaced continuous glass roving (30–35% glass by weight) thermally cured in a resin-filled mold." },
+  { label: "Listed range", value: "26 square, mini and large-open configurations from 13 to 65 mm deep, 5.8 to 52 kg/m² nominal weight, and 30% to 84% open area." },
+  { label: "Common meshes", value: "38.1 × 38.1 mm and 40 × 40 mm square mesh for general platforms; 19.05 × 19.05 / 38.1 × 38.1 mm mini mesh for reduced openings; 50.8 × 50.8 and 83 × 83 mm for higher open area." },
+  { label: "Fixing hardware", value: "M hold-down clips, C panel-edge connectors and J support-hook assemblies in 316 stainless steel matched to mesh and depth." },
+  { label: "Cutouts & resin", value: "Bidirectional mesh suits irregular field cutouts with supported cut edges; resin-rich isophthalic polyester or vinyl ester matrix selected for chemical exposure." },
+  { label: "Load & certification scope", value: "Table dimensions and weights are nominal selection values; project load tables, tolerances and fire-retardant reports are confirmed at quotation." },
+] as const;
+
 const th = "px-[14px] py-[8px] font-semibold text-t1";
 
 export default function MoldedFrpGratingPage() {
@@ -149,6 +159,14 @@ export default function MoldedFrpGratingPage() {
         caption="Product construction reference. Confirm resin, surface and final geometry for the selected configuration."
         facts={[{ label: "Depth range", value: "13–65 mm" }, { label: "Listed configurations", value: "26 mesh/depth rows" }, { label: "Load direction", value: "Two-way mesh" }, { label: "Fixing hardware", value: "M/C/J · 316SS" }]} />
       <GratingProjectPlanner family="molded" />
+
+      <KeyFacts
+        title="Molded FRP grating: key facts"
+        tone="muted"
+        summary="Molded FRP grating is a one-piece bidirectional panel made from interlaced continuous glass roving (30–35% glass by weight) cured in a thermoset resin mold for corrosive duty and irregular cutouts. F1 Composite lists 26 square, mini and large-open configurations from 13 to 65 mm deep (5.8–52 kg/m², 30–84% open area) with 316SS M/C/J clips."
+        facts={keyFacts}
+        updated={updatedAt}
+      />
 
       <PageSection id="overview" title="Molded mesh for cutouts, corrosive duty and multidirectional layouts">
         <div className="grid grid-cols-1 items-start gap-[28px] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-[48px]">

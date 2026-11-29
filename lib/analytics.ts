@@ -1,7 +1,7 @@
 "use client";
 
 import { attributionPath, attributionToken } from "@/lib/rfq";
-import { WINDOW_SERIES, WINDOW_STAGES, isWindowSeriesAllowed } from "@/lib/windowInquiry";
+import { WINDOW_SERIES, WINDOW_STAGES, isWindowSeriesAllowed } from "@/lib/windowInquiryEnums";
 import { CONSENT_STORAGE_KEY, getVisitConsent, isConsentTimeZone, parseConsent } from "@/lib/consent";
 
 type TrackingWindow = Window & { gtag?: (...args: unknown[]) => void };

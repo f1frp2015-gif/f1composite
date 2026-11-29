@@ -4,7 +4,8 @@ import PageHeader from "@/components/layout/PageHeader";
 import ProfileFigure from "@/components/datasheets/ProfileFigure";
 import JsonLd from "@/components/seo/JsonLd";
 import CalculatorCTA from "@/components/calculators/CalculatorCTA";
-import FAQDisclosure from "@/components/ui/FAQDisclosure";
+import KeyFacts from "@/components/sections/KeyFacts";
+import { FAQList } from "@/components/ui/FAQ";
 import { E40EvidenceLink } from "@/components/sections/E40TestEvidence";
 import ApplicationCards from "@/components/products/ApplicationCards";
 import FamilySizeTable from "@/components/products/FamilySizeTable";
@@ -18,9 +19,10 @@ import RelatedProfiles from "@/components/products/RelatedProfiles";
 import UseList from "@/components/products/UseList";
 import { supplyTerms, weeks } from "@/content/data/company";
 import { commercialFacts } from "@/content/data/engineeringEvidence";
+import { E23_MIN } from "@/lib/catalog/en13706";
 import { loadFamilySizes } from "@/lib/catalog/familySizes";
 import { familyApplications } from "@/lib/familyApplications";
-import { profileFamilyFacts } from "@/lib/profileFacts";
+import { formatMetricRange, profileFamilyFacts } from "@/lib/profileFacts";
 import { buildRfqHref } from "@/lib/rfq";
 import { buildPageMetadata, buildProductFamilyPageSchema } from "@/lib/seo";
 
@@ -77,6 +79,16 @@ const faqItems = [
 
 export default async function SquareTubePage() {
   const sizes = await loadFamilySizes("square-tube");
+  const outerRange = formatMetricRange(sizes.map((size) => size.d));
+  const wallRange = formatMetricRange(sizes.map((size) => size.t));
+  const massRange = formatMetricRange(sizes.map((size) => size.mass));
+  const keyFacts = [
+    { label: "Catalog range", value: `${sizes.length} square (SHS) and rectangular (RHS) tube sizes from ${outerRange} mm outer size and ${wallRange} mm wall thickness.` },
+    { label: "Published mass", value: `${massRange} kg/m nominal catalog mass; Ix and Wx are computed for bending about the axis parallel to B.` },
+    { label: "Laminate reference", value: `EN 13706 E23 minimum ${E23_MIN.e_l_gpa} GPa longitudinal modulus and ${E23_MIN.tensile_l_mpa} MPa tensile strength; E40-class SGS full-section reports are linked separately.` },
+    { label: "Tooling & inch references", value: "Metric dies with approximate decimal-inch references shown in the table; exact inch outside dimensions require custom tooling." },
+    { label: "MOQ & lead time", value: `${supplyTerms.moqMeters.toLocaleString("en-US")} m MOQ per section; ${weeks(supplyTerms.catalogLeadTimeWeeks)} for catalog sizes, ${weeks(supplyTerms.newDieLeadTimeWeeks)} for a new die, in ${supplyTerms.standardLengthM} m lengths or cut to order.` },
+  ];
   return (
     <>
       <JsonLd
@@ -136,6 +148,13 @@ export default async function SquareTubePage() {
           { id: "faq", label: "FAQ" },
           { id: "quote", label: "Quote" },
         ]}
+      />
+
+      <KeyFacts
+        title="FRP square and rectangular tube: key facts"
+        tone="muted"
+        summary={`Pultruded fiberglass (FRP) square and rectangular tubes (SHS and RHS) are closed hollow sections with flat mounting faces for columns, handrail posts, frames and equipment supports. F1 Composite lists ${sizes.length} catalog sizes from ${outerRange} mm outer size (${massRange} kg/m) in ${supplyTerms.standardLengthM} m lengths, referencing EN 13706 E23 (${E23_MIN.e_l_gpa} GPa longitudinal modulus, ${E23_MIN.tensile_l_mpa} MPa tensile strength).`}
+        facts={keyFacts}
       />
 
       <ProductSection id="overview" title="Specify the tube and its supply scope">
@@ -266,11 +285,7 @@ export default async function SquareTubePage() {
       </ProductSection>
 
       <ProductSection id="faq" title="Questions buyers ask" tone="muted">
-        <div className="grid items-start gap-[12px] md:grid-cols-2">
-          {faqItems.map((item) => (
-            <FAQDisclosure key={item.question} question={item.question} answer={item.answer} />
-          ))}
-        </div>
+        <FAQList items={faqItems} />
         <p className="mt-[18px] flex flex-wrap gap-x-[24px] gap-y-[8px] text-f14 font-semibold text-teal-text">
           <Link href="/technology/frp-vs-traditional-materials" className="underline underline-offset-4 hover:text-teal">
             FRP vs steel comparison

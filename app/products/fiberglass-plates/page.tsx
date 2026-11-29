@@ -125,7 +125,7 @@ export default function FiberglassPlatesPage() {
         tag="Hollow & multi-cell"
         line={{ name: "F1-STRUX", label: "Hollow & multi-cell" }}
         title="Hollow & multi-cell fiberglass profiles"
-        description="Compare hollow, multi-cell and edge-formed fiberglass plate sections by drawing, A/B/t1/t2 source values and source ID. Final dimensions, material, tooling status and capacity are confirmed on the approved quotation drawing."
+        description="Compare 19 pultruded hollow and multi-cell FRP plates, panels, and edge-formed fiberglass sections by section drawing, nominal A/B/t1/t2 values, and source ID. Final dimensions, resin laminate, tooling status, and structural capacity are confirmed on the approved quotation drawing."
         facts={[
           { label: "Profile records", value: String(fiberglassPlateSpecs.length) },
           { label: "Section drawings", value: String(drawingGroups.length) },
@@ -172,7 +172,7 @@ export default function FiberglassPlatesPage() {
         <div className="grid grid-cols-1 items-start gap-[28px] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-[48px]">
           <div className="space-y-[14px] text-f16 leading-golden text-t2">
             <p className="text-f18 text-t1">
-              These plates are constant-section pultrusions with cavities, internal webs and profile-specific edges. Select them from the section drawing first, then confirm the dimensions and laminate against the intended duty.
+              These hollow and multi-cell FRP plates and panels are constant-section pultrusions with internal cavities, stiffening webs, and profile-specific edge returns. Select them from the section drawing first, then confirm the dimensions and laminate against the intended duty.
             </p>
             <p>
               Need solid flat stock for liners, covers or fabricated blanks? Use the separate{" "}

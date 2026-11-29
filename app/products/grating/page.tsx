@@ -81,7 +81,7 @@ export default function GratingPage() {
     <KeyFacts
       title="Fiberglass grating: key facts"
       tone="muted"
-      summary="F1 Composite supplies fiberglass (FRP/GRP) grating in two constructions: molded one-piece mesh panels and pultruded bearing-bar panels. Choose the construction by how the panel must span and fit around openings, then confirm the load and deflection data for the selected panel."
+      summary="F1 Composite supplies fiberglass (FRP/GRP) grating in two constructions: molded one-piece mesh panels (13–65 mm deep, M/C/J 316SS clips) and pultruded bearing-bar panels (25–76 mm deep, M/J/T 316SS clips). Choose the construction by span direction and cutout layout, then confirm load and deflection tables for the selected panel."
       facts={keyFacts}
       updated={updatedAt}
     />

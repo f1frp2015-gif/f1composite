@@ -67,7 +67,7 @@ export default function FenestrationSystemsPage() {
       tag="Windows & Doors · F1-THERM"
       line={{ name: "F1-THERM", label: "Windows & doors" }}
       title="FRP window & door systems"
-      description="Pultruded fiberglass window profiles, supplied as complete systems for local fabrication, with finished windows and doors available for project supply. Find your series, define the scope and start the right conversation."
+      description="System-level overview of F1-THERM fiberglass window frames and complete door systems: compare 9 pultruded profile systems (50–140 mm), 11 finished window and door families, and verified PHI 2491wi03 and AS 2047 test evidence before choosing your supply route."
       facts={[{ label: "Profile systems", value: "9 series" }, { label: "Finished units", value: "11 families" }, { label: "Profile depth", value: "50–140 mm" }, { label: "Supply routes", value: "Profiles / units" }]}
       figure={<Figure number={1} title="90 series corner section" note={null}><Image src="/images/products/window-door/frp-window-frame-90-series-corner-section.webp" alt="Corner section of a 90-series FRP window frame with triple glazing" width={800} height={800} sizes="(max-width: 1023px) 90vw, 360px" preload className="mx-auto h-auto w-full max-w-[320px] object-contain" /></Figure>}
       breadcrumbs={[{ label: "Home", href: "/" }, { label: "Products", href: "/products/product-lines" }, { label: "Windows & Doors" }]}
@@ -82,7 +82,7 @@ export default function FenestrationSystemsPage() {
       facts={keyFacts}
     />
 
-    <PageSection id="supply" title="Two ways to buy: profiles or finished units" intro="Fabricators buy the profile set and build locally; project buyers specify complete units against a window schedule. Each route has its own guide and its own quotation.">
+    <PageSection id="supply" title="Two ways to buy: profiles or finished units" intro="Use this page to compare complete F1-THERM window and door systems and whole-assembly evidence. Window fabricators sourcing factory-direct pultruded lineals continue to the window and door profiles guide; project buyers ordering glazed assemblies continue to finished windows and doors.">
       <WindowSupplyRoutes />
       <p className="mt-[20px] text-f16 leading-relaxed text-t2">The finished-unit range includes eight window systems and three door systems, with complete product images and glazing configurations. <Link href="/products/fiberglass-windows-doors#series" className="font-semibold text-teal-text underline underline-offset-4">Explore the 11 finished window and door families →</Link></p>
     </PageSection>

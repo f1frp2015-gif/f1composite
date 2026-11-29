@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef, useState, type FocusEvent } from "react
 import SearchButton from "@/components/search/SearchButton";
 import LineTag from "@/components/ui/LineTag";
 import SectionGlyph from "@/components/ui/SectionGlyph";
-import { mainNav, productShortcuts, pultrudedOverviewLink, type NavItem, type NavSection } from "@/content/data/navigation";
+import { mainNav, productShortcuts, pultrudedOverviewLink, type NavItem, type NavLink, type NavSection } from "@/content/data/navigation";
 
 const items: readonly NavItem[] = mainNav;
 
@@ -49,6 +49,75 @@ function Chevron({ open = false }: { open?: boolean }) {
 
 const linkState = (pathname: string, href: string) =>
   pathMatches(pathname, href) ? "bg-teal-bg2 text-teal-text" : "text-t2 hover:bg-teal-bg2 hover:text-teal-text";
+
+/**
+ * Compact hub links rendered inside collapsed desktop menus for SSR crawlability
+ * without shipping 27 hidden SectionGlyph SVGs and 130+ mega-menu nodes on every
+ * page. Expanding any menu mounts the full ProductsMenu or SectionsMenu on demand.
+ */
+export function coreHubLinksFor(item: NavItem): NavLink[] {
+  const sections = item.sections ?? [];
+  if (item.id === "products") {
+    const hubs: NavLink[] = [pultrudedOverviewLink];
+    for (const section of sections) {
+      if (section.href && !section.href.includes("#")) {
+        hubs.push({ label: section.label, href: section.href });
+      }
+    }
+    // Include the highest-demand sub-hubs for windows and grating so they stay 1 click from SSR.
+    for (const sectionId of ["windows-doors", "grating-access"]) {
+      const section = sections.find((entry) => entry.id === sectionId);
+      for (const link of (section?.links ?? []).slice(0, 2)) hubs.push(link);
+    }
+    return hubs;
+  }
+  if (item.id === "applications") {
+    return sections
+      .map((section) => section.links[0])
+      .filter((link): link is NavLink => Boolean(link));
+  }
+  if (item.id === "industries") {
+    return sections.flatMap((section) => section.links);
+  }
+  if (item.id === "tools") {
+    const all = sections.flatMap((section) => section.links);
+    const priorityHrefs = new Set([
+      "/frp-span-tables",
+      "/frp-profile-calculator",
+      "/tools/profile-finder",
+      "/frp-density-calculator",
+      "/technology/frp-u-value-calculator",
+      "/ask",
+    ]);
+    return all.filter((link) => priorityHrefs.has(link.href));
+  }
+  if (item.id === "resources") {
+    const all = sections.flatMap((section) => section.links);
+    const priorityHrefs = new Set([
+      "/what-is-frp",
+      "/technology/pultrusion-process",
+      "/resources/blog",
+      "/resources/technical-data",
+      "/resources/downloads",
+      "/resources/evidence",
+    ]);
+    return all.filter((link) => priorityHrefs.has(link.href));
+  }
+  return sections.flatMap((section) => section.links).slice(0, 4);
+}
+
+function CoreHubLinks({ item }: { item: NavItem }) {
+  const links = coreHubLinksFor(item);
+  return (
+    <>
+      {links.map((link) => (
+        <Link key={link.href} href={link.href} prefetch={false}>
+          {link.label}
+        </Link>
+      ))}
+    </>
+  );
+}
 
 /** Products: standard sizes as a glyph grid, systems with their product lines, and the profile finder. */
 function ProductsMenu({ item, pathname, onNavigate }: { item: NavItem; pathname: string; onNavigate: () => void }) {
@@ -454,10 +523,14 @@ export default function Navbar() {
                         : "absolute right-0 top-[calc(100%-1px)] pt-[12px]"
                     }
                   >
-                    {item.id === "products" ? (
-                      <ProductsMenu item={item} pathname={pathname} onNavigate={closeNavigation} />
+                    {expanded ? (
+                      item.id === "products" ? (
+                        <ProductsMenu item={item} pathname={pathname} onNavigate={closeNavigation} />
+                      ) : (
+                        <SectionsMenu item={item} pathname={pathname} onNavigate={closeNavigation} />
+                      )
                     ) : (
-                      <SectionsMenu item={item} pathname={pathname} onNavigate={closeNavigation} />
+                      <CoreHubLinks item={item} />
                     )}
                   </div>
                 )}

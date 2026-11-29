@@ -166,19 +166,24 @@ test("every site URL advertised by llms.txt, llms-full.txt and publicKnowledge i
   assert.match(catalogRoute, /export const revalidate\s*=\s*\d+/);
 });
 
-test("llms.txt and llms-full.txt list all 4 static CSV datasets, catalog JSON and both manuals in clean Markdown", () => {
+test("llms.txt, llms-full.txt and publicKnowledge sync all 6 static CSV datasets, catalog JSON and both manuals in clean Markdown", () => {
   const { DATASET_FILES, CATALOG_JSON_PATH, OPEN_DATA_LICENSE, datasetSchema } = loadProjectModule("lib/datasetFiles.ts");
   const { DESIGN_MANUAL } = loadProjectModule("content/data/designManual.ts");
   const { GRATING_MANUAL } = loadProjectModule("content/data/gratingManual.ts");
   const { buildLlmsIndex, buildLlmsContent } = loadProjectModule("lib/llmsContent.ts");
+  const { buildPublicKnowledge } = loadProjectModule("lib/publicKnowledge.ts");
 
   const index = buildLlmsIndex();
   const full = buildLlmsContent();
+  const knowledge = buildPublicKnowledge();
 
-  assert.equal(DATASET_FILES.length, 4);
+  assert.equal(DATASET_FILES.length, 6);
+  assert.equal(knowledge.datasets.length, 6);
   for (const file of DATASET_FILES) {
+    assert.ok(existsSync(join(root, "public", file.path)), `static CSV missing on disk: public${file.path}`);
     assert.ok(index.includes(file.path), `llms.txt missing CSV dataset ${file.path}`);
     assert.ok(full.includes(file.path), `llms-full.txt missing CSV dataset ${file.path}`);
+    assert.ok(knowledge.datasets.some((d) => d.id === file.id && d.csvUrl.endsWith(file.path)), `publicKnowledge missing ${file.id}`);
     const schema = datasetSchema(file.id);
     assert.ok(schema["@id"] && schema.version && schema.dateModified);
     assert.equal(schema.isAccessibleForFree, true);
@@ -197,22 +202,132 @@ test("llms.txt and llms-full.txt list all 4 static CSV datasets, catalog JSON an
 
 test("technical-data, calculator validation and quality-testing emit complete schemas and verification links", () => {
   const technicalData = read("app/resources/technical-data/page.tsx");
-  assert.match(technicalData, /"@type": "Dataset"/);
-  assert.match(technicalData, /"@id": `\$\{absoluteUrl\(pagePath\)\}#dataset`/);
-  assert.match(technicalData, /variableMeasured:/);
-  assert.match(technicalData, /dateModified:/);
-  assert.match(technicalData, /license:\s*OPEN_DATA_LICENSE/);
+  assert.match(technicalData, /datasetSchema\("e23-laminate-properties"\)/);
+  assert.match(technicalData, /datasetFile\("e23-laminate-properties"\)\.path/);
   assert.match(technicalData, /verificationPath\("sgs-shin2608002943cm01"\)/);
   assert.match(technicalData, /verificationPath\("sgs-shin2608002943cm02"\)/);
   assert.match(technicalData, /verificationPath\("sgs-gzmr260702529004"\)/);
 
   const validation = read("app/frp-profile-calculator/validation/page.tsx");
-  assert.match(validation, /"@type": "Dataset"/);
-  assert.match(validation, /"@id": `\$\{absoluteUrl\(pagePath\)\}#dataset`/);
-  assert.match(validation, /isAccessibleForFree:\s*true/);
-  assert.match(validation, /license:\s*OPEN_DATA_LICENSE/);
+  assert.match(validation, /datasetSchema\("calculator-validation-benchmarks"\)/);
+  assert.match(validation, /datasetFile\("calculator-validation-benchmarks"\)\.path/);
 
   const qualityTesting = read("app/technology/quality-testing/page.tsx");
   assert.match(qualityTesting, /<JsonLd\b/);
   assert.match(qualityTesting, /verificationPath\(verification\.slug\)/);
+});
+
+test("zero duplicate FAQPage entities across all pages and FAQDisclosure renders semantic h3", () => {
+  const { buildFaqPageSchema } = loadProjectModule("lib/faqSchema.ts");
+  const sample = buildFaqPageSchema([
+    { question: "What is pultruded FRP?", answer: "A continuous-fiber composite." },
+    {
+      question: "Does it extract ReactNode answers?",
+      answer: { props: { children: ["Yes, ", { props: { children: "clean plain text" } }, "."] } },
+    },
+  ]);
+  assert.equal(sample["@type"], "FAQPage");
+  assert.equal(sample.mainEntity.length, 2);
+  assert.equal(sample.mainEntity[1].acceptedAnswer.text, "Yes, clean plain text.");
+
+  const disclosure = read("components/ui/FAQDisclosure.tsx");
+  assert.match(disclosure, /<summary[^>]*>[\s\S]*?<h3\b/);
+  assert.doesNotMatch(disclosure, /<span className="flex items-start justify-between/);
+
+  const pages = collectFiles("app", "page.tsx");
+  const duplicates = [];
+  for (const file of pages) {
+    const source = read(file);
+    const manualCount = (source.match(/"@type"\s*:\s*"FAQPage"/g) ?? []).length;
+    const autoMatches = [...source.matchAll(/<(?:FAQ|FAQList|AnswerBlocks)\b[^>]*>/gs)]
+      .filter((match) => !/\bomitSchema\b/.test(match[0]));
+    if (manualCount + autoMatches.length > 1) {
+      duplicates.push(`${file} (manual=${manualCount}, auto=${autoMatches.length})`);
+    }
+  }
+  assert.deepEqual(duplicates, [], `duplicate FAQPage detected in: ${duplicates.join(", ")}`);
+  assert.match(read("app/case-studies/beam-bridge/page.tsx"), /<FAQ\b[^>]*\bomitSchema\b/);
+});
+
+test("10 unit conversion pages, SpeakableSpecification and free tool offers are enforced", () => {
+  const { UNIT_CONVERSION_PAGES } = loadProjectModule("lib/unitConversionPages.ts");
+  assert.equal(UNIT_CONVERSION_PAGES.length, 10);
+  for (const slug of ["kg-m-to-lb-ft", "kn-m-to-lb-ft", "mm4-to-in4", "w-m2k-to-btu"]) {
+    assert.ok(UNIT_CONVERSION_PAGES.some((page) => page.slug === slug), `missing conversion page ${slug}`);
+  }
+
+  const whatIsFrp = read("app/what-is-frp/page.tsx");
+  assert.match(whatIsFrp, /"@type":\s*"SpeakableSpecification"/);
+  assert.match(whatIsFrp, /id="frp-definition-summary"/);
+
+  const conversionPair = read("app/tools/frp-unit-converter/[pair]/page.tsx");
+  assert.match(conversionPair, /"@type":\s*"SpeakableSpecification"/);
+  assert.match(conversionPair, /id="conversion-summary"/);
+
+  const toolPages = [
+    "app/tools/page.tsx",
+    "app/tools/frp-unit-converter/page.tsx",
+    "app/tools/frp-unit-converter/[pair]/page.tsx",
+    "app/tools/frp-grating-selector/page.tsx",
+    "app/tools/access-geometry-checker/page.tsx",
+    "app/tools/handrail-load-calculator/page.tsx",
+    "app/tools/profile-finder/page.tsx",
+    "app/tools/thermal-expansion-calculator/page.tsx",
+    "app/tools/gfrp-rebar-calculator/page.tsx",
+    "app/tools/frp-life-cycle-cost-calculator/page.tsx",
+    "app/tools/frp-cut-list-optimizer/page.tsx",
+    "app/tools/frp-column-calculator/page.tsx",
+    "app/frp-profile-calculator/page.tsx",
+    "app/frp-density-calculator/page.tsx",
+    "app/technology/frp-u-value-calculator/page.tsx",
+    "app/fiberglass-pultruded-profile-price/page.tsx",
+  ];
+  for (const file of toolPages) {
+    const source = read(file);
+    assert.match(source, /"@type":\s*"Offer"[\s\S]*?price:\s*"0"[\s\S]*?priceCurrency:\s*"USD"/, `${file} missing free Offer`);
+  }
+});
+
+test("7 standard structural shape pages and 3 grating pages publish 40–60 word direct-answer KeyFacts", () => {
+  const pages = [
+    "app/products/fiberglass-structural-shapes/frp-i-beam/page.tsx",
+    "app/products/fiberglass-structural-shapes/frp-channel/page.tsx",
+    "app/products/fiberglass-structural-shapes/frp-angle/page.tsx",
+    "app/products/fiberglass-structural-shapes/frp-square-tube/page.tsx",
+    "app/products/fiberglass-structural-shapes/frp-tube/page.tsx",
+    "app/products/fiberglass-structural-shapes/frp-flat-bar/page.tsx",
+    "app/products/fiberglass-structural-shapes/frp-rod/page.tsx",
+    "app/products/grating/page.tsx",
+    "app/products/frp-gratings/page.tsx",
+    "app/products/molded-frp-grating/page.tsx",
+  ];
+  for (const file of pages) {
+    const source = read(file);
+    assert.match(source, /<KeyFacts\b/, `${file} missing <KeyFacts>`);
+    assert.match(source, /facts=\{keyFacts\}/, `${file} missing facts={keyFacts}`);
+    const match = source.match(/<KeyFacts[\s\S]*?summary=(?:"([^"]+)"|\{`([^`]+)`\})/);
+    assert.ok(match, `${file} missing KeyFacts summary`);
+    const raw = (match[1] ?? match[2]).replace(/\$\{[^}]+\}/g, "23");
+    const words = raw.trim().split(/\s+/).length;
+    assert.ok(words >= 40 && words <= 60, `${file} KeyFacts summary has ${words} words (expected 40–60): "${raw}"`);
+  }
+});
+
+test("AccessGeometryChecker renders SSR summary across ladder, stair and walkway standards and organizationSchema anchors knowsAbout to Wikidata", () => {
+  const checker = read("components/tools/AccessGeometryChecker.tsx");
+  assert.match(checker, /ACCESS_STANDARD_SUMMARY/);
+  for (const token of ["OSHA 29 CFR 1910.23", "EN ISO 14122-4:2016", "OSHA 29 CFR 1910.25", "EN ISO 14122-3:2016", "EN ISO 14122-2:2016", "ASCE 7-22"]) {
+    assert.ok(checker.includes(token), `AccessGeometryChecker SSR summary missing ${token}`);
+  }
+
+  const { organizationSchema } = loadProjectModule("lib/seo.ts");
+  const { company } = loadProjectModule("content/data/company.ts");
+  assert.equal(organizationSchema.knowsAbout.length, company.knowsAbout.length);
+  for (const [index, entry] of organizationSchema.knowsAbout.entries()) {
+    assert.equal(entry.name, company.knowsAbout[index]);
+    assert.ok(entry["@type"] === "Thing" || entry["@type"] === "DefinedTerm", `unexpected knowsAbout @type for ${entry.name}`);
+    assert.match(entry.url, /^https:\/\/www\.f1composite\.com\//);
+    const sameAs = Array.isArray(entry.sameAs) ? entry.sameAs : [entry.sameAs];
+    assert.ok(sameAs.length >= 1 && sameAs.every((url) => /^https:\/\/www\.wikidata\.org\/wiki\/Q\d+$/.test(url)), `invalid Wikidata sameAs for ${entry.name}`);
+  }
 });
