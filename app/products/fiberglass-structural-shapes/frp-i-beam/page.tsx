@@ -112,7 +112,7 @@ const faqItems = [
   },
   {
     question: "What is the lead time and minimum order for FRP I-beams?",
-    answer: `Published planning ranges are ${weeks(supplyTerms.catalogLeadTimeWeeks)} for catalog sections, ${weeks(supplyTerms.existingDieVariantLeadTimeWeeks)} for an existing-die variant and ${weeks(supplyTerms.newDieLeadTimeWeeks)} for a new die. The published custom-run quantities are ${supplyTerms.customMoqMeters.firstRun} m for a first run and ${supplyTerms.customMoqMeters.repeat} m for repeats. Confirm quantity, tooling, formulation and schedule in the quotation. Standard lengths are ${supplyTerms.standardLengthM} m, with cut lengths reviewed against the order.`,
+    answer: `Published planning ranges are ${weeks(supplyTerms.catalogLeadTimeWeeks)} for catalog sections, ${weeks(supplyTerms.existingDieVariantLeadTimeWeeks)} for an existing-die variant and ${weeks(supplyTerms.newDieLeadTimeWeeks)} for a new die. The minimum order is ${supplyTerms.moqMeters.toLocaleString("en-US")} m per section, for a first run or a repeat order. Confirm quantity, tooling, formulation and schedule in the quotation. Standard lengths are ${supplyTerms.standardLengthM} m, with cut lengths reviewed against the order.`,
   },
 ];
 
