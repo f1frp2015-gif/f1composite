@@ -467,7 +467,7 @@ export default function CustomPultrusionsPage() {
               </div>
             </dl>
             <p className="mt-[14px] text-f14 leading-golden text-t2">
-              Tooling share per meter is the quoted die charge divided by the order length. For example, a USD 5,000 die over a 500 m order adds USD 10/m before profile production, trials and delivery. This is an arithmetic example, not a quotation. Confirm ownership, storage, maintenance and modification terms in the tooling agreement.
+              Tooling share per meter is the quoted die charge divided by the order length. For example, a USD 5,000 die over a 1,000 m order adds USD 5/m before profile production, trials and delivery. This is an arithmetic example, not a quotation. Confirm ownership, storage, maintenance and modification terms in the tooling agreement.
             </p>
           </article>
           <article className="rounded-card border border-border-default bg-white p-[20px] sm:p-[28px]">

@@ -153,7 +153,7 @@ export default async function WideFlangeBeamPage() {
       ? [{ label: "Weak-axis stiffness", value: `The catalog WF ${fmt(wf.d)} × ${fmt(wf.b ?? 0)} mm has a calculated weak-axis Iy of ${fmt(wf.Iy)} cm⁴, about ${fmt(ratio)} times that of the ${narrow.model} I-beam (${fmt(narrow.Iy)} cm⁴).` }]
       : []),
     { label: "Catalog size", value: `${wideFlangeCatalogModel} mm (about 12 × 12 × ½ in), ${wf?.mass == null ? "mass on request" : `${fmt(wf.mass, 1)} kg/m published catalog mass`}, ${supplyTerms.standardLengthM} m standard length or cut to size.` },
-    { label: "Imperial WF sizes", value: `Standard 4 × 4 × ¼ in to 12 × 12 × ½ in WF sizes are made to order, from about ${fmt((nominalRows[0]?.row.A ?? 0) / 100 * DENSITY / 10, 1)} to ${fmt((nominalRows.at(-1)?.row.A ?? 0) / 100 * DENSITY / 10, 1)} kg/m calculated; a first custom run starts at ${supplyTerms.customMoqMeters.firstRun} m.` },
+    { label: "Imperial WF sizes", value: `Standard 4 × 4 × ¼ in to 12 × 12 × ½ in WF sizes are made to order, from about ${fmt((nominalRows[0]?.row.A ?? 0) / 100 * DENSITY / 10, 1)} to ${fmt((nominalRows.at(-1)?.row.A ?? 0) / 100 * DENSITY / 10, 1)} kg/m calculated; the minimum order is ${supplyTerms.moqMeters.toLocaleString("en-US")} m per section.` },
     { label: "Typical uses", value: "Platform and stair columns, pipe-rack legs, equipment frames, cooling-tower structures and beams without continuous lateral bracing." },
     { label: "Design basis", value: "Members are checked under the project's standard, for example ASCE/SEI 74-23 or CEN/TS 19101, including local flange buckling, global stability and deflection with shear." },
   ];
@@ -313,7 +313,7 @@ export default async function WideFlangeBeamPage() {
           </table>
         </div>
         <p className="mt-[12px] max-w-[900px] text-f14 leading-golden text-t3">
-          Planning lead times: {weeks(supplyTerms.catalogLeadTimeWeeks)} for catalog sections, {weeks(supplyTerms.existingDieVariantLeadTimeWeeks)} for an existing-die variant and {weeks(supplyTerms.newDieLeadTimeWeeks)} with a new die. Custom runs start at {supplyTerms.customMoqMeters.firstRun} m, then {supplyTerms.customMoqMeters.repeat} m for repeats.
+          Planning lead times: {weeks(supplyTerms.catalogLeadTimeWeeks)} for catalog sections, {weeks(supplyTerms.existingDieVariantLeadTimeWeeks)} for an existing-die variant and {weeks(supplyTerms.newDieLeadTimeWeeks)} with a new die. The minimum order is {supplyTerms.moqMeters.toLocaleString("en-US")} m per section, for a first run or a repeat order.
         </p>
         <p className="mt-[10px] flex flex-wrap gap-x-[24px] gap-y-[8px] text-f14 font-semibold text-teal-text">
           <Link href="/tools/profile-finder?shape=i_beam" className="underline underline-offset-4 hover:text-teal">Compare in the profile finder</Link>
