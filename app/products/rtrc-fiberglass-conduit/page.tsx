@@ -127,7 +127,7 @@ export default function RtrcConduitPage() {
       <RelatedLinks background="white" groups={[
         { title: "Cable management", links: [{ href: "/applications/frp-cable-tray-supports", label: "FRP cable tray supports" }, { href: "/resources/blog/frp-cable-tray-trunking-ladder-vs-metal", label: "FRP cable tray vs metal" }, { href: "/applications/frp-utility-crossarms", label: "FRP utility crossarms" }] },
         { title: "Plants", links: [{ href: "/industries/water-wastewater", label: "Water and wastewater" }, { href: "/industries/energy", label: "Energy and substations" }, { href: "/industries/industrial", label: "Chemical and industrial" }] },
-        { title: "Material", links: [{ href: "/products/fiberglass-structural-shapes/frp-tube", label: "Fiberglass round tube" }, { href: "/what-is-frp", label: "What is FRP" }, { href: "/technology/pultrusion-resin-systems", label: "Resin systems" }] },
+        { title: "Material", links: [{ href: "/products/fiberglass-structural-shapes/frp-tube", label: "Fiberglass round tube" }, { href: "/resources/blog/large-diameter-fiberglass-pipe", label: "Large-diameter fiberglass pipe vs conduit" }, { href: "/what-is-frp", label: "What is FRP" }, { href: "/technology/pultrusion-resin-systems", label: "Resin systems" }] },
       ]} />
     </>
   );

@@ -210,6 +210,7 @@ export default async function TubePage() {
               { label: "Electrical component qualification", href: "/applications/frp-switchgear-insulation-components" },
               { label: "Infrastructure handrails", href: "/industries/infrastructure" },
               { label: "Telescopic poles: which tubes nest", href: "/resources/blog/telescopic-fiberglass-pole" },
+              { label: "Large-diameter fiberglass pipe vs structural tubing", href: "/resources/blog/large-diameter-fiberglass-pipe" },
             ]}
           />
         </div>

@@ -535,7 +535,7 @@ export const blogKeywordTargets: BlogKeywordTarget[] = [
   },
   {
     slug: "phenolic-resin", topic: "materials-and-process",
-    primaryQuery: "phenolic resin", secondaryQueries: ["phenolic resin FRP", "phenolic resin fire performance", "resole vs novolac"], intent: "technical",
+    primaryQuery: "phenolic resin", secondaryQueries: ["phenolic resin FRP", "phenolic resin properties", "phenolic resin fire performance", "resole vs novolac"], intent: "technical",
     nextStep: { label: "Compare pultrusion resin systems", href: "/technology/pultrusion-resin-systems" },
   },
   {
@@ -562,6 +562,11 @@ export const blogKeywordTargets: BlogKeywordTarget[] = [
     slug: "bendable-fiberglass-rods", topic: "structural-design-and-procurement",
     primaryQuery: "bendable fiberglass rods", secondaryQueries: ["flexible fiberglass rod", "flexible rod that holds shape", "fiberglass rod minimum bend radius"], intent: "technical",
     nextStep: { label: "See solid fiberglass round rod sizes", href: "/products/fiberglass-structural-shapes/frp-rod" },
+  },
+  {
+    slug: "large-diameter-fiberglass-pipe", topic: "infrastructure-and-energy",
+    primaryQuery: "large diameter fiberglass pipe", secondaryQueries: ["large diameter FRP pipe", "filament wound fiberglass pipe", "GRP pipe stiffness SN5000", "AWWA C950 fiberglass pipe"], intent: "technical",
+    nextStep: { label: "Compare pultruded fiberglass round tubes", href: "/products/fiberglass-structural-shapes/frp-tube" },
   },
 ];
 

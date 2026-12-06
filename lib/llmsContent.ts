@@ -13,7 +13,7 @@ import { GRATING_MANUAL } from "@/content/data/gratingManual";
 const SITE = "https://www.f1composite.com";
 
 /** Last change to this brief's own sections. Bump it when the layout or the rules below change. */
-const BRIEF_SECTIONS_REVISED = "2026-11-28";
+const BRIEF_SECTIONS_REVISED = "2026-12-06";
 
 /** The published revision: the latest of the brief's own date and the dated records it is built from. */
 function briefRevision(): string {

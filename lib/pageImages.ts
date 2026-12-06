@@ -119,6 +119,21 @@ export function routeImages(): Map<string, string[]> {
   add("/case-studies/beam-bridge", beamBridgeDrawings);
   add("/products/fiberglass-windows-doors", [...finishedWindowSystems.map((system) => system.image), "/images/products/finished-windows/pu-profile-section.webp"]);
   add("/products/frp-solar-mounting-systems", pvCertificates.map((item) => item.src));
+  add("/products/frp-grating-bunnings", [
+    "/images/products/grating/grating-panel-comparison.webp",
+    "/images/products/grating/bunnings-floor-tile-vs-spanning-frp-grating.webp",
+  ]);
+  add("/products/pultrusion-carbon-fiber", [
+    "/images/products/pultrusion-carbon-fiber/cfrp-laminate-matrix-architecture.webp",
+  ]);
+  add("/products/fiberglass-catwalk-grating", [
+    "/images/products/molded-frp-grating/molded-grating-coastal-walkway.webp",
+    "/images/products/pultruded-frp-grating/pultruded-grating-rooftop-walkway.webp",
+    "/images/products/grating/catwalk-grating-panel-layout-detailing.webp",
+  ]);
+  add("/resources/blog/phenolic-resin", [
+    "/images/covers/blog/phenolic-industrial-applications-map.webp",
+  ]);
   for (const [path, sources] of Object.entries(ownedPhotoPlacements)) add(path, sources);
   for (const [path, src] of datasheetDrawings()) add(path, [src]);
   // The photo library renders every owned photo from the same registry.
