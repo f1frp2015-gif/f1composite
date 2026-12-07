@@ -282,6 +282,8 @@ export const industryPages = {
     reading: [
       { label: "Why FRP is replacing steel in coastal infrastructure", href: "/resources/blog/frp-replacing-steel-coastal-infrastructure" },
       { label: "FRP for offshore, tidal and fishery-PV mounts", href: "/resources/blog/pultruded-frp-offshore-fishery-solar-mounts-and-frames" },
+      { label: "Phenolic resin for offshore and rail fire specs", href: "/resources/blog/phenolic-resin" },
+      { label: "Fiberglass catwalk grating", href: "/products/fiberglass-catwalk-grating" },
       { label: "FRP vs steel grating", href: "/technology/frp-vs-steel-gratings" },
     ],
     documentPaths: ["/products/fiberglass-structural-shapes", "/products/frp-deck-panels"],
@@ -333,6 +335,7 @@ export const industryPages = {
     reading: [
       { label: "FRP vs steel, aluminum and timber", href: "/technology/frp-vs-traditional-materials" },
       { label: "Pultrusion resin systems", href: "/technology/pultrusion-resin-systems" },
+      { label: "Phenolic resin in EN 45545-2 and NFPA 130 fire design", href: "/resources/blog/phenolic-resin" },
       { label: "Rail interior and secondary profiles", href: "/applications/frp-rail-interior-profiles" },
     ],
     documentPaths: ["/products/custom-pultruded-profiles", "/products/fiberglass-structural-shapes"],
@@ -391,6 +394,8 @@ export const industryPages = {
       { label: "Grating lifecycle cost example", href: "/resources/blog/frp-grating-vs-steel-grating-cost-comparison" },
       { label: "Clarifier flights, weirs and baffles", href: "/applications/frp-wastewater-clarifier-components" },
       { label: "Fiberglass baffles and baffle walls", href: "/products/fiberglass-baffles" },
+      { label: "Fiberglass catwalk grating for basin walkways", href: "/products/fiberglass-catwalk-grating" },
+      { label: "Large-diameter fiberglass pipe standards and stiffness", href: "/resources/blog/large-diameter-fiberglass-pipe" },
       { label: "Material and resin selection", href: "/technology/pultrusion-resin-systems" },
       { label: "Technical references and report scope", href: "/resources/evidence" },
     ],

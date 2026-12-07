@@ -269,6 +269,7 @@ export default function PultrusionVsExtrusionFilamentWindingPage() {
               { href: "/resources/glossary#extrusion-plastics", label: "Glossary: Extrusion (plastics)" },
               { href: "/resources/glossary#filament-winding", label: "Glossary: Filament winding" },
               { href: "/resources/blog/vacuum-infusion", label: "Vacuum infusion and where it meets pultrusion" },
+              { href: "/resources/blog/large-diameter-fiberglass-pipe", label: "Large-diameter fiberglass pipe: winding, casting and stiffness" },
             ],
           },
           {

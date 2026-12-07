@@ -18,7 +18,7 @@ export const seoQueryTargets = [
   {
     targetUrl: "/products/frp-grating-bunnings", primaryQuery: "frp grating bunnings", intent: "comparison",
     title: "FRP Grating Bunnings: Compare Options | F1 Composite",
-    description: "Searching for FRP grating at Bunnings? Compare retail floor panels with moulded and pultruded fibreglass grating, then request an Australian project quote.",
+    description: "Searching for FRP grating at Bunnings? Compare plastic floor tiles with spanning 1220×2440/3660 mm fibreglass grating and request an Australian quote.",
     supportingUrls: ["/products/grating", "/regions/frp-supplier-australia"],
   },
   {
@@ -755,12 +755,29 @@ export const seoQueryTargets = [
     intent: "commercial",
     title: "Fiberglass Catwalk Grating: FRP Walkway Panels",
     description:
-      "Fiberglass catwalk grating for maintenance walkways: molded 38 mm mesh and pultruded I-bar rows, catwalk loads and widths, supports, clips and edge protection.",
+      "Fiberglass catwalk grating for maintenance walkways: molded 38 mm mesh and pultruded I-bar rows, L/200 deflection and floor loads, clips and pipe cutouts.",
     supportingUrls: [
       "/products/grating",
       "/products/molded-frp-grating",
       "/products/frp-gratings",
       "/products/frp-access-platforms-stairs",
+      "/industries/water-wastewater",
+      "/industries/marine",
+    ],
+  },
+  {
+    targetUrl: "/products/pultrusion-carbon-fiber",
+    primaryQuery: "pultrusion carbon fiber",
+    intent: "commercial",
+    title: "Pultrusion Carbon Fiber: Plates, Tubes & Rods",
+    description:
+      "Explore carbon fiber pultrusion for plates, strips, tubes and rods. Compare tow classes, epoxy and vinyl ester matrices, peel-ply surfaces and custom specs.",
+    supportingUrls: [
+      "/products/product-lines",
+      "/products/pultruded-cfrp-strengthening-strips",
+      "/products/carbon-fiber-robotic-beams",
+      "/technology/pultrusion-process",
+      "/resources/blog/fiberglass-vs-carbon-fiber",
     ],
   },
   {

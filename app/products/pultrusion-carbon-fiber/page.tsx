@@ -4,6 +4,7 @@ import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
 import PageNav from "@/components/layout/PageNav";
 import PageSection from "@/components/layout/PageSection";
+import KeyFacts from "@/components/sections/KeyFacts";
 import ProductRfq from "@/components/products/ProductRfq";
 import CollectionSchema from "@/components/seo/CollectionSchema";
 import Button from "@/components/ui/Button";
@@ -16,8 +17,8 @@ import { buildPageMetadata } from "@/lib/seo";
 import { buildRfqHref } from "@/lib/rfq";
 
 const title = "Pultrusion Carbon Fiber: Plates, Tubes & Rods";
-const description = "Explore carbon fiber pultrusion for plates, strips, tubes and rods. Compare profiles, applications and custom specifications with F1 Composite.";
-const updated = "2026-10-31";
+const description = "Explore carbon fiber pultrusion for plates, strips, tubes and rods. Compare tow classes, epoxy and vinyl ester matrices, peel-ply surfaces and custom specs.";
+const updated = "2026-12-06";
 
 export const metadata: Metadata = buildPageMetadata({
   title, description, path: carbonPultrusionPath,
@@ -62,6 +63,15 @@ const tradeoffs = {
   ],
 };
 
+const laminateChoices = [
+  { parameter: "Standard-modulus PAN tow (12K / 24K / 48K)", role: "Baseline structural carbon (~230–240 GPa fiber modulus)", detail: "Balances axial stiffness, tensile capacity and cost across strengthening strips, spar caps, robot struts and round rods." },
+  { parameter: "Intermediate-modulus PAN tow (~290 GPa fiber)", role: "Ultra-low deflection booms, rollers and metrology frames", detail: "Raises lengthwise modulus where tip sag or natural frequency governs and section depth cannot grow." },
+  { parameter: "Carbon-glass hybrid laminate", role: "Cost-tuned stiffness or integrated electrical/galvanic skin", detail: "Places carbon tow at extreme bending fibers with E-glass plies in the web, core or outer veil; see wind-blade panels." },
+  { parameter: "Epoxy resin matrix", role: "Maximum ILSS, cyclic fatigue and elevated-Tg adhesive joints", detail: "Low cure shrinkage and matched sizing compatibility; standard choice for bonded CFRP strips, wind planks and precision tubes." },
+  { parameter: "Epoxy vinyl ester or 2K polyurethane", role: "Chemical splash, faster pull speed or higher transverse toughness", detail: "Vinyl ester handles acids and wet washdown; two-part polyurethane improves transverse split and bolt-bearing resistance." },
+  { parameter: "Co-pultruded peel-ply & glass barrier veil", role: "Bond-ready surface texture & galvanic isolation", detail: "Sacrificial peel-ply removes mold-release contamination before epoxy bonding; a 0.15 mm glass veil isolates aluminium or steel joints." },
+];
+
 const applications = [
   { title: "Wind-blade spar caps", photo: scenes.bladeFactory, text: "Stacks of pultruded carbon planks bonded in the mould carry the bending load of blades beyond 60 m.", href: "/products/wind-turbine-blade-panels" },
   { title: "Strengthening concrete and masonry", photo: scenes.strengthening, text: "Strips bonded to the tension face add capacity to slabs, beams and walls without depth or weight.", href: "/products/pultruded-cfrp-strengthening-strips" },
@@ -84,6 +94,14 @@ function Photo({ photo, sizes = "(max-width: 1024px) 94vw, 33vw", preload = fals
 const creditedPhotos: ScenePhoto[] = [scenes.roving, ...carbonProfileFormats.map(format => formPhotos[format.id].photo), scenes.brokenPole, scenes.carbonization, scenes.tows, ...applications.map(item => item.photo)].filter((photo, i, all) => all.findIndex(other => other.src === photo.src) === i);
 
 export default function CarbonFiberPultrusionPage() {
+  const keyFacts = [
+    { label: "What it is", value: "Continuous 0° PAN carbon tow pulled through a heated steel die at roughly 60–68% fiber volume into constant-section CFRP profiles." },
+    { label: "Three core forms", value: "Flat plates and coiled strips (10–200 mm wide), hollow tubes (Ø6–Ø150 mm), and solid round rods (Ø1–Ø40 mm), plus custom dies." },
+    { label: "Specific stiffness", value: "Roughly 3.4 × aluminium or steel per kilogram along the pull axis, with near-zero axial thermal expansion." },
+    { label: "Matrix & finish", value: "Epoxy, vinyl ester or polyurethane resin; optional sacrificial peel-ply bond faces and E-glass galvanic barrier plies." },
+    { label: "Supply basis", value: "Drawing-led production cut to length; laminate properties, tolerances, tooling and MOQ are confirmed in the project quotation." },
+  ];
+
   return (
     <>
       <CollectionSchema {...{ name: title, description, path: carbonPultrusionPath, dateModified: updated, links: carbonProfileFormats.map((format) => ({ label: format.name, href: format.href })) }} />
@@ -97,7 +115,27 @@ export default function CarbonFiberPultrusionPage() {
         actions={{ primary: { label: "Request a carbon profile quote", href: quoteHref }, secondary: { label: "Which form do I need?", href: "#profiles", variant: "secondary" }, stickyMobile: true }}
         figure={<Figure number={1} title="Where every carbon profile starts" note="Photo · see credits" bleed caption={scenes.roving.shows}><Photo photo={scenes.roving} sizes="(max-width: 1023px) 94vw, 44vw" preload /></Figure>}
       />
-      <PageNav items={[{ id: "profiles", label: "Which form" }, { id: "performance", label: "Why carbon" }, { id: "plates", label: "Plates" }, { id: "tubes", label: "Tubes" }, { id: "rods", label: "Rods" }, { id: "process", label: "Process" }, { id: "selection", label: "Fiber direction" }, { id: "applications", label: "Applications" }, { id: "faq", label: "FAQ" }, { id: "quote", label: "Quote" }]} />
+      <PageNav items={[
+        { id: "key-facts", label: "Key facts" },
+        { id: "profiles", label: "Which form" },
+        { id: "performance", label: "Why carbon" },
+        { id: "plates", label: "Plates" },
+        { id: "tubes", label: "Tubes" },
+        { id: "rods", label: "Rods" },
+        { id: "process", label: "Process" },
+        { id: "selection", label: "Fiber direction" },
+        { id: "laminate-architecture", label: "Tow & resin" },
+        { id: "applications", label: "Applications" },
+        { id: "faq", label: "FAQ" },
+        { id: "quote", label: "Quote" },
+      ]} />
+
+      <KeyFacts
+        title="Pultrusion carbon fiber: key facts"
+        tone="muted"
+        summary="Pultrusion carbon fiber combines continuous longitudinal carbon tow (60–68% fiber volume) with an epoxy, vinyl ester or polyurethane matrix cured inside a precision steel die. It delivers about 3.4 times the axial stiffness per kilogram of steel or aluminium for flat plates, hollow tubes, solid rods and custom constant-section profiles."
+        facts={keyFacts}
+      />
 
       <PageSection id="profiles" title="Three forms, one laminate: which one your load case needs" intro="All three are the same unidirectional carbon laminate; the section decides what it is good for. Start from the load, not the shape.">
         <div className="grid gap-[20px] md:grid-cols-3">
@@ -159,15 +197,69 @@ export default function CarbonFiberPultrusionPage() {
         <p className="mt-[24px] text-f16 leading-relaxed text-t2">Comparing carbon with glass fiber? Review <Link href="/pultruded-frp-profiles" className={linkStyle}>pultruded fiberglass profiles</Link> when cost or electrical insulation drives the design. Compare actual laminate data and the complete assembly against the same load case. The <Link href="/resources/blog/fiberglass-vs-carbon-fiber" className={linkStyle}>fiberglass vs carbon fiber comparison</Link> works one beam both ways.</p>
       </PageSection>
 
-      <PageSection id="applications" title="Where pultruded carbon is specified" tone="muted" intro="Six kinds of part, each on one of the three forms. The photographs show the element, not an F1 part; some of the carbon in them was made by other processes, and the pultruded form is the straight-member answer to the same brief.">
-        <div className="grid gap-[20px] md:grid-cols-2 lg:grid-cols-3">{applications.map(item => <Link key={item.title} href={item.href} className="group flex flex-col overflow-hidden rounded-card border border-border-default bg-white transition-colors hover:border-teal-border"><Photo photo={item.photo} /><div className="flex flex-1 flex-col p-[16px]"><h3 className="text-f16 font-bold text-teal-text">{item.title} <span aria-hidden>→</span></h3><p className="mt-[6px] text-f14 leading-relaxed text-t2">{item.text}</p></div></Link>)}</div>
+      <PageSection
+        id="laminate-architecture"
+        title="Carbon tow grades, resin matrices, and bonding surfaces"
+        tone="muted"
+        intro="Two drawings with identical outside dimensions can behave very differently if one specifies heavy standard-modulus tow in vinyl ester and the other calls for epoxy with peel-ply bonding faces. Lock these laminate variables before cutting a die."
+      >
+        <Figure
+          number={12}
+          title="Laminate stack, sacrificial peel-ply and resin matrix options"
+          note="Engineering schematic"
+          bleed
+          caption="Layer thicknesses are exaggerated for clarity. Off-axis fabrics, peel-ply strips and glass barrier veils are specified per drawing."
+        >
+          <div className="relative aspect-[8/5] bg-white">
+            <Image
+              src="/images/products/pultrusion-carbon-fiber/cfrp-laminate-matrix-architecture.webp"
+              alt="Cross-section schematic of a pultruded carbon fiber profile showing a 0-degree PAN carbon tow core, optional stitched fabric, sacrificial peel-ply bonding strip, E-glass galvanic isolation veil, and a comparison of epoxy, vinyl ester and polyurethane matrices"
+              fill
+              sizes="(max-width: 1024px) 94vw, 90vw"
+              className="object-contain"
+            />
+          </div>
+        </Figure>
+
+        <div className="mt-[24px] overflow-hidden rounded-card border border-border-default bg-white">
+          <div className="relative overflow-x-auto">
+            <table className="w-full min-w-[780px] border-collapse text-left text-f14">
+              <caption className="border-b border-border-default px-[20px] py-[16px] text-left font-semibold text-t1">
+                Specification variables in custom carbon fiber pultrusion
+              </caption>
+              <thead className="bg-bg2">
+                <tr>
+                  <th scope="col" className="px-[16px] py-[12px]">Laminate variable</th>
+                  <th scope="col" className="px-[16px] py-[12px]">Primary engineering role</th>
+                  <th scope="col" className="px-[16px] py-[12px]">What to note on the RFQ drawing</th>
+                </tr>
+              </thead>
+              <tbody>
+                {laminateChoices.map((row) => (
+                  <tr key={row.parameter} className="border-t border-border-default align-top">
+                    <th scope="row" className="px-[16px] py-[12px] font-semibold text-t1">{row.parameter}</th>
+                    <td className="px-[16px] py-[12px] leading-relaxed text-t2">{row.role}</td>
+                    <td className="px-[16px] py-[12px] leading-relaxed text-t2">{row.detail}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p className="mt-[18px] text-f14 leading-relaxed text-t2">
+          Review resin chemistry trade-offs in more detail on <Link href="/technology/pultrusion-resin-systems" className={linkStyle}>pultrusion resin systems</Link>, or check machined slot, bore and cut-length datum rules on <Link href="/technology/frp-profile-machining" className={linkStyle}>profile machining tolerances</Link>.
+        </p>
       </PageSection>
 
-      <PageSection id="faq" title="Carbon fiber pultrusion: common questions">
+      <PageSection id="applications" title="Where pultruded carbon is specified" tone="white" intro="Six kinds of part, each on one of the three forms. The photographs show the element, not an F1 part; some of the carbon in them was made by other processes, and the pultruded form is the straight-member answer to the same brief.">
+        <div className="grid gap-[20px] md:grid-cols-2 lg:grid-cols-3">{applications.map(item => <Link key={item.title} href={item.href} className="group flex flex-col overflow-hidden rounded-card border border-border-default bg-bg2 transition-colors hover:border-teal-border"><Photo photo={item.photo} /><div className="flex flex-1 flex-col p-[16px]"><h3 className="text-f16 font-bold text-teal-text">{item.title} <span aria-hidden>→</span></h3><p className="mt-[6px] text-f14 leading-relaxed text-t2">{item.text}</p></div></Link>)}</div>
+      </PageSection>
+
+      <PageSection id="faq" title="Carbon fiber pultrusion: common questions" tone="muted">
         <FAQList items={carbonPultrusionFaqs} />
-        <aside id="photo-credits" className="mt-[32px] rounded-card border border-border-default bg-bg2 p-[20px] text-f12 leading-relaxed text-t3">
+        <aside id="photo-credits" className="mt-[32px] rounded-card border border-border-default bg-white p-[20px] text-f12 leading-relaxed text-t3">
           <h3 className="text-f14 font-bold text-t1">Photo credits</h3>
-          <p className="mt-[4px]">Figures 2, 10 and 11 are F1 Composite&apos;s own drawings; Figure 9 is a FengDu production photograph. The other photographs are openly licensed works from Wikimedia Commons, cropped and re-encoded for this page; none shows an F1 part or project, and some of the carbon parts in them were made by processes other than pultrusion.</p>
+          <p className="mt-[4px]">Figures 2, 10, 11 and 12 are F1 Composite&apos;s own drawings; Figure 9 is a FengDu production photograph. The other photographs are openly licensed works from Wikimedia Commons, cropped and re-encoded for this page; none shows an F1 part or project, and some of the carbon parts in them were made by processes other than pultrusion.</p>
           <ul className="mt-[8px] columns-1 gap-[24px] md:columns-2">{creditedPhotos.map(photo => <li key={photo.src} className="break-inside-avoid"><a href={photo.credit.sourceHref} target="_blank" rel="noreferrer" className="underline underline-offset-2">{photo.credit.title}</a> by {photo.credit.author}, {photo.credit.licenseHref ? <a href={photo.credit.licenseHref} target="_blank" rel="noreferrer" className="underline underline-offset-2">{photo.credit.license}</a> : photo.credit.license}.</li>)}</ul>
         </aside>
       </PageSection>

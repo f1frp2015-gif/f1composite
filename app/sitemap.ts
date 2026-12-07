@@ -49,7 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // canonical pageDates value (applied at the end), and static routes carry
   // their last substantive content modification date (never deploy time).
   const entries: MetadataRoute.Sitemap = [
-    { url: `${BASE}/products/frp-grating-bunnings`, lastModified: "2026-10-25", changeFrequency: "monthly", priority: 0.75 },
+    { url: `${BASE}/products/frp-grating-bunnings`, lastModified: "2026-12-06", changeFrequency: "monthly", priority: 0.75 },
     { url: `${BASE}/products/fiberglass-structural-shapes/frp-rod/carbon-fiber-rod`, lastModified: carbonFiberRod.updated, changeFrequency: "monthly", priority: 0.75 },
     ...blogTopics.map((topic) => ({
       url: `${BASE}/resources/blog/topics/${topic.slug}`,
@@ -123,7 +123,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/products/pultruded-carbon-fiber-tubes`, lastModified: "2026-10-26", changeFrequency: "monthly", priority: 0.75 },
     { url: `${BASE}/products/pultruded-carbon-fiber-plates`, lastModified: "2026-10-25", changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/products/custom-pultruded-profiles`, lastModified: "2026-11-24", changeFrequency: "monthly", priority: 0.8 },
-    { url: `${BASE}/products/pultrusion-carbon-fiber`, lastModified: "2026-10-25", changeFrequency: "monthly", priority: 0.85 },
+    { url: `${BASE}/products/pultrusion-carbon-fiber`, lastModified: "2026-12-06", changeFrequency: "monthly", priority: 0.85 },
     { url: `${BASE}/products/fiberglass-dog-bone`, lastModified: "2026-10-03", changeFrequency: "monthly", priority: 0.78 },
     { url: `${BASE}/products/frp-pultrusion-manufacturer-factory-direct`, lastModified: "2026-10-26", changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE}/products/frp-solar-mounting-systems`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.85 },
@@ -136,7 +136,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/products/frp-deck-panels`, lastModified: "2026-08-30", changeFrequency: "monthly", priority: 0.82 },
     { url: `${BASE}/products/molded-frp-grating`, lastModified: "2026-09-20", changeFrequency: "monthly", priority: 0.82 },
     { url: `${BASE}/products/frp-grating-clips`, lastModified: "2026-11-24", changeFrequency: "monthly", priority: 0.8 },
-    { url: `${BASE}/products/fiberglass-catwalk-grating`, lastModified: "2026-11-25", changeFrequency: "monthly", priority: 0.75 },
+    { url: `${BASE}/products/fiberglass-catwalk-grating`, lastModified: "2026-12-06", changeFrequency: "monthly", priority: 0.75 },
     { url: `${BASE}/products/ada-frp-grating`, lastModified: "2026-11-24", changeFrequency: "monthly", priority: 0.75 },
     { url: `${BASE}/products/frp-access-platforms-stairs`, lastModified: "2026-11-24", changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/products/rtrc-fiberglass-conduit`, lastModified: "2026-11-24", changeFrequency: "monthly", priority: 0.75 },

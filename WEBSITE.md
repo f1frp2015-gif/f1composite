@@ -185,7 +185,10 @@ f1composite.com
 | `/products/frp-grating-clips` | "fiberglass grating clips" | "grating clips" / "saddle clips for grating" / "how many grating clips" | 卡扣专页+每块板卡扣数量估算器（2026-11-24）；紧固件页只链过来，不再抢卡扣词 |
 | `/products/ada-frp-grating` | "ADA fiberglass grating" | "heel proof grating" / "ada grating requirements" | 小开孔格栅专页（2026-11-24）：ADA §302.3 ½ in 规则+目录里最小开孔行；不声称合规，开孔按块核实 |
 | `/products/frp-access-platforms-stairs` | "FRP access platforms and stairs" | "FRP crossover" / "fiberglass stair tower" / "FRP work platform" | 成套通道结构系统页（2026-11-24），用目录构件组装；不抢 `/applications/frp-chemical-plant-platforms`（行业场景词） |
-| `/products/fiberglass-catwalk-grating` | "fiberglass catwalk grating" | "FRP catwalk grating" / "catwalk grating load" | 检修走道格栅专页（2026-11-25，A071）：荷载/宽度规则+目录里 38 mm 模压与 I 型拉挤行；不印荷载表，随报价给 |
+| `/products/fiberglass-catwalk-grating` | "fiberglass catwalk grating" | "FRP catwalk grating" / "catwalk grating load" | 检修走道格栅专页（2026-11-25，A071；2026-12-06 补强 L/200 挠度舒适度、环境选型矩阵与孔洞包边图）：荷载/宽度规则+目录里 38 mm 模压与 I 型拉挤行；不印荷载表，随报价给 |
+| `/products/frp-grating-bunnings` | "frp grating bunnings" | "fibreglass grating bunnings" / "FRP grating Australia" | 澳洲采购对比指南（2026-12-06 补强）：对比零售再生塑料地垫与跨空结构玻璃钢格栅（1220×2440/3660 mm）及 AS 1657 / AS 4586 工程核验 |
+| `/products/pultrusion-carbon-fiber` | "pultrusion carbon fiber" | "carbon fiber pultrusion" / "pultruded CFRP profiles" | 碳纤维拉挤总览（2026-12-06 补强原丝模量、环氧/乙烯基酯/聚氨酯基体、撕离布粘接面与玻纤绝缘毡结构图）：分流到板、管、棒专页 |
+| `/resources/blog/large-diameter-fiberglass-pipe` | "large diameter fiberglass pipe" | "large diameter FRP pipe" / "filament wound fiberglass pipe" / "GRP pipe stiffness SN5000" | 工程指南（2026-12-06）：DN300–DN4000 缠绕与离心浇铸工艺、AWWA C950/M45 与 ASTM D3262/D3517/D3754 标准、SN 与 PS 环刚度换算及接口形式；如实说明 F1 只做拉挤不做大口径缠绕管，导流至拉挤圆管、RTRC 穿线管与管廊平台格栅 |
 | `/resources/blog/composite-utility-pole-cost` | "composite utility pole cost" | "fiberglass utility pole price" | 知识文章（A071）：只引公开来源，F1 不供电杆、不报价 |
 | `/resources/blog/composite-retaining-wall` | "composite retaining wall" | "FRP sheet pile retaining wall" | 知识文章（A071）：板桩墙与枕木墙两类；商业词仍归 `/products/frp-sheet-piling` |
 | `/resources/blog/8-ft-fiberglass-tree-stakes` | "8 ft fiberglass tree stakes" | "8 foot fiberglass stakes" | 长尾指南（A071）；商业词 "fiberglass tree stakes" 仍归 `/products/fiberglass-stakes` |
