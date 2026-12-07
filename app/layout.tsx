@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import localFont from "next/font/local";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import Navbar from "@/components/layout/Navbar";
 import SearchPalette from "@/components/search/SearchPalette";
 import Footer from "@/components/layout/Footer";
@@ -128,9 +127,6 @@ export default function RootLayout({
         <SearchPalette />
         <main id="main" className="pt-[72px]">{children}</main>
         <Footer />
-        {/* Field RUM for Core Web Vitals (LCP/INP/CLS) — privacy-safe, no cookies.
-            Requires Speed Insights enabled in the Vercel project dashboard. */}
-        <SpeedInsights />
         {/* First-party, cookie-free pageview collection for Vercel Web Analytics. */}
         <Analytics />
         {/* GA4 + Google Ads use the unified gtag() initialization above; the

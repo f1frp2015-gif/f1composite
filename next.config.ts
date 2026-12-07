@@ -8,7 +8,6 @@ import type { NextConfig } from "next";
 //     guide). Without them the Ads conversion after an RFQ is blocked. Regional
 //     www.google.<TLD> hosts cover remarketing pings from the main export markets.
 //   - analytics.ahrefs.com         Ahrefs Web Analytics loader + beacon
-//   - vitals.vercel-insights.com   Vercel Speed Insights beacon
 // script-src/style-src keep 'unsafe-inline' because Next injects inline bootstrap
 // scripts and the GA component an inline gtag-config block; removing it requires a
 // per-request nonce via middleware (future hardening). Even so, object-src 'none',
@@ -27,7 +26,7 @@ const CONTENT_SECURITY_POLICY = [
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://ad.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.google.com ${GOOGLE_REGIONAL_HOSTS}`,
   "font-src 'self'",
-  `connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://ad.doubleclick.net https://www.googleadservices.com https://*.google.com https://pagead2.googlesyndication.com ${GOOGLE_REGIONAL_HOSTS} https://analytics.ahrefs.com https://vitals.vercel-insights.com`,
+  `connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://ad.doubleclick.net https://www.googleadservices.com https://*.google.com https://pagead2.googlesyndication.com ${GOOGLE_REGIONAL_HOSTS} https://analytics.ahrefs.com`,
   "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://td.doubleclick.net https://bid.g.doubleclick.net https://www.googletagmanager.com",
   "manifest-src 'self'",
   // Keep local HTTP previews usable while preserving automatic upgrades on the
