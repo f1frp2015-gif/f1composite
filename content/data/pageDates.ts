@@ -22,8 +22,10 @@ export const pageDates = {
   "/tools/frp-unit-converter": "2026-11-06",
   "/tools/gfrp-rebar-calculator": "2026-10-25",
   "/tools/handrail-load-calculator": "2026-09-28",
+  "/tools/nafs-performance-grade-calculator": "2026-12-07",
   "/tools/profile-finder": "2026-10-11",
   "/tools/thermal-expansion-calculator": "2026-09-26",
+  "/technology/frp-u-value-calculator": "2026-12-07",
 
   "/regions": "2026-10-26",
   "/regions/frp-cable-tray-uae-oil-gas": "2026-10-11",

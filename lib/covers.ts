@@ -118,6 +118,7 @@ export const toolCovers = {
   "/tools/frp-life-cycle-cost-calculator": tool("life-cycle-cost.webp", "Life-cycle cost calculator with study period, discount rate and steel corrosivity inputs"),
   "/tools/frp-unit-converter": tool("unit-converter.webp", "Unit converter with quantity chips for stress, modulus, loads and thermal values"),
   "/technology/frp-u-value-calculator": tool("u-value-calculator.webp", "Whole-window U-value calculator with frame, glass and spacer inputs and the result"),
+  "/tools/nafs-performance-grade-calculator": tool("nafs-performance-grade.webp", "NAFS performance grade calculator with a Canadian location, building height and terrain inputs"),
   "/ask": tool("engineering-assistant.webp", "Engineering assistant chat panel with starter questions"),
   "/ai/sourcing": tool("sourcing-assistant.webp", "Sourcing assistant project description and starting points"),
   "/ai/passive-house": tool("passive-house-selector.webp", "Passive House window selector with climate classes and window types"),

@@ -57,10 +57,11 @@ const groups: { id: string; title: string; intro: string; tools: { href: ToolHre
   {
     id: "windows-and-sourcing",
     title: "Units, windows and sourcing",
-    intro: "Metric and US units, window U-values and series, and a quote request built from your project.",
+    intro: "Metric and US units, window U-values and Canadian performance grades, window series, and a quote request built from your project.",
     tools: [
       { href: "/tools/frp-unit-converter", kind: "Converter", title: "Unit converter", text: "MPa and ksi, GPa and Msi, kN/m and plf, kg/m and lb/ft, U- and R-values, and inch profile sizes to catalog sizes." },
-      { href: "/technology/frp-u-value-calculator", kind: "Calculator", title: "Window U-value calculator", text: "Whole-window U-value to EN ISO 10077-1, compared with targets in Europe, the UK, the US, Canada and New Zealand." },
+      { href: "/technology/frp-u-value-calculator", kind: "Calculator", title: "Window U-value calculator", text: "Whole-window Uw to EN ISO 10077-1, or the US and Canadian U-factor, SHGC and Energy Rating by the NFRC 100 / CSA A440.2 method, checked against IECC, ENERGY STAR, NBC and NECB limits." },
+      { href: "/tools/nafs-performance-grade-calculator", kind: "Selector", title: "NAFS performance grade for Canada", text: "Performance grade, design pressure, water test pressure and air leakage class for a Canadian location under NAFS and CSA A440S1, from NBC climatic data." },
       { href: "/ai/passive-house", kind: "Selector", title: "Passive House window selector", text: "Match climate, target U-value and opening type to PHI-certified FRP window series." },
       { href: "/ai/sourcing", kind: "Assistant", title: "Sourcing assistant", text: "Match profiles, resins and standards to a project and send the result as a quote request." },
     ],
