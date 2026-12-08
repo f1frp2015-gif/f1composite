@@ -5,6 +5,7 @@ import { track, ResultLeadCapture } from "@/components/calculators/leadCapture";
 import { buildToolStateHref, readToolStateParams } from "@/lib/toolStateUrl";
 import { calcWindowUw } from "@/lib/windowUValue";
 import { buildRfqHref } from "@/lib/rfq";
+import NaCalculator from "./NaCalculator";
 
 import {
   PHI_FRAME_ID,
@@ -302,7 +303,7 @@ function getRating(Uw: number) {
    Component
    ══════════════════════════════════════════════════════ */
 
-export default function UValueCalculator() {
+export function IsoCalculator({ onNorthAmerica }: { onNorthAmerica?: () => void } = {}) {
   const [frame, setFrame] = useState("frp-70");
   const [glass, setGlass] = useState("tg-ar");
   const [spacer, setSpacer] = useState("warm-basic");
@@ -381,7 +382,7 @@ export default function UValueCalculator() {
 
   function copyShareLink() {
     const sp = new URLSearchParams({
-      frame, glass, spacer, type: winType, w: String(width), h: String(height),
+      m: "iso", frame, glass, spacer, type: winType, w: String(width), h: String(height),
     });
     const url = `${window.location.origin}${buildToolStateHref(
       "/technology/frp-u-value-calculator",
@@ -745,6 +746,15 @@ export default function UValueCalculator() {
                   rating instead of the U-value for replacements; Chinese acceptance requires the applicable
                   project limit and GB/T 8484 test evidence.
                 </p>
+                {onNorthAmerica && (
+                  <button
+                    type="button"
+                    onClick={onNorthAmerica}
+                    className="mt-[8px] text-left text-f12 font-semibold text-teal-text underline underline-offset-2 hover:text-t1"
+                  >
+                    Project in the US or Canada? Switch to the NFRC 100 / CSA A440.2 method for U-factor, SHGC and ER →
+                  </button>
+                )}
               </div>
             </div>
           )}
@@ -764,6 +774,64 @@ export default function UValueCalculator() {
             height={height}
           />
         )}
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════════════════
+   Method switch: EN ISO 10077-1 stays the default view; the North American
+   method (NFRC 100 / NFRC 200 / CSA A440.2) opens from its tab or from links
+   carrying #m=na.
+   ══════════════════════════════════════════════════════ */
+
+export type UValueMethod = "na" | "iso";
+
+const METHODS: { id: UValueMethod; label: string; note: string }[] = [
+  { id: "iso", label: "Europe & international", note: "EN ISO 10077-1 · Uw" },
+  { id: "na", label: "United States & Canada", note: "NFRC 100/200 · CSA A440.2 · U-factor, SHGC, ER" },
+];
+
+export default function UValueCalculator({ initialMethod = "iso" }: { initialMethod?: UValueMethod }) {
+  const [method, setMethod] = useState<UValueMethod>(initialMethod);
+
+  useEffect(() => {
+    /* One-time URL hydration: m=na opens the North American method; any other
+       link, including older ones without m=, opens EN ISO 10077-1. */
+    /* eslint-disable react-hooks/set-state-in-effect */
+    const sp = readToolStateParams(window.location);
+    const m = sp.get("m");
+    if (m === "na" || m === "iso") setMethod(m);
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, []);
+
+  return (
+    <div>
+      <div className="mb-[20px] flex flex-wrap gap-[8px]" role="tablist" aria-label="Calculation method">
+        {METHODS.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            role="tab"
+            aria-selected={method === item.id}
+            onClick={() => { setMethod(item.id); track("uvalue_method", { method: item.id }); }}
+            className={`rounded-control px-[16px] py-[8px] text-left transition-colors ${method === item.id ? "bg-teal-text text-white" : "bg-bg2 text-t2 hover:bg-teal-bg"}`}
+          >
+            <span className="block text-f14 font-semibold">{item.label}</span>
+            <span className={`block text-f12 ${method === item.id ? "text-white" : "text-t3"}`}>{item.note}</span>
+          </button>
+        ))}
+      </div>
+      {method === "na" ? (
+        <NaCalculator />
+      ) : (
+        <IsoCalculator
+          onNorthAmerica={() => {
+            setMethod("na");
+            track("uvalue_method", { method: "na", from: "iso-link" });
+            document.getElementById("tool")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }}
+        />
+      )}
     </div>
   );
 }

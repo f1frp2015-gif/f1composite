@@ -277,6 +277,7 @@ test("10 unit conversion pages, SpeakableSpecification and free tool offers are 
     "app/tools/frp-life-cycle-cost-calculator/page.tsx",
     "app/tools/frp-cut-list-optimizer/page.tsx",
     "app/tools/frp-column-calculator/page.tsx",
+    "app/tools/nafs-performance-grade-calculator/page.tsx",
     "app/frp-profile-calculator/page.tsx",
     "app/frp-density-calculator/page.tsx",
     "app/technology/frp-u-value-calculator/page.tsx",

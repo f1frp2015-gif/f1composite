@@ -1093,8 +1093,8 @@
   },
   {
     "path": "/technology/frp-u-value-calculator",
-    "title": "Free Window U-Value Calculator — EN ISO 10077-1",
-    "description": "Free EN ISO 10077-1 U-value calculator. Compare FRP, aluminum, PVC and timber against numeric targets, or load a locked PHI certificate reference.",
+    "title": "Free Window U-Value Calculator — EN ISO 10077-1 & NFRC",
+    "description": "Free window U-value calculator: EN ISO 10077-1 Uw, or US and Canadian U-factor, SHGC and ER by NFRC 100 / CSA A440.2. Compare FRP, aluminum, PVC and timber.",
     "aliases": [
       "Window U-value calculator"
     ]
@@ -1277,6 +1277,15 @@
     "description": "Check FRP handrail posts and rails against OSHA 1910.29, IBC 2024, EN ISO 14122-3, BS 6180, NBC 2020 and AS 1657 guard loads, with base reactions for anchors.",
     "aliases": [
       "FRP handrail and guardrail load check"
+    ]
+  },
+  {
+    "path": "/tools/nafs-performance-grade-calculator",
+    "title": "NAFS Performance Grade Calculator for Canada",
+    "description": "NAFS performance grade, design pressure, water test pressure and air leakage level for windows and doors at 680 Canadian locations, per CSA A440S1 and the NBC.",
+    "aliases": [
+      "NAFS performance grade calculator for Canada",
+      "NAFS Performance Grade Calculator for Canada | CSA A440S1"
     ]
   },
   {

@@ -21,6 +21,8 @@ const SOURCE_LABELS: Record<string, string> = {
   "price-estimator": "Profile price estimator",
   "price-estimator-email": "Profile price estimator (sent directly)",
   "u-value-calculator": "Window U-value calculator",
+  "nafs-calculator": "NAFS performance grade calculator",
+  "tool-nafs": "NAFS performance grade calculator",
   "passive-house-selector": "Passive House window selector",
   "access-geometry-checker": "Access geometry checker",
   "column-calculator": "FRP column calculator",
