@@ -144,6 +144,9 @@ const IMAGE_ASSET_REDIRECTS = [
   ["/images/products/fiberglass-sheets/pultruded-fiberglass-sheet-black-surface.webp", "/images/f1-photos/pultruded-fiberglass-sheet-black-surface.webp"],
   ["/images/products/fiberglass-sheets/pultruded-frp-sheet-formed-edge-sample.webp", "/images/f1-photos/pultruded-frp-sheet-formed-edge-sample.webp"],
   ["/images/products/facade-sunshade/pultruded-frp-sunshade-plate-multilayer-fabric-e40.webp", "/images/f1-photos/pultruded-frp-sunshade-plate-multilayer-fabric-e40.webp"],
+  ["/images/products/thick-pultruded-fiberglass-plate/thick-pultruded-fiberglass-plate-surface.webp", "/images/f1-photos/thick-pultruded-fiberglass-plate-surface.webp"],
+  ["/images/products/thick-pultruded-fiberglass-plate/thick-pultruded-fiberglass-plate-test-coupons.webp", "/images/f1-photos/thick-pultruded-fiberglass-plate-test-coupons.webp"],
+  ["/images/products/thick-pultruded-fiberglass-plate/thick-pultruded-fiberglass-plate-machined-hole-slot.webp", "/images/f1-photos/thick-pultruded-fiberglass-plate-machined-hole-slot.webp"],
 ] as const;
 
 // Additional legacy paths whose apex-host requests must also resolve in a

@@ -41,6 +41,9 @@ export const ownedPhotos: OwnedPhoto[] = [
   { file: "pultruded-fiberglass-sheet-black-surface.webp", from: "/images/products/fiberglass-sheets/pultruded-fiberglass-sheet-black-surface.webp", label: "Production photo", description: "Pultruded fiberglass sheet surface during production" },
   { file: "pultruded-frp-sheet-formed-edge-sample.webp", from: "/images/products/fiberglass-sheets/pultruded-frp-sheet-formed-edge-sample.webp", label: "Production photo", description: "Thin-wall pultruded FRP sample with formed returns" },
   { file: "pultruded-frp-sunshade-plate-multilayer-fabric-e40.webp", from: "/images/products/facade-sunshade/pultruded-frp-sunshade-plate-multilayer-fabric-e40.webp", label: "Production photo", description: "Multi-layer fabric-reinforced E40 plate on the pultrusion line" },
+  { file: "thick-pultruded-fiberglass-plate-surface.webp", from: "/images/products/thick-pultruded-fiberglass-plate/thick-pultruded-fiberglass-plate-surface.webp", label: "Production photo", description: "Pultruded 12.7 mm fiberglass plate surface, 500 mm wide trial panel" },
+  { file: "thick-pultruded-fiberglass-plate-test-coupons.webp", from: "/images/products/thick-pultruded-fiberglass-plate/thick-pultruded-fiberglass-plate-test-coupons.webp", label: "Production photo", description: "Longitudinal and transverse test coupons cut from a pultruded 12.7 mm fiberglass plate" },
+  { file: "thick-pultruded-fiberglass-plate-machined-hole-slot.webp", from: "/images/products/thick-pultruded-fiberglass-plate/thick-pultruded-fiberglass-plate-machined-hole-slot.webp", label: "Production photo", description: "Machined round hole and slot in a pultruded 12.7 mm fiberglass plate" },
 ];
 
 export const ownedPhotoPath = (photo: OwnedPhoto) => `${OWNED_PHOTO_DIR}/${photo.file}`;

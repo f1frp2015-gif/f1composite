@@ -243,6 +243,7 @@ export default function FiberglassSheetsPage() {
           {
             title: "Related flat & structural stock",
             links: [
+              { href: "/products/thick-pultruded-fiberglass-plate", label: "Thick solid fiberglass plate (12.7 mm, long lengths, test reports)" },
               { href: "/products/fiberglass-plates", label: "Fiberglass plate profiles (hollow & multi-cell)" },
               { href: "/products/wind-turbine-blade-panels", label: "Wind turbine blade panels (GFRP, CFRP & hybrid)" },
               { href: "/products/fiberglass-structural-shapes/frp-flat-bar", label: "Fiberglass flat bars (catalog sizes)" },
