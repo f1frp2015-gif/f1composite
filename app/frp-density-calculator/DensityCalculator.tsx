@@ -11,6 +11,10 @@ import {
   exampleRovings,
 } from "@/lib/frpLayup";
 import RecipeFields from "./RecipeFields";
+import FormulationPreset from "./FormulationPreset";
+import SizeLibrary from "./SizeLibrary";
+import { presetDensity, presetRows } from "@/lib/frpFormulation";
+import { toCalculatorValues } from "@/lib/sizeLibrary";
 import {
   calculateMixture,
   exampleRecipe,
@@ -106,6 +110,7 @@ export default function DensityCalculator() {
   const [rovings, setRovings] = useState(exampleRovings);
   const [matrix, setMatrix] = useState("1.2");
   const [layupVoids, setLayupVoids] = useState("0");
+  const [loadedSize, setLoadedSize] = useState("");
   const geometry = calculateDensity({
     h: Number(values.h),
     b: Number(values.b),
@@ -200,7 +205,10 @@ export default function DensityCalculator() {
         min={key === "quantity" ? "1" : "0"}
         step={key === "quantity" ? "1" : "any"}
         value={values[key]}
-        onChange={(e) => setValues({ ...values, [key]: e.target.value })}
+        onChange={(e) => {
+          setValues({ ...values, [key]: e.target.value });
+          setLoadedSize("");
+        }}
         className={control}
       />
     </label>
@@ -272,12 +280,35 @@ export default function DensityCalculator() {
                 onVoids={setVoids}
               />
             )}
+            {mode === "recipe" && (
+              <FormulationPreset
+                target="recipe"
+                onApply={(fiber, percent, resin) => {
+                  setRows(presetRows(fiber, percent, resin));
+                  setBasis("weight");
+                }}
+              />
+            )}
+            {mode === "weight" && (
+              <FormulationPreset
+                target="weight"
+                onApply={(fiber, percent, resin) =>
+                  setValues({
+                    ...values,
+                    density: String(Number(((presetDensity(fiber, percent, resin) * 1000) / densityFactors[unit]).toPrecision(6))),
+                  })
+                }
+              />
+            )}
             <label className="mt-[24px] block" htmlFor="density-shape">
               <span className={stepText}>2. Profile cross-section</span>
               <select
                 id="density-shape"
                 value={shape}
-                onChange={(e) => setShape(e.target.value as DensityShape)}
+                onChange={(e) => {
+                  setShape(e.target.value as DensityShape);
+                  setLoadedSize("");
+                }}
                 className={control}
               >
                 {Object.entries(shapes).map(([value, name]) => (
@@ -287,6 +318,11 @@ export default function DensityCalculator() {
                 ))}
               </select>
             </label>
+            {loadedSize && (
+              <p className="mt-[8px] text-f14 font-semibold text-teal-text" aria-live="polite">
+                Standard size loaded: {loadedSize}. Edit any value below to change it.
+              </p>
+            )}
             <div className="mt-[20px] grid gap-[16px] sm:grid-cols-2">
               {dimensions.map(field)}
             </div>
@@ -575,6 +611,20 @@ export default function DensityCalculator() {
             </div>
           </div>
         </div>
+      <SizeLibrary
+        densityKg={result.error ? 1900 : result.densityKg!}
+        densityBasis={
+          mode === "layup" ? "layup-derived density" : mode === "recipe" ? "formulation density" : mode === "density" ? "density from a measured sample" : "entered density"
+        }
+        length={values.length}
+        quantity={values.quantity}
+        onUse={(record) => {
+          setShape(record.shape);
+          setValues({ ...values, ...toCalculatorValues(record) });
+          setLoadedSize(`${record.label}${record.system === "inch" ? " (entered in mm)" : ""}`);
+          document.getElementById("density-shape")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        }}
+      />
       <div data-page-bottom-bar className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-[12px] border-t border-border-default bg-white px-[16px] py-[12px] shadow-card lg:hidden">
         <div className="text-f14 text-t1" aria-live="polite">
           {result.error ? (
