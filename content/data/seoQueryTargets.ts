@@ -314,9 +314,6 @@ export const seoQueryTargets = [
     supportingUrls: [
       "/products/fiberglass-sheets",
       "/products/fiberglass-plates",
-      "/products/frp-facade-panels",
-      "/technology/pultrusion-resin-systems",
-      "/technology/frp-profile-machining",
     ],
   },
   {

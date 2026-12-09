@@ -277,6 +277,7 @@ export default function FiberglassPlatesPage() {
             links: [
               { href: "/products/frp-sound-barrier-wall", label: "FRP sound barrier wall panels" },
               { href: "/products/fiberglass-sheets", label: "Fiberglass sheets, solid flat stock" },
+              { href: "/products/thick-pultruded-fiberglass-plate", label: "Thick solid fiberglass plate, 12.7 mm" },
               { href: "/products/wind-turbine-blade-panels", label: "Wind turbine blade panels" },
               { href: "/products/frp-deck-panels", label: "Structural FRP deck panels" },
               { href: "/products/fiberglass-structural-shapes/frp-flat-bar", label: "Fiberglass flat bars" },
