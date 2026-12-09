@@ -41,6 +41,8 @@ function parseContext(raw: string | null): unknown {
   }
 }
 
+const CONTACT_FORM_TYPES = new Set(["rfq", "technical", "partnership", "general"]);
+
 export async function POST(request: NextRequest) {
   // Throttle: a human submits the contact form a handful of times at most.
   // Caps form-spam, lead-email bombing, and junk DB rows from one source.
@@ -133,6 +135,13 @@ export async function POST(request: NextRequest) {
   const missing: string[] = [];
   if (!name?.trim()) missing.push("Name");
   if (!email?.trim()) missing.push("Email");
+  // The contact form (RFQ, technical, partnership, general) needs company and country so the
+  // buyer can be filed and researched before the reply. Content-download and calculator lead
+  // capture post their own inquiry types through this endpoint and are not held to it.
+  if (CONTACT_FORM_TYPES.has(inquiryType)) {
+    if (!company?.trim()) missing.push("Company");
+    if (!country?.trim()) missing.push("Country");
+  }
 
   if (missing.length > 0) {
     return NextResponse.json(

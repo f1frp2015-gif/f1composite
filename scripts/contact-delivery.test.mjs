@@ -29,7 +29,7 @@ function mockRoute({ db = null, mail = null, dbThrows = false, mailThrows = fals
 }
 function request(attachment = false, extra = {}) {
   const form = new FormData();
-  for (const [key, value] of Object.entries({ name: "QA", email: "test@example.invalid", country: "Test", inquiry_type: "rfq", message: "Drawing review", source: "evidence-library", context: JSON.stringify({ product: "I-beam", specification: "152×76×6.4", evidenceId: "structural-design" }) })) form.set(key, value);
+  for (const [key, value] of Object.entries({ name: "QA", email: "test@example.invalid", company: "QA Co", country: "Test", inquiry_type: "rfq", message: "Drawing review", source: "evidence-library", context: JSON.stringify({ product: "I-beam", specification: "152×76×6.4", evidenceId: "structural-design" }) })) form.set(key, value);
   for (const [key, value] of Object.entries(extra)) form.set(key, value);
   if (attachment) form.set("attachment", new File(["test"], "drawing.pdf", { type: "application/pdf" }));
   return new Request("http://local.test/api/contact", { method: "POST", body: form });
@@ -175,6 +175,8 @@ for (const mode of [null, "profiles", "finished"]) {
     const form = new FormData();
     form.set("name", "First-time buyer");
     form.set("email", "buyer@example.invalid");
+    form.set("company", "Buyer Co");
+    form.set("country", "Test");
     if (mode) {
       form.set("window_inquiry", JSON.stringify({ mode, series: "90-sliding", stage: "sample" }));
       form.set("source", "window-series");
@@ -183,7 +185,7 @@ for (const mode of [null, "profiles", "finished"]) {
     const response = await route.POST(new Request("http://local.test/api/contact", { method: "POST", body: form }));
     assert.equal(response.status, 200);
     assert.equal((await response.json()).accepted, true);
-    assert.equal(route.state.stored.country, null);
+    assert.equal(route.state.stored.country, "Test");
     assert.equal(route.state.stored.inquiryType, "rfq");
     if (mode) {
       assert.equal(route.state.stored.context.windowInquiry.mode, mode);
@@ -196,8 +198,31 @@ for (const mode of [null, "profiles", "finished"]) {
   });
 }
 
+test("contact form submissions need company and country; other lead types are not held to it", async () => {
+  for (const missing of ["company", "country"]) {
+    const route = mockRoute({ db: 42, mail: "mock-mail" });
+    const form = new FormData();
+    for (const [key, value] of Object.entries({ name: "Buyer", email: "buyer@example.invalid", company: "Buyer Co", country: "Test", inquiry_type: "rfq" })) if (key !== missing) form.set(key, value);
+    const response = await route.POST(new Request("http://local.test/api/contact", { method: "POST", body: form }));
+    assert.equal(response.status, 400);
+    assert.match((await response.json()).message, new RegExp(missing, "i"));
+    assert.equal(route.state.stored, null);
+    assert.equal(route.state.mailed, null);
+  }
+  for (const blank of ["", "   "]) {
+    const route = mockRoute({ db: 42, mail: "mock-mail" });
+    const form = new FormData();
+    for (const [key, value] of Object.entries({ name: "Buyer", email: "buyer@example.invalid", company: blank, country: blank })) form.set(key, value);
+    assert.equal((await route.POST(new Request("http://local.test/api/contact", { method: "POST", body: form }))).status, 400);
+  }
+  const lead = mockRoute({ db: 42, mail: "mock-mail" });
+  const form = new FormData();
+  for (const [key, value] of Object.entries({ name: "Reader", email: "reader@example.invalid", inquiry_type: "Content download — guide", country: "(via content download)" })) form.set(key, value);
+  assert.equal((await lead.POST(new Request("http://local.test/api/contact", { method: "POST", body: form }))).status, 200);
+});
+
 test("minimal inquiry still rejects missing name and invalid email without delivering", async () => {
-  for (const fields of [{ email: "buyer@example.invalid" }, { name: "Buyer", email: "invalid" }, { name: "Buyer" }]) {
+  for (const fields of [{ email: "buyer@example.invalid", company: "Co", country: "Test" }, { name: "Buyer", email: "invalid", company: "Co", country: "Test" }, { name: "Buyer", company: "Co", country: "Test" }]) {
     const route = mockRoute({ db: 42, mail: "mock-mail" });
     const form = new FormData();
     for (const [key, value] of Object.entries(fields)) form.set(key, value);
