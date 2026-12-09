@@ -91,7 +91,7 @@ const formulas = [
 const steps = [
   {
     title: "Describe the section",
-    text: "Select the profile shape and enter the outside dimensions and wall thickness in millimeters, or the net area from CAD for a complex section.",
+    text: "Select the profile shape and enter the outside dimensions and wall thickness in millimeters, or the net area from CAD for a complex section. Or pick a metric or inch standard size from the size library below the calculator: filter by category, weight and size, load a size into the calculator, or tick several and send them as one quote request.",
   },
   {
     title: "Enter the material",
@@ -138,6 +138,7 @@ export default function DensityPage() {
       <PageNav
         items={[
           { id: "tool", label: "Calculator" },
+          { id: "size-library", label: "Size library" },
           { id: "method", label: "Method" },
           { id: "layup", label: "From the layup" },
           { id: "formulation", label: "From the formulation" },
