@@ -204,20 +204,22 @@ function ContactFormContent({ fragment }: { fragment: string }) {
         </div>
       )}
 
-      <p className="text-f14 leading-relaxed text-t2">Only your name and email are required. No drawings or complete specifications needed to get started.</p>
+      <p className="text-f14 leading-relaxed text-t2">Name, email, company and country are required, so we can set up your file and research your market before we reply. No drawings or complete specifications needed to get started.</p>
       <div className="grid gap-4 sm:grid-cols-2">
         <div><label htmlFor="name" className="mb-2 block text-f14 font-semibold text-t1">Name <span className="text-fail">*</span></label><input id="name" name="name" type="text" autoComplete="name" required maxLength={200} placeholder="Your name" className={inputCls} /></div>
         <div><label htmlFor="email" className="mb-2 block text-f14 font-semibold text-t1">Email <span className="text-fail">*</span></label><input id="email" name="email" type="email" autoComplete="email" required maxLength={254} placeholder="you@example.com" className={inputCls} /></div>
       </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div><label htmlFor="company" className="mb-2 block text-f14 font-semibold text-t1">Company <span className="text-fail">*</span></label><input id="company" name="company" type="text" autoComplete="organization" required maxLength={200} defaultValue={prefillCompany} placeholder="Your company" className={inputCls} /></div>
+        <div><label htmlFor="country" className="mb-2 block text-f14 font-semibold text-t1">Country <span className="text-fail">*</span></label><select id="country" name="country" autoComplete="country-name" required defaultValue={prefillCountry} className={inputCls}><option value="" disabled>Select your country</option>{countries.map(country => <option key={country} value={country}>{country}</option>)}</select></div>
+      </div>
       <div><label htmlFor="message" className="mb-2 block text-f14 font-semibold text-t1">What do you need? <span className="font-normal text-t3">(optional)</span></label><textarea ref={messageRef} id="message" name="message" rows={3} maxLength={16000} defaultValue={prefillMessage} placeholder="A short note is enough. We can work out the details together." className={inputCls} /></div>
       <details className="rounded-card border border-border-default px-4">
-        <summary className="cursor-pointer py-3 text-f14 font-semibold text-t1">Add company, delivery details or a file (optional)</summary>
+        <summary className="cursor-pointer py-3 text-f14 font-semibold text-t1">Add phone or a drawing file (optional)</summary>
         <div className="space-y-4 pb-4">
           <div className="grid gap-4 sm:grid-cols-2">
-            <div><label htmlFor="company" className="mb-2 block text-f14 font-semibold">Company</label><input id="company" name="company" autoComplete="organization" defaultValue={prefillCompany} maxLength={200} className={inputCls} /></div>
             <div><label htmlFor="phone" className="mb-2 block text-f14 font-semibold">Phone / WhatsApp</label><input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={100} className={inputCls} /></div>
           </div>
-          <div><label htmlFor="country" className="mb-2 block text-f14 font-semibold">Country</label><select id="country" name="country" autoComplete="country-name" defaultValue={prefillCountry} className={inputCls}><option value="">To be confirmed</option>{countries.map(country => <option key={country} value={country}>{country}</option>)}</select></div>
       <div>
         <label htmlFor="attachment" className="mb-2 block text-f14 font-semibold text-t1">
           Drawing or specification file <span className="font-normal text-t3">(optional)</span>
