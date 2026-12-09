@@ -305,6 +305,18 @@ export const seoQueryTargets = [
     ],
   },
   {
+    targetUrl: "/products/frp-aquaculture-walkway",
+    primaryQuery: "FRP aquaculture walkway",
+    intent: "commercial",
+    title: "FRP Aquaculture Walkway Plank for Fish & Oyster Rafts",
+    description:
+      "Hollow pultruded fiberglass walkway plank, 360 mm wide by 27 mm thick, up to 13 m long, for fish rafts and oyster rafts, with connection plates cut to order.",
+    supportingUrls: [
+      "/products/thick-pultruded-fiberglass-plate",
+      "/products/fiberglass-plates",
+    ],
+  },
+  {
     targetUrl: "/products/thick-pultruded-fiberglass-plate",
     primaryQuery: "thick fiberglass sheet",
     intent: "commercial",

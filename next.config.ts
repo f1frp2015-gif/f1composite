@@ -147,6 +147,10 @@ const IMAGE_ASSET_REDIRECTS = [
   ["/images/products/thick-pultruded-fiberglass-plate/thick-pultruded-fiberglass-plate-surface.webp", "/images/f1-photos/thick-pultruded-fiberglass-plate-surface.webp"],
   ["/images/products/thick-pultruded-fiberglass-plate/thick-pultruded-fiberglass-plate-test-coupons.webp", "/images/f1-photos/thick-pultruded-fiberglass-plate-test-coupons.webp"],
   ["/images/products/thick-pultruded-fiberglass-plate/thick-pultruded-fiberglass-plate-machined-hole-slot.webp", "/images/f1-photos/thick-pultruded-fiberglass-plate-machined-hole-slot.webp"],
+  ["/images/products/aquaculture-walkway-plank/hollow-pultruded-fiberglass-plank-360x27-stack.webp", "/images/f1-photos/hollow-pultruded-fiberglass-plank-360x27-stack.webp"],
+  ["/images/products/aquaculture-walkway-plank/oyster-raft-fiberglass-walkway-grid-aerial.webp", "/images/f1-photos/oyster-raft-fiberglass-walkway-grid-aerial.webp"],
+  ["/images/products/aquaculture-walkway-plank/oyster-raft-drum-floats-fiberglass-grid-aerial.webp", "/images/f1-photos/oyster-raft-drum-floats-fiberglass-grid-aerial.webp"],
+  ["/images/products/aquaculture-walkway-plank/oyster-raft-fiberglass-walkway-grid-perspective.webp", "/images/f1-photos/oyster-raft-fiberglass-walkway-grid-perspective.webp"],
 ] as const;
 
 // Additional legacy paths whose apex-host requests must also resolve in a

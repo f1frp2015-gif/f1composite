@@ -424,6 +424,7 @@ export default function ThickPultrudedFiberglassPlatePage() {
             links: [
               { href: "/products/fiberglass-sheets", label: "Fiberglass sheets, cut to size (2–25 mm)" },
               { href: "/products/fiberglass-plates", label: "Hollow and multi-cell plate profiles" },
+              { href: "/products/frp-aquaculture-walkway", label: "FRP walkway plank for fish and oyster rafts" },
               { href: "/products/frp-facade-panels", label: "FRP facade and cladding panels" },
               { href: "/products/fiberglass-siding-panels", label: "Fiberglass siding panels" },
               { href: "/products/fiberglass-baffles", label: "Fiberglass baffles for clarifiers and contact tanks" },
