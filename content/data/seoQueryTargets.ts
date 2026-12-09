@@ -305,6 +305,18 @@ export const seoQueryTargets = [
     ],
   },
   {
+    targetUrl: "/products/thick-pultruded-fiberglass-plate",
+    primaryQuery: "thick fiberglass sheet",
+    intent: "commercial",
+    title: "Thick Fiberglass Sheet: Solid Pultruded FRP Plate",
+    description:
+      "Solid pultruded fiberglass plate, 12.7 mm thick, 500 and 1,220 mm wide, lengths under 13 m, with ASTM D790 and D2344 reports for wall and liner use.",
+    supportingUrls: [
+      "/products/fiberglass-sheets",
+      "/products/fiberglass-plates",
+    ],
+  },
+  {
     targetUrl: "/products/fiberglass-plates",
     primaryQuery: "pultruded FRP plate",
     intent: "commercial",

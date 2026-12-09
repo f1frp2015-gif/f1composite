@@ -147,6 +147,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/products/frp-ladders`, lastModified: "2026-10-26", changeFrequency: "monthly", priority: 0.82 },
     { url: `${BASE}/products/frp-handrail-systems`, lastModified: "2026-11-24", changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/products/fiberglass-sheets`, lastModified: "2026-09-14", changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/products/thick-pultruded-fiberglass-plate`, lastModified: "2026-12-09", changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/products/fiberglass-plates`, lastModified: "2026-09-27", changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/products/wind-turbine-blade-panels`, lastModified: "2026-09-27", changeFrequency: "monthly", priority: 0.85 },
     { url: `${BASE}/products/product-lines`, lastModified: "2026-10-25", changeFrequency: "monthly", priority: 0.8 },

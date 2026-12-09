@@ -52,6 +52,7 @@ export const productCovers = {
   "/products/fiberglass-structural-shapes/frp-rod": product("frp-rod.webp", "Solid pultruded fiberglass round rod with a cut end"),
   "/products/fiberglass-structural-shapes/frp-flat-bar": product("frp-flat-bar.webp", "Pultruded fiberglass flat bar"),
   "/products/fiberglass-sheets": product("fiberglass-sheet.webp", "White pultruded fiberglass flat sheet"),
+  "/products/thick-pultruded-fiberglass-plate": { src: "/images/f1-photos/thick-pultruded-fiberglass-plate-surface.webp", alt: "Pultruded 12.7 mm solid fiberglass plate, 500 mm wide trial panel", note: "Production photo" },
   "/products/fiberglass-plates": product("fiberglass-plate.webp", "Pultruded fiberglass plate profile with two enclosed cells"),
   "/products/frp-deck-panels": product("frp-deck-panel.webp", "Closed-profile pultruded FRP deck panel with internal webs"),
   "/products/pultruded-carbon-fiber-tubes": { src: "/images/products/carbon-fiber-tubes/pultruded-carbon-fiber-tube.svg", alt: "Schematic of a pultruded carbon fiber tube; conceptual geometry, not a production drawing", note: "Concept diagram" },

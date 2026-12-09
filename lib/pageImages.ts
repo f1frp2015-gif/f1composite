@@ -51,6 +51,7 @@ export const ownedPhotoPlacements: Record<string, string[]> = {
   "/products/pultrusion-carbon-fiber": [owned("f1-composite-pultrusion-hall-krauss-maffei-rows.webp")],
   "/products/frp-facade-panels": [owned("pultruded-frp-sunshade-plate-multilayer-fabric-e40.webp")],
   "/products/fiberglass-sheets": [owned("pultruded-fiberglass-sheet-black-surface.webp"), owned("pultruded-frp-sheet-formed-edge-sample.webp")],
+  "/products/thick-pultruded-fiberglass-plate": [owned("thick-pultruded-fiberglass-plate-surface.webp"), owned("thick-pultruded-fiberglass-plate-test-coupons.webp"), owned("thick-pultruded-fiberglass-plate-machined-hole-slot.webp")],
   "/products/frp-pultrusion-manufacturer-factory-direct": [owned("f1-composite-pultrusion-production-line-aerial.webp")],
   "/products/fiberglass-structural-shapes/frp-i-beam": [owned("frp-factory-staircase-structural-view.webp"), owned("f1-composite-pultrusion-plant-floor.webp")],
   "/products/fiberglass-structural-shapes/frp-channel": [owned("f1-composite-pultrusion-plant-floor.webp")],
