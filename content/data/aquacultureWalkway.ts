@@ -1,6 +1,6 @@
 /**
  * Marine-fishery walkway plank (360 x 27 mm hollow pultruded section, lengths
- * up to 13 m) and raft connection plate, for /products/frp-aquaculture-walkway.
+ * up to 16 m by road) and raft connection plate, for /products/frp-aquaculture-walkway.
  *
  * Only the nominal outside size and the length range were supplied. No section
  * drawing, mass per metre, section properties or test report exists for this
@@ -12,7 +12,7 @@
 export const aquacultureWalkwayPath = "/products/frp-aquaculture-walkway";
 export const aquacultureWalkwayUpdated = "2026-12-09";
 
-export const plankSize = { widthMm: 360, thicknessMm: 27, maxLengthMm: 13000 } as const;
+export const plankSize = { widthMm: 360, thicknessMm: 27, maxLengthMm: 16000 } as const;
 
 export interface WalkwaySizeRow {
   item: string;
@@ -24,7 +24,7 @@ export interface WalkwaySizeRow {
 export const walkwaySizes: WalkwaySizeRow[] = [
   { item: "Width", value: "360 mm", status: "Nominal", note: "Outside width of the hollow multi-cell section. Tolerance is set on the section drawing." },
   { item: "Thickness", value: "27 mm", status: "Nominal", note: "Overall depth of the plank, with a grooved anti-slip top face." },
-  { item: "Length", value: "Up to 13,000 mm, or cut to size", status: "Per order", note: "One piece can run across many float positions. A 40 ft container is about 12.0 m long inside, so 13 m planks ship on a flat rack or open-top unit, or are cut to 12 m or less for a container." },
+  { item: "Length", value: "Up to 16,000 mm by road, longer on request", status: "Per order", note: "Pultrusion is continuous, so 16 m is the road-transport limit, not a process limit. One piece can run across many float positions. A 40 ft container is about 12.0 m long inside, so planks above about 12 m travel by road or other non-container transport." },
   { item: "Section", value: "Hollow, multi-cell pultrusion", status: "Per drawing", note: "Wall thicknesses, cell layout and mass per metre are issued on the section drawing with the quotation." },
   { item: "Test reports", value: "Not yet issued", status: "Open", note: "No flexural, shear, hardness or Tg report exists for this section yet. First-article testing is agreed on the order." },
 ];
@@ -74,7 +74,7 @@ export const marineChecks: MarineCheck[] = [
   { title: "Anti-slip and fouling", text: "The grooved face gives grip when wet. Algae, shell and fish slime build up on any marine deck, so plan regular washdown and scraping of the walking face." },
   { title: "Fasteners", text: "Use fixings suited to seawater: 316 stainless, or FRP and nylon. Keep aluminum fittings away from stainless to avoid galvanic attack, and drill with edge distance." },
   { title: "Support spacing", text: "A long plank rides on floats like a continuous beam. State the float spacing, the walker and cart load and the wave allowance so the span and deflection can be checked. A comfort limit of span/200 is a common starting point." },
-  { title: "Handling at 13 m", text: "Lift long planks with two or more spreaders and keep them flat on full-width supports. Plan the boat and crane for 13 m lengths before ordering." },
+  { title: "Handling at 16 m", text: "Lift long planks with two or more spreaders and keep them flat on full-width supports. Plan the boat and crane for 16 m lengths before ordering." },
 ];
 
 // Thermal movement of one plank: dL = L x alpha x dT, with the 6 to 10 x 10^-6 per deg C
@@ -84,9 +84,9 @@ export const thermalMovement = (lengthMm: number, alphaPerC: number, deltaC: num
   lengthMm * alphaPerC * deltaC;
 
 export const movementRows = [
-  { span: "Temperature swing 20 °C", low: thermalMovement(13000, 6e-6, 20), high: thermalMovement(13000, 10e-6, 20) },
-  { span: "Temperature swing 30 °C", low: thermalMovement(13000, 6e-6, 30), high: thermalMovement(13000, 10e-6, 30) },
-  { span: "Temperature swing 40 °C", low: thermalMovement(13000, 6e-6, 40), high: thermalMovement(13000, 10e-6, 40) },
+  { span: "Temperature swing 20 °C", low: thermalMovement(16000, 6e-6, 20), high: thermalMovement(16000, 10e-6, 20) },
+  { span: "Temperature swing 30 °C", low: thermalMovement(16000, 6e-6, 30), high: thermalMovement(16000, 10e-6, 30) },
+  { span: "Temperature swing 40 °C", low: thermalMovement(16000, 6e-6, 40), high: thermalMovement(16000, 10e-6, 40) },
 ];
 
 export const walkwayAliases: { term: string; meaning: string }[] = [

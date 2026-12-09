@@ -10,8 +10,8 @@ const read = (rel) => readFileSync(path.join(root, rel), "utf8");
 const data = loadProjectModule("content/data/aquacultureWalkway.ts");
 const { getSeoQueryTarget } = loadProjectModule("content/data/seoQueryTargets.ts");
 
-test("plank size is the supplied 360 x 27 x 13,000 mm and no test data is invented", () => {
-  assert.deepEqual({ ...data.plankSize }, { widthMm: 360, thicknessMm: 27, maxLengthMm: 13000 });
+test("plank size is the supplied 360 x 27 x 16,000 mm and no test data is invented", () => {
+  assert.deepEqual({ ...data.plankSize }, { widthMm: 360, thicknessMm: 27, maxLengthMm: 16000 });
   const reports = data.walkwaySizes.find((row) => row.item === "Test reports");
   assert.match(reports.value, /Not yet issued/);
   const page = read("app/products/frp-aquaculture-walkway/page.tsx") + read("content/data/aquacultureWalkway.ts");
@@ -19,10 +19,10 @@ test("plank size is the supplied 360 x 27 x 13,000 mm and no test data is invent
 });
 
 test("thermal movement is calculated, not typed", () => {
-  assert.ok(Math.abs(data.thermalMovement(13000, 6e-6, 30) - 2.34) < 1e-9);
-  assert.ok(Math.abs(data.thermalMovement(13000, 10e-6, 30) - 3.9) < 1e-9);
+  assert.ok(Math.abs(data.thermalMovement(16000, 6e-6, 30) - 2.88) < 1e-9);
+  assert.ok(Math.abs(data.thermalMovement(16000, 10e-6, 30) - 4.8) < 1e-9);
   const faq = read("app/products/frp-aquaculture-walkway/page.tsx");
-  assert.match(faq, /about 2\.3 to 3\.9 mm for a 30 °C swing/);
+  assert.match(faq, /about 2\.9 to 4\.8 mm for a 30 °C swing/);
 });
 
 test("page owns its query and is registered", () => {
