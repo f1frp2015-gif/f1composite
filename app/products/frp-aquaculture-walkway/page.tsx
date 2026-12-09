@@ -23,7 +23,7 @@ import { buildPageMetadata, buildProductFamilyPageSchema } from "@/lib/seo";
 
 const pageTitle = "FRP Aquaculture Walkway Plank for Fish & Oyster Rafts";
 const pageDescription =
-  "Hollow pultruded fiberglass walkway plank, 360 mm wide by 27 mm thick, up to 13 m long, for fish rafts and oyster rafts, with connection plates cut to order.";
+  "Hollow pultruded fiberglass walkway plank, 360 mm wide by 27 mm thick, up to 16 m long, for fish rafts and oyster rafts, with connection plates cut to order.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: pageTitle,
@@ -43,12 +43,12 @@ const faqItems = [
   {
     question: "What size is the walkway plank?",
     answer:
-      "360 mm wide by 27 mm thick, in lengths up to 13,000 mm or cut to size. It is a hollow multi-cell pultruded section with a grooved top face. The section drawing, wall thicknesses and mass per metre are issued with the quotation.",
+      "360 mm wide by 27 mm thick, in lengths up to 16,000 mm by road, longer on request, or cut to size. It is a hollow multi-cell pultruded section with a grooved top face. The section drawing, wall thicknesses and mass per metre are issued with the quotation.",
   },
   {
-    question: "Can one plank really be 13 m long?",
+    question: "How long can one plank be?",
     answer:
-      "Pultrusion is continuous, so the length is limited by handling and transport rather than the process. A 40 ft container is about 12.0 m long inside, so a 13 m plank ships on a flat rack or open-top unit; shorter planks fit a container. Ask for the length that suits your boat, crane and float layout.",
+      "Pultrusion is continuous, so the length is limited by handling and transport rather than the process. Road transport reaches about 16 m, so planks up to 16 m go by truck; longer lengths can be made and are agreed with the carrier, or supplied in sections. A 40 ft container is about 12.0 m long inside, so planks above that do not fit a container. Ask for the length that suits your boat, crane and float layout.",
   },
   {
     question: "Why FRP rather than timber, bamboo or steel for a raft walkway?",
@@ -81,9 +81,9 @@ const faqItems = [
       "The grooved face gives grip when wet. Algae, shell and slime build up on any marine deck, so plan washdown and scraping, and tell us if oysters or barnacles settle on the walking face so the surface can be reviewed.",
   },
   {
-    question: "Does the 13 m plank move with temperature?",
+    question: "Does a 16 m plank move with temperature?",
     answer:
-      "Yes, a little. Using the reference longitudinal coefficient of 6 to 10 × 10⁻⁶ per °C, a 13 m plank changes length by about 2.3 to 3.9 mm for a 30 °C swing. Slot the fixing holes at one end or fix at the centre and let the ends float.",
+      "Yes, a little. Using the reference longitudinal coefficient of 6 to 10 × 10⁻⁶ per °C, a 16 m plank changes length by about 2.9 to 4.8 mm for a 30 °C swing. Slot the fixing holes at one end or fix at the centre and let the ends float.",
   },
 ];
 
@@ -96,7 +96,7 @@ export default function AquacultureWalkwayPage() {
     source: "aquaculture-walkway-header",
     product: "FRP aquaculture walkway plank 360 x 27 mm",
     productPath: aquacultureWalkwayPath,
-    specification: "360 mm wide x 27 mm thick, length up to 13,000 mm, hollow multi-cell pultruded plank",
+    specification: "360 mm wide x 27 mm thick, length up to 16,000 mm, hollow multi-cell pultruded plank",
   });
 
   return (
@@ -115,7 +115,7 @@ export default function AquacultureWalkwayPage() {
           additionalProperty: [
             { name: "Width", value: "360 mm nominal" },
             { name: "Thickness", value: "27 mm nominal" },
-            { name: "Length", value: "Up to 13,000 mm or cut to size" },
+            { name: "Length", value: "Up to 16,000 mm by road, longer on request" },
             { name: "Section", value: "Hollow multi-cell pultrusion, grooved anti-slip face" },
             { name: "Release basis", value: "Section drawing and order-specific laminate; first-article testing on the order" },
           ],
@@ -126,11 +126,11 @@ export default function AquacultureWalkwayPage() {
         tag="Marine fishery"
         line={{ name: "F1-STRUX", label: "Marine walkway plank" }}
         title="FRP walkway plank for fish rafts and oyster rafts"
-        description="Hollow multi-cell pultruded fiberglass plank, 360 mm wide and 27 mm thick, in lengths up to 13 m. Built as the working walkway on floating fish and oyster rafts, with connection plates cut from solid thick plate."
+        description="Hollow multi-cell pultruded fiberglass plank, 360 mm wide and 27 mm thick, in lengths up to 16 m by road. Built as the working walkway on floating fish and oyster rafts, with connection plates cut from solid thick plate."
         facts={[
           { label: "Width", value: "360 mm" },
           { label: "Thickness", value: "27 mm" },
-          { label: "Length", value: "≤ 13 m" },
+          { label: "Length", value: "≤ 16 m" },
           { label: "Section", value: "Hollow multi-cell" },
         ]}
         actions={{
@@ -164,7 +164,7 @@ export default function AquacultureWalkwayPage() {
           { id: "sizes", label: "Sizes" },
           { id: "uses", label: "Rafts" },
           { id: "marine", label: "Marine checks" },
-          { id: "movement", label: "13 m movement" },
+          { id: "movement", label: "16 m movement" },
           { id: "connection", label: "Connection plates" },
           { id: "faq", label: "FAQ" },
           { id: "quote", label: "Quote" },
@@ -260,17 +260,17 @@ export default function AquacultureWalkwayPage() {
 
       <PageSection
         id="movement"
-        title="How much a 13 m plank moves with temperature"
+        title="How much a 16 m plank moves with temperature"
         tone="muted"
         intro="Length change is length × expansion coefficient × temperature swing. The 6 to 10 × 10⁻⁶ per °C coefficient is a reference range for pultruded FRP along the fibres, not a measurement of this section."
       >
         <div className="relative overflow-x-auto rounded-card border border-border-default bg-white">
           <table className="w-full min-w-[480px] border-collapse text-left text-f14">
-            <caption className="sr-only">Calculated length change of a 13 m plank</caption>
+            <caption className="sr-only">Calculated length change of a 16 m plank</caption>
             <thead>
               <tr className="border-b border-border-default bg-bg2">
                 <Th>Case</Th>
-                <Th>Length change, 13 m plank</Th>
+                <Th>Length change, 16 m plank</Th>
               </tr>
             </thead>
             <tbody>
@@ -284,7 +284,7 @@ export default function AquacultureWalkwayPage() {
           </table>
         </div>
         <p className="mt-[16px] max-w-[72ch] text-f14 leading-golden text-t2">
-          A few millimetres is easy to accommodate with slotted holes at one end, or by fixing at the centre and letting both ends float. Fixing every float position rigidly on a 13 m run is what to avoid. The{" "}
+          A few millimetres is easy to accommodate with slotted holes at one end, or by fixing at the centre and letting both ends float. Fixing every float position rigidly on a 16 m run is what to avoid. The{" "}
           <Link href="/tools/thermal-expansion-calculator" className={link}>thermal expansion calculator</Link>{" "}
           takes your own length and temperature range.
         </p>
@@ -354,7 +354,7 @@ export default function AquacultureWalkwayPage() {
           productPath={aquacultureWalkwayPath}
           quoteHref={quoteHref}
           items={[
-            { title: "Plank size", text: "360 × 27 mm, the length or lengths you need up to 13,000 mm, and the number of planks or rafts." },
+            { title: "Plank size", text: "360 × 27 mm, the length or lengths you need up to 16,000 mm, and the number of planks or rafts." },
             { title: "Raft layout", text: "Float type and spacing, walkway width and run length, where cross members and connection plates fall." },
             { title: "Loads and site", text: "Walker, cart or hoist loads, wave exposure, water temperature and whether oysters or barnacles settle on the deck." },
             { title: "Delivery", text: "Destination port, container or flat-rack preference, and whether connection plates and fixings are included." },
@@ -364,7 +364,7 @@ export default function AquacultureWalkwayPage() {
             { label: "Compare resin systems", href: "/technology/pultrusion-resin-systems" },
             { label: "Marine industry page", href: "/industries/marine" },
           ]}
-          advisorPrompt="I need FRP walkway planks 360 x 27 mm, length [mm] up to 13 m, for a [fish/oyster] raft: float type and spacing [mm], walker and cart load, wave exposure, destination port. Do you also supply connection plates? What span and fixing do you recommend?"
+          advisorPrompt="I need FRP walkway planks 360 x 27 mm, length [mm] up to 16 m, for a [fish/oyster] raft: float type and spacing [mm], walker and cart load, wave exposure, destination port. Do you also supply connection plates? What span and fixing do you recommend?"
         />
       </PageSection>
     </>
