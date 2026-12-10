@@ -119,6 +119,21 @@ test("whole-product screen behaves like an NFRC rating", () => {
   assert.equal(naCalc.computeNa({ ...base, modelSize: false, width: 200, height: 1500 }), null);
   const custom = naCalc.computeNa({ ...base, frameId: "custom", customFrame: { uFrame: 1.5, frame: 60, sash: 55, mullion: 80 } });
   assert.equal(custom.uFrame, 1.5);
+  // Series Uf override and FRP 70–95 glazing pocket checks (standard vs custom narrow bead up to 54 mm on 70 series)
+  const ufOverride = naCalc.computeNa({ ...base, frameId: "frp-85", uFrameOverride: 1.1 });
+  assert.equal(ufOverride.uFrame, 1.1);
+  assert.equal(ufOverride.frameSpacerShare, 0);
+  const wideTripleOn70 = naCalc.computeNa({ ...base, frameId: "frp-70", glazingId: "com-tri-ds" });
+  assert.equal(wideTripleOn70.iguThicknessMm, 43);
+  assert.equal(wideTripleOn70.pocketFit, "custom-bead");
+  for (const id of ["frp-70", "frp-80", "frp-85", "frp-90", "frp-95"]) {
+    const res = naCalc.computeNa({ ...base, frameId: id, glazingId: "tri-ds" });
+    assert.ok(res && res.U > 0.6 && res.U < 1.35, `${id} Uw ${res?.U}`);
+  }
+  for (const pt of ["door-double", "curtain-wall", "transom"]) {
+    const res = naCalc.computeNa({ ...base, productType: pt });
+    assert.ok(res && res.U > 0.6 && res.U < 1.35, `${pt} Uw ${res?.U}`);
+  }
 });
 
 test("code screen applies the US and Canadian limits", () => {
@@ -190,15 +205,16 @@ test("the North American tab and the NAFS tool render a quote with their results
   };
 
   const UValue = loadProjectModule("app/technology/frp-u-value-calculator/UValueCalculator.tsx").default;
-  const iso = renderToStaticMarkup(createElement(UValue));
-  assert.match(iso, /aria-selected="true"[^>]*>.*?Europe &amp; international/s, "EN ISO 10077-1 stays the default tab");
-  const na = renderToStaticMarkup(createElement(UValue, { initialMethod: "na" }));
-  assert.match(na, /Whole-product U-factor/);
-  const naQuote = quote(na, "Get a window quote");
+  const naDefault = renderToStaticMarkup(createElement(UValue));
+  assert.match(naDefault, /aria-selected="true"[^>]*>.*?United States &amp; Canada/s, "North America is now the default tab");
+  assert.match(naDefault, /Whole-product U-factor/);
+  const naQuote = quote(naDefault, "Get a window quote");
   assert.equal(naQuote.context.tool, "u-factor-na");
-  assert.equal(naQuote.context.location, "Toronto (City Hall), ON (NBC zone 5)");
+  assert.equal(naQuote.context.location, "US climate zone 5");
   assert.ok(naQuote.context.U_SI > 0.6 && naQuote.context.U_SI < 1.4);
   assert.ok(Number.isInteger(naQuote.context.ER));
+  const iso = renderToStaticMarkup(createElement(UValue, { initialMethod: "iso" }));
+  assert.match(iso, /aria-selected="true"[^>]*>.*?Europe &amp; international/s, "EN ISO 10077-1 tab still renders cleanly");
 
   const Nafs = loadProjectModule("components/tools/NafsPerformanceGradeCalculator.tsx").default;
   const nafsHtml = renderToStaticMarkup(createElement(Nafs));

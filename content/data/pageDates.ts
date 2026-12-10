@@ -25,7 +25,7 @@ export const pageDates = {
   "/tools/nafs-performance-grade-calculator": "2026-12-07",
   "/tools/profile-finder": "2026-10-11",
   "/tools/thermal-expansion-calculator": "2026-09-26",
-  "/technology/frp-u-value-calculator": "2026-12-07",
+  "/technology/frp-u-value-calculator": "2026-12-10",
 
   "/regions": "2026-10-26",
   "/regions/frp-cable-tray-uae-oil-gas": "2026-10-11",

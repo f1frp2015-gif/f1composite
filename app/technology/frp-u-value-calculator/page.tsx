@@ -20,9 +20,9 @@ const pagePath = "/technology/frp-u-value-calculator";
 const updatedAt = pageDates[pagePath];
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Free Window U-Value Calculator — EN ISO 10077-1 & NFRC",
+  title: "Free Window U-Value Calculator — NFRC & EN ISO 10077-1",
   description:
-    "Free window U-value calculator: EN ISO 10077-1 Uw, or US and Canadian U-factor, SHGC and ER by NFRC 100 / CSA A440.2. Compare FRP, aluminum, PVC and timber.",
+    "Free window U-value calculator: US & Canadian U-factor, SHGC and ER by NFRC 100 / CSA A440.2, or EN ISO 10077-1 Uw. Match FRP 70–95 series and low-e glazing.",
   path: pagePath,
 });
 
@@ -50,7 +50,7 @@ const uValueFaqs = [
   {
     question: "What inputs does the calculator need?",
     answer:
-      "Frame system (FRP 65/70/80/90 mm series, aluminum, PVC, timber), glazing configuration (double / triple / quadruple with gas fill), spacer type (aluminum, steel, or warm-edge), window type (fixed, casement, sliding, or entrance door), and unit dimensions. The calculator resolves frame and glass areas automatically and returns the whole-window Uw, the area and component breakdown, and clearly labeled numeric target comparisons. The United States & Canada tab asks instead for the country and climate zone or Canadian location, the NFRC product type and size, the frame, the glazing build-up, gas fill and spacer, and for Canada the air leakage that enters the Energy Rating.",
+      "In the default United States & Canada tab: country and US climate zone or Canadian location, imperial (Btu/h·ft²·°F, in) or metric (W/m²·K, mm) units, NFRC 100 product type and model or custom size, FRP series (70 / 80 / 85 / 90 / 95 or 65 mm) with an optional custom frame Uf entry, North American low-e glazing build-up, gas fill and spacer, plus Canadian air leakage L75 for the Energy Rating. The Europe & international tab takes frame system, glazing Ug, spacer Ψg, window type and millimeter dimensions for EN ISO 10077-1.",
   },
   {
     question: "Can the calculator help me select a window for my climate zone?",
@@ -209,9 +209,9 @@ export default function UValueCalculatorPage() {
         updated={updatedAt}
         tag="Tools"
         title="Window U-value calculator"
-        description="Calculate the whole-window U-value (Uw) from the frame, the double or triple glazing (Ug) and the edge seal, with the EN ISO 10077-1 simplified method. Compare FRP, aluminum, PVC and timber frames against clearly labeled numeric targets, or load the locked PHI certificate reference. For the US and Canada, switch to the NFRC 100 / CSA A440.2 method for the U-factor, SHGC and Energy Rating."
+        description="Estimate US and Canadian whole-window U-factor, SHGC and Energy Rating (ER) by the NFRC 100 / CSA A440.2 method in imperial or metric units — match F1 FRP 70, 80, 85, 90 and 95 series (or enter a custom frame Uf) with common North American low-e glazing and screen against ENERGY STAR v7.0, IECC 2024, ASHRAE 90.1, NBC and NECB limits. Switch tabs anytime for the EN ISO 10077-1 simplified method and locked PHI certificate reference."
         facts={[
-          { label: "Methods", value: "EN ISO 10077-1 · NFRC 100" },
+          { label: "Methods", value: "NFRC 100 · CSA A440.2 · EN ISO 10077-1" },
           { label: "Frames compared", value: String(frameSystems.length) },
           { label: "Numeric targets", value: String(TARGET_COMPARISON.length) },
         ]}
@@ -222,8 +222,8 @@ export default function UValueCalculatorPage() {
         items={[
           { id: "tool", label: "Calculator" },
           { id: "next-steps", label: "Next steps" },
-          { id: "how-to", label: "How to calculate" },
           { id: "north-america", label: "US & Canada method" },
+          { id: "how-to", label: "EN ISO 10077-1" },
           { id: "mistakes", label: "Specification mistakes" },
           { id: "frames", label: "Frame values" },
           { id: "targets", label: "Reference targets" },
@@ -259,13 +259,103 @@ export default function UValueCalculatorPage() {
       />
 
       <PageSection
-        id="how-to"
-        title="How to calculate the U-value of a window"
-        intro={<>The whole-window U-value (U<sub>w</sub>) is the heat loss through a window assembly in W/m²·K. It combines the frame U<sub>f</sub>, the glazing U<sub>g</sub> and the edge term Ψ<sub>g</sub> where the frame meets the glass, weighted by area and edge length: U<sub>w</sub> = (A<sub>g</sub>·U<sub>g</sub> + A<sub>f</sub>·U<sub>f</sub> + l<sub>g</sub>·Ψ<sub>g</sub>) ÷ (A<sub>g</sub> + A<sub>f</sub>). The Europe &amp; international tab uses that EN ISO 10077-1 simplified formula; its result must not be relabeled as an NFRC, NRCan, GB/T 8484 or project certification result, since those procedures use their own model sizes, boundary conditions or physical tests.</>}
+        id="north-america"
+        title="How US and Canadian windows are rated: NFRC 100, NFRC 200 and CSA A440.2"
+        intro={<>In the United States and Canada a window is rated as a whole product at a fixed model size: NFRC 100 gives the U-factor, NFRC 200 the solar heat gain coefficient (SHGC) and visible transmittance (VT), and in Canada CSA A440.2 adds the Energy Rating (ER). The calculator&rsquo;s default United States &amp; Canada tab follows the steps accredited laboratories run in LBNL WINDOW and THERM, with representative F1 FRP 70–95 frame values (or your own THERM U<sub>f</sub> input) in place of a 2-D simulation.</>}
         tone="muted"
       >
         <div className="grid gap-[24px] lg:grid-cols-2">
-          <div className="rounded-card border border-border-default bg-white p-[20px] sm:p-[24px]">
+          <ol className="list-decimal space-y-[10px] pl-[20px] text-f16 leading-golden text-t2">
+            <li><strong className="text-t1">Center of glass.</strong> ISO 15099, as in LBNL WINDOW, at the NFRC 100 winter condition: −18 °C outdoors, 21 °C indoors, 5.5 m/s wind, no sun.</li>
+            <li><strong className="text-t1">Edge of glass.</strong> A band 63.5 mm (2.5 in) wide along the sightline, set by the spacer: aluminum, stainless steel, silicone foam (Super Spacer), or thermoplastic (TPS).</li>
+            <li><strong className="text-t1">Frame.</strong> The frame U-factor from THERM. NFRC counts the spacer&rsquo;s heat flow inside the frame, which EN ISO 10077 puts in Ψ<sub>g</sub> instead.</li>
+            <li><strong className="text-t1">Area weighting at the model size.</strong> U<sub>t</sub> = (U<sub>f</sub>A<sub>f</sub> + U<sub>e</sub>A<sub>e</sub> + U<sub>c</sub>A<sub>c</sub>) / A<sub>pf</sub>, for example a casement at 600 × 1500 mm, a fixed window or hung window at 1200 × 1500 mm and a sliding glass door at 2000 × 2000 mm.</li>
+            <li><strong className="text-t1">Solar and daylight.</strong> SHGC and VT by NFRC 200, where the frame adds solar gain in proportion to its U-factor and passes no light. In Canada, ER = 57.76·SHGC − 21.90·U − 1.97·L<sub>75</sub> + 40.</li>
+          </ol>
+          <div className="relative overflow-x-auto rounded-card border border-border-default bg-white">
+            <table className="w-full min-w-[520px] border-collapse text-left text-f14">
+              <thead>
+                <tr className="border-b border-border-default bg-bg2">
+                  <th scope="col" className={head}></th>
+                  <th scope="col" className={head}>NFRC 100 / CSA A440.2</th>
+                  <th scope="col" className={head}>EN ISO 10077-1</th>
+                </tr>
+              </thead>
+              <tbody className="align-top">
+                {[
+                  ["Result", "U-factor in Btu/h·ft²·°F (US) or W/m²·K (Canada), with SHGC, VT and, in Canada, ER", <>U<sub>w</sub> in W/m²·K</>],
+                  ["Size", "Fixed model size per product type (or project size)", "The actual window, or 1230 × 1480 mm"],
+                  ["Glass", "ISO 15099 at −18 / 21 °C and 5.5 m/s wind", "EN 673 at a 15 K difference around 10 °C"],
+                  ["Frame and edge", "Frame U-factor plus a 63.5 mm (2.5 in) edge-of-glass band", <>U<sub>f</sub> (EN ISO 10077-2) plus Ψ<sub>g</sub> along the glass edge</>],
+                  ["Solar", "SHGC to NFRC 200", "g-value to EN 410"],
+                  ["Who rates it", "NFRC-accredited simulation laboratories and inspection agencies; in Canada also certification bodies rating to CSA A440.2", "A notified laboratory, for the CE declaration under EN 14351-1"],
+                ].map(([label, na, iso]) => (
+                  <tr key={String(label)} className="border-b border-border-default last:border-b-0">
+                    <th scope="row" className={`${cell} font-semibold text-t1`}>{label}</th>
+                    <td className={`${cell} text-t2`}>{na}</td>
+                    <td className={`${cell} text-t2`}>{iso}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3 className="mt-[32px] text-f18 font-bold text-t1">Common US and Canadian glazing: center-of-glass values</h3>
+        <div className="relative mt-[12px] overflow-x-auto rounded-card border border-border-default bg-white">
+          <table className="w-full min-w-[900px] border-collapse text-left text-f14">
+            <thead>
+              <tr className="border-b border-border-default bg-bg2">
+                <th scope="col" className={head}>Insulating glass unit</th>
+                <th scope="col" className={head}>Low-e surfaces</th>
+                <th scope="col" className={`${head} text-right`}>U Btu/h·ft²·°F</th>
+                <th scope="col" className={`${head} text-right`}>U W/m²·K</th>
+                <th scope="col" className={`${head} text-right`}>SHGC</th>
+                <th scope="col" className={`${head} text-right`}>VT</th>
+                <th scope="col" className={head}>Typical use</th>
+              </tr>
+            </thead>
+            <tbody>
+              {naGlazingRows.map(({ preset, u, uIP, coatings, gas }) => (
+                <tr key={preset.id} className="border-b border-border-default align-top last:border-b-0">
+                  <th scope="row" className={`${cell} font-semibold text-t1`}>
+                    {preset.label}
+                    <span className="block text-f12 font-normal text-t3">{preset.lites.join(" / ")} mm glass, {preset.gaps.map((g) => g.toFixed(1)).join(" + ")} mm, {gas}</span>
+                  </th>
+                  <td className={`${cell} text-t2`}>{coatings}</td>
+                  <td className={`${cell} text-right tabular-nums text-t1`}>{uIP.toFixed(2)}</td>
+                  <td className={`${cell} text-right tabular-nums text-t1`}>{u.toFixed(2)}</td>
+                  <td className={`${cell} text-right tabular-nums text-t2`}>{preset.shgc.toFixed(2)}</td>
+                  <td className={`${cell} text-right tabular-nums text-t2`}>{preset.vt.toFixed(2)}</td>
+                  <td className={`${cell} text-f12 leading-golden text-t3`}>{preset.use}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-[12px] max-w-[820px] text-f14 leading-golden text-t2">
+          U is computed with the calculator&rsquo;s ISO 15099 model at the NFRC 100 condition; where the coating makers publish
+          the same build-up, it agrees with their center-of-glass value within 0.01 Btu/h·ft²·°F. SHGC and VT are typical
+          published values, rounded. Whole-window values are higher because of the frame and the glass edge; use the IGU supplier&rsquo;s
+          NFRC data for a rating.
+        </p>
+        <p className="mt-[12px] max-w-[820px] text-f14 leading-golden text-t2">
+          Editions followed: ANSI/NFRC 100-2026 and NFRC 200-2026, CSA A440.2:19 (referenced by NBC 2020) and A440.2:22 (NBC
+          2025). NFRC retired its Component Modeling Approach in May 2026; commercial systems are now rated with the NFRC 715
+          trendline approach. For the structural, water and air side of a Canadian window, the{" "}
+          <Link href="/tools/nafs-performance-grade-calculator" className="font-semibold text-teal-text hover:underline">NAFS performance grade calculator</Link>{" "}
+          gives the design pressure, water test pressure and air leakage level for 680 locations.
+        </p>
+      </PageSection>
+
+      <PageSection
+        id="how-to"
+        title="How to calculate Uw by EN ISO 10077-1 (Europe & international)"
+        intro={<>The whole-window U-value (U<sub>w</sub>) is the heat loss through a window assembly in W/m²·K. It combines the frame U<sub>f</sub>, the glazing U<sub>g</sub> and the edge term Ψ<sub>g</sub> where the frame meets the glass, weighted by area and edge length: U<sub>w</sub> = (A<sub>g</sub>·U<sub>g</sub> + A<sub>f</sub>·U<sub>f</sub> + l<sub>g</sub>·Ψ<sub>g</sub>) ÷ (A<sub>g</sub> + A<sub>f</sub>). The Europe &amp; international tab uses that EN ISO 10077-1 simplified formula; its result must not be relabeled as an NFRC, NRCan, GB/T 8484 or project certification result, since those procedures use their own model sizes, boundary conditions or physical tests.</>}
+        tone="white"
+      >
+        <div className="grid gap-[24px] lg:grid-cols-2">
+          <div className="rounded-card border border-border-default bg-bg2 p-[20px] sm:p-[24px]">
             <p className="font-mono text-f12 uppercase tracking-[0.06em] text-t3">Worked example</p>
             <h3 className="mt-[4px] text-f18 font-bold text-t1">A passive house window</h3>
             <p className="mt-[8px] text-f14 leading-golden text-t2">
@@ -291,96 +381,6 @@ export default function UValueCalculatorPage() {
             </ul>
           </div>
         </div>
-      </PageSection>
-
-      <PageSection
-        id="north-america"
-        title="How US and Canadian windows are rated: NFRC 100, NFRC 200 and CSA A440.2"
-        intro={<>In the United States and Canada a window is rated as a whole product at a fixed model size: NFRC 100 gives the U-factor, NFRC 200 the solar heat gain coefficient (SHGC) and visible transmittance (VT), and in Canada CSA A440.2 adds the Energy Rating (ER). The calculator&rsquo;s United States &amp; Canada tab follows the steps accredited laboratories run in LBNL WINDOW and THERM, with representative frame values in place of a THERM model.</>}
-        tone="white"
-      >
-        <div className="grid gap-[24px] lg:grid-cols-2">
-          <ol className="list-decimal space-y-[10px] pl-[20px] text-f16 leading-golden text-t2">
-            <li><strong className="text-t1">Center of glass.</strong> ISO 15099, as in LBNL WINDOW, at the NFRC 100 winter condition: −18 °C outdoors, 21 °C indoors, 5.5 m/s wind, no sun.</li>
-            <li><strong className="text-t1">Edge of glass.</strong> A band 63.5 mm wide along the sightline, set by the spacer: aluminum, steel or stainless, or non-metallic warm edge.</li>
-            <li><strong className="text-t1">Frame.</strong> The frame U-factor from THERM. NFRC counts the spacer&rsquo;s heat flow inside the frame, which EN ISO 10077 puts in Ψ<sub>g</sub> instead.</li>
-            <li><strong className="text-t1">Area weighting at the model size.</strong> U<sub>t</sub> = (U<sub>f</sub>A<sub>f</sub> + U<sub>e</sub>A<sub>e</sub> + U<sub>c</sub>A<sub>c</sub>) / A<sub>pf</sub>, for example a casement at 600 × 1500 mm, a fixed window or hung window at 1200 × 1500 mm and a sliding glass door at 2000 × 2000 mm.</li>
-            <li><strong className="text-t1">Solar and daylight.</strong> SHGC and VT by NFRC 200, where the frame adds solar gain in proportion to its U-factor and passes no light. In Canada, ER = 57.76·SHGC − 21.90·U − 1.97·L<sub>75</sub> + 40.</li>
-          </ol>
-          <div className="relative overflow-x-auto rounded-card border border-border-default bg-white">
-            <table className="w-full min-w-[520px] border-collapse text-left text-f14">
-              <thead>
-                <tr className="border-b border-border-default bg-bg2">
-                  <th scope="col" className={head}></th>
-                  <th scope="col" className={head}>EN ISO 10077-1</th>
-                  <th scope="col" className={head}>NFRC 100 / CSA A440.2</th>
-                </tr>
-              </thead>
-              <tbody className="align-top">
-                {[
-                  ["Result", <>U<sub>w</sub> in W/m²·K</>, "U-factor in Btu/h·ft²·°F (US) or W/m²·K (Canada), with SHGC, VT and, in Canada, ER"],
-                  ["Size", "The actual window, or 1230 × 1480 mm", "Fixed model size per product type"],
-                  ["Glass", "EN 673 at a 15 K difference around 10 °C", "ISO 15099 at −18 / 21 °C and 5.5 m/s wind"],
-                  ["Frame and edge", <>U<sub>f</sub> (EN ISO 10077-2) plus Ψ<sub>g</sub> along the glass edge</>, "Frame U-factor plus a 63.5 mm edge-of-glass band"],
-                  ["Solar", "g-value to EN 410", "SHGC to NFRC 200"],
-                  ["Who rates it", "A notified laboratory, for the CE declaration under EN 14351-1", "NFRC-accredited simulation laboratories and inspection agencies; in Canada also certification bodies rating to CSA A440.2"],
-                ].map(([label, iso, na]) => (
-                  <tr key={String(label)} className="border-b border-border-default last:border-b-0">
-                    <th scope="row" className={`${cell} font-semibold text-t1`}>{label}</th>
-                    <td className={`${cell} text-t2`}>{iso}</td>
-                    <td className={`${cell} text-t2`}>{na}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <h3 className="mt-[32px] text-f18 font-bold text-t1">Common US and Canadian glazing: center-of-glass values</h3>
-        <div className="relative mt-[12px] overflow-x-auto rounded-card border border-border-default bg-white">
-          <table className="w-full min-w-[900px] border-collapse text-left text-f14">
-            <thead>
-              <tr className="border-b border-border-default bg-bg2">
-                <th scope="col" className={head}>Insulating glass unit</th>
-                <th scope="col" className={head}>Low-e surfaces</th>
-                <th scope="col" className={`${head} text-right`}>U W/m²·K</th>
-                <th scope="col" className={`${head} text-right`}>U Btu/h·ft²·°F</th>
-                <th scope="col" className={`${head} text-right`}>SHGC</th>
-                <th scope="col" className={`${head} text-right`}>VT</th>
-                <th scope="col" className={head}>Typical use</th>
-              </tr>
-            </thead>
-            <tbody>
-              {naGlazingRows.map(({ preset, u, uIP, coatings, gas }) => (
-                <tr key={preset.id} className="border-b border-border-default align-top last:border-b-0">
-                  <th scope="row" className={`${cell} font-semibold text-t1`}>
-                    {preset.label}
-                    <span className="block text-f12 font-normal text-t3">{preset.lites.join(" / ")} mm glass, {preset.gaps.map((g) => g.toFixed(1)).join(" + ")} mm, {gas}</span>
-                  </th>
-                  <td className={`${cell} text-t2`}>{coatings}</td>
-                  <td className={`${cell} text-right tabular-nums text-t1`}>{u.toFixed(2)}</td>
-                  <td className={`${cell} text-right tabular-nums text-t1`}>{uIP.toFixed(2)}</td>
-                  <td className={`${cell} text-right tabular-nums text-t2`}>{preset.shgc.toFixed(2)}</td>
-                  <td className={`${cell} text-right tabular-nums text-t2`}>{preset.vt.toFixed(2)}</td>
-                  <td className={`${cell} text-f12 leading-golden text-t3`}>{preset.use}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-[12px] max-w-[820px] text-f14 leading-golden text-t2">
-          U is computed with the calculator&rsquo;s ISO 15099 model at the NFRC 100 condition; where the coating makers publish
-          the same build-up, it agrees with their center-of-glass value within 0.01 Btu/h·ft²·°F. SHGC and VT are typical
-          published values, rounded. Whole-window values are higher because of the frame and the glass edge; use the IGU supplier&rsquo;s
-          NFRC data for a rating.
-        </p>
-        <p className="mt-[12px] max-w-[820px] text-f14 leading-golden text-t2">
-          Editions followed: ANSI/NFRC 100-2026 and NFRC 200-2026, CSA A440.2:19 (referenced by NBC 2020) and A440.2:22 (NBC
-          2025). NFRC retired its Component Modeling Approach in May 2026; commercial systems are now rated with the NFRC 715
-          trendline approach. For the structural, water and air side of a Canadian window, the{" "}
-          <Link href="/tools/nafs-performance-grade-calculator" className="font-semibold text-teal-text hover:underline">NAFS performance grade calculator</Link>{" "}
-          gives the design pressure, water test pressure and air leakage level for 680 locations.
-        </p>
       </PageSection>
 
       <PageSection id="mistakes" title="Common specification mistakes" tone="white">

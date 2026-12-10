@@ -1,6 +1,6 @@
 import { centerOfGlassU, condensationOnsetRh, NFRC_WINTER, type CogResult } from "./glazingThermal";
 import { en673Ug } from "./en673";
-import { GLAZING_PRESETS, glazingSystem, type GasFillId, type GlazingPreset } from "./naData";
+import { GLAZING_PRESETS, glazingSystem, glazingThicknessMm, type GasFillId, type GlazingPreset } from "./naData";
 import { NA_FRAMES, NA_SPACERS, edgeOfGlassU, frameSightlines, frameUFactor, type NaFrame, type SpacerId } from "./naFrames";
 import { PRODUCT_TYPES, productGeometry, wholeProduct, type ProductGeometry, type ProductType, type ProductTypeId } from "./naWindow";
 
@@ -19,12 +19,16 @@ export type NaInputs = {
   width: number;
   height: number;
   frameId: string;
+  /** Optional THERM / custom frame U-factor override on a selected series, W/(m²·K) */
+  uFrameOverride?: number | null;
   /** Used when frameId === "custom" */
   customFrame?: { uFrame: number; frame: number; sash: number; mullion: number };
   glazingId: string;
   gas?: GasFillId;
   /** Gap width override applied to every gap, mm */
   gapMm?: number | null;
+  /** Center-of-glass U-factor override from supplier NFRC data, W/(m²·K) */
+  uCenterOverride?: number | null;
   /** Center-of-glass SHGC / VT from the IGU supplier's NFRC data */
   shgcOverride?: number | null;
   vtOverride?: number | null;
@@ -33,12 +37,16 @@ export type NaInputs = {
   airLeakage: number;
 };
 
+export type PocketFit = "standard-bead" | "custom-bead" | "exceeds-pocket" | null;
+
 export type NaResult = {
   type: ProductType;
   preset: GlazingPreset;
   frame: NaFrame;
   geometry: ProductGeometry;
   sightlines: { frame: number; sash: number; mullion: number };
+  iguThicknessMm: number;
+  pocketFit: PocketFit;
   cog: CogResult;
   uCenter: number;
   uEdge: number;
@@ -95,13 +103,26 @@ export function computeNa(input: NaInputs): NaResult | null {
   const gaps = input.gapMm ? preset.gaps.map(() => input.gapMm as number) : preset.gaps;
   const system = glazingSystem(preset, input.gas ?? preset.gas, gaps);
   const cog = centerOfGlassU(system.layers, system.gaps, NFRC_WINTER);
-  const uCenter = cog.U;
+  const hasCogOverride = input.uCenterOverride != null && Number.isFinite(input.uCenterOverride) && input.uCenterOverride > 0;
+  const uCenter = hasCogOverride ? (input.uCenterOverride as number) : cog.U;
   const uEdge = edgeOfGlassU(input.spacerId, uCenter);
 
   const sightlines = frameSightlines(frame, type.id, type.operable);
   const geometry = productGeometry(type.id, width, height, sightlines);
   if (!geometry || geometry.frameArea <= 0) return null;
-  const { value: uFrame, spacerShare } = frameUFactor({ frame, operable: type.operable, panes: preset.lites.length, spacer: input.spacerId, geometry, uCenter, uEdge });
+  const hasUfOverride = !custom && input.uFrameOverride != null && Number.isFinite(input.uFrameOverride) && input.uFrameOverride > 0;
+  const { value: uFrame, spacerShare } = hasUfOverride
+    ? { value: input.uFrameOverride as number, spacerShare: 0 }
+    : frameUFactor({ frame, operable: type.operable, panes: preset.lites.length, spacer: input.spacerId, geometry, uCenter, uEdge });
+
+  const iguThicknessMm = glazingThicknessMm(preset, input.gapMm);
+  const pocketFit: PocketFit = frame.pocket
+    ? iguThicknessMm <= frame.pocket.stdMm
+      ? "standard-bead"
+      : iguThicknessMm <= frame.pocket.maxMm
+        ? "custom-bead"
+        : "exceeds-pocket"
+    : null;
 
   const shgcCenter = input.shgcOverride ?? preset.shgc;
   const vtCenter = input.vtOverride ?? preset.vt;
@@ -127,6 +148,8 @@ export function computeNa(input: NaInputs): NaResult | null {
     frame,
     geometry,
     sightlines,
+    iguThicknessMm,
+    pocketFit,
     cog,
     uCenter,
     uEdge,
