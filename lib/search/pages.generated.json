@@ -1109,8 +1109,8 @@
   },
   {
     "path": "/technology/frp-u-value-calculator",
-    "title": "Free Window U-Value Calculator — EN ISO 10077-1 & NFRC",
-    "description": "Free window U-value calculator: EN ISO 10077-1 Uw, or US and Canadian U-factor, SHGC and ER by NFRC 100 / CSA A440.2. Compare FRP, aluminum, PVC and timber.",
+    "title": "Free Window U-Value Calculator — NFRC & EN ISO 10077-1",
+    "description": "Free window U-value calculator: US & Canadian U-factor, SHGC and ER by NFRC 100 / CSA A440.2, or EN ISO 10077-1 Uw. Match FRP 70–95 series and low-e glazing.",
     "aliases": [
       "Window U-value calculator"
     ]

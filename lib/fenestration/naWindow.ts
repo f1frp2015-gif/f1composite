@@ -9,7 +9,19 @@
 
 export const EOG_BAND = 0.0635; // m — edge-of-glass region, 63.5 mm (2.5 in) from the sight line (NFRC 100-2026)
 
-export type ProductTypeId = "fixed" | "casement" | "casement-double" | "awning" | "hung" | "slider" | "dual-action" | "door" | "sliding-door";
+export type ProductTypeId =
+  | "fixed"
+  | "casement"
+  | "casement-double"
+  | "awning"
+  | "hung"
+  | "slider"
+  | "dual-action"
+  | "sliding-door"
+  | "door"
+  | "door-double"
+  | "curtain-wall"
+  | "transom";
 
 export type ProductType = {
   id: ProductTypeId;
@@ -21,18 +33,23 @@ export type ProductType = {
   operable: boolean;
   /** CSA A440.2 Energy Rating applies (windows and sliding glass doors) */
   energyRating: boolean;
+  /** Typical air leakage at 75 Pa for this operation type, L/(s·m²), used as default L75 */
+  defaultL75: number;
 };
 
 export const PRODUCT_TYPES: readonly ProductType[] = [
-  { id: "fixed", label: "Fixed (picture) window", nfrcType: "Fixed", model: { width: 1200, height: 1500 }, operable: false, energyRating: true },
-  { id: "casement", label: "Casement, single", nfrcType: "Casement – single", model: { width: 600, height: 1500 }, operable: true, energyRating: true },
-  { id: "casement-double", label: "Casement, double (with mullion)", nfrcType: "Casement – double", model: { width: 1200, height: 1500 }, operable: true, energyRating: true },
-  { id: "awning", label: "Awning (projecting)", nfrcType: "Projecting (awning) – single", model: { width: 1500, height: 600 }, operable: true, energyRating: true },
-  { id: "hung", label: "Single or double hung", nfrcType: "Vertical slider", model: { width: 1200, height: 1500 }, operable: true, energyRating: true },
-  { id: "slider", label: "Horizontal slider", nfrcType: "Horizontal slider", model: { width: 1500, height: 1200 }, operable: true, energyRating: true },
-  { id: "dual-action", label: "Tilt-and-turn (dual action)", nfrcType: "Dual action", model: { width: 1200, height: 1500 }, operable: true, energyRating: true },
-  { id: "door", label: "Side-hinged door, full glass", nfrcType: "Side-hinged door", model: { width: 960, height: 2090 }, operable: true, energyRating: false },
-  { id: "sliding-door", label: "Sliding glass (patio) door", nfrcType: "Sliding glass door", model: { width: 2000, height: 2000 }, operable: true, energyRating: true },
+  { id: "casement", label: "Casement, single", nfrcType: "Casement – single", model: { width: 600, height: 1500 }, operable: true, energyRating: true, defaultL75: 0.3 },
+  { id: "casement-double", label: "Casement, double (with mullion)", nfrcType: "Casement – double", model: { width: 1200, height: 1500 }, operable: true, energyRating: true, defaultL75: 0.3 },
+  { id: "fixed", label: "Fixed (picture) window", nfrcType: "Fixed", model: { width: 1200, height: 1500 }, operable: false, energyRating: true, defaultL75: 0.1 },
+  { id: "awning", label: "Awning (projecting)", nfrcType: "Projecting (awning) – single", model: { width: 1500, height: 600 }, operable: true, energyRating: true, defaultL75: 0.3 },
+  { id: "dual-action", label: "Tilt-and-turn (dual action)", nfrcType: "Dual action", model: { width: 1200, height: 1500 }, operable: true, energyRating: true, defaultL75: 0.3 },
+  { id: "slider", label: "Horizontal slider", nfrcType: "Horizontal slider", model: { width: 1500, height: 1200 }, operable: true, energyRating: true, defaultL75: 0.8 },
+  { id: "hung", label: "Single or double hung", nfrcType: "Vertical slider", model: { width: 1200, height: 1500 }, operable: true, energyRating: true, defaultL75: 0.8 },
+  { id: "sliding-door", label: "Sliding glass (patio) door", nfrcType: "Sliding glass door", model: { width: 2000, height: 2000 }, operable: true, energyRating: true, defaultL75: 0.9 },
+  { id: "door", label: "Side-hinged door, full glass (single)", nfrcType: "Side-hinged door – single", model: { width: 960, height: 2090 }, operable: true, energyRating: false, defaultL75: 0.9 },
+  { id: "door-double", label: "Side-hinged door, double (French door)", nfrcType: "Side-hinged door – double", model: { width: 1920, height: 2090 }, operable: true, energyRating: false, defaultL75: 1.0 },
+  { id: "curtain-wall", label: "Window wall / curtain wall (2-lite fixed)", nfrcType: "Window wall / curtain wall", model: { width: 2000, height: 2000 }, operable: false, energyRating: false, defaultL75: 0.1 },
+  { id: "transom", label: "Transom (fixed over door)", nfrcType: "Transom", model: { width: 2000, height: 600 }, operable: false, energyRating: true, defaultL75: 0.1 },
 ];
 
 export type Sightlines = {
@@ -65,14 +82,21 @@ export function productLites(typeId: ProductTypeId, widthMm: number, heightMm: n
   const W = widthMm / 1000;
   const H = heightMm / 1000;
   const f = s.frame / 1000;
-  const sa = typeId === "fixed" ? 0 : s.sash / 1000;
+  const isFixedType = typeId === "fixed" || typeId === "curtain-wall" || typeId === "transom";
+  const sa = isFixedType ? 0 : s.sash / 1000;
   const m = s.mullion / 1000;
   const b = f + sa;
   let lites: Lite[];
   switch (typeId) {
-    case "casement-double": {
+    case "casement-double":
+    case "door-double": {
       const w = (W - 2 * b - (m + 2 * sa)) / 2;
       lites = [{ width: w, height: H - 2 * b }, { width: w, height: H - 2 * b }];
+      break;
+    }
+    case "curtain-wall": {
+      const w = (W - 2 * f - m) / 2;
+      lites = [{ width: w, height: H - 2 * f }, { width: w, height: H - 2 * f }];
       break;
     }
     case "slider":

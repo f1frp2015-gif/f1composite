@@ -17,9 +17,9 @@ import type { ProductGeometry, ProductTypeId } from "./naWindow";
  * with an insulating panel and puts the spacer loss in Ψ).
  */
 
-export type SpacerId = "aluminum" | "steel" | "insulating";
+export type SpacerId = "aluminum" | "steel" | "insulating" | "tps";
 
-type EogCoefficients = { A: number; B: number; C: number };
+export type EogCoefficients = { A: number; B: number; C: number };
 
 export type NaSpacer = {
   label: string;
@@ -35,6 +35,7 @@ export type NaSpacer = {
 const METAL: EogCoefficients = { A: 0.223, B: 0.842, C: -0.153 };
 const INSULATING: EogCoefficients = { A: 0.12, B: 0.682, C: 0.244 };
 const BETWEEN: EogCoefficients = { A: (METAL.A + INSULATING.A) / 2, B: (METAL.B + INSULATING.B) / 2, C: (METAL.C + INSULATING.C) / 2 };
+const TPS_ULTRA: EogCoefficients = { A: 0.095, B: 0.72, C: 0.22 };
 
 export const NA_SPACERS: Record<SpacerId, NaSpacer> = {
   aluminum: {
@@ -52,11 +53,18 @@ export const NA_SPACERS: Record<SpacerId, NaSpacer> = {
     isoPsi: 0.06,
   },
   insulating: {
-    label: "Non-metallic spacer (foam, TPS, silicone)",
-    note: "Structural foam, thermoplastic or silicone: ASHRAE insulating curve",
+    label: "Non-metallic spacer (Super Spacer, silicone foam)",
+    note: "Structural silicone or closed-cell foam: ASHRAE insulating curve",
     eog: INSULATING,
     frameColumn: "insulated",
     isoPsi: 0.04,
+  },
+  tps: {
+    label: "Premium thermoplastic / composite spacer (TPS, Swisspacer)",
+    note: "Ultra-low-conductivity passive-house warm edge",
+    eog: TPS_ULTRA,
+    frameColumn: "insulated",
+    isoPsi: 0.026,
   },
 };
 
@@ -74,6 +82,10 @@ export type NaFrame = {
   id: string;
   label: string;
   group: "F1 FRP" | "Comparison" | "Custom";
+  /** Profile frame depth, mm */
+  depthMm?: number;
+  /** Standard glazing bead max thickness and new custom bead max pocket thickness, mm */
+  pocket?: { stdMm: number; maxMm: number };
   /** Visible face widths, mm: outer frame, sash or panel, fixed mullion */
   sight: { frame: number; sash: number; mullion: number };
   /** ASHRAE Table 1 frame U-factors, W/(m²·K) */
@@ -91,10 +103,12 @@ const F1_BASIS = "F1 estimate from the EN ISO 10077-2 frame value, not an NFRC r
 const same = (double: number, triple: number): PaneValues => ({ double, triple });
 
 export const NA_FRAMES: readonly NaFrame[] = [
-  { id: "frp-65", label: "F1 FRP 65 series (65 mm, 2-chamber)", group: "F1 FRP", sight: { frame: 54, sash: 58, mullion: 54 }, isoUf: 1.4, basis: F1_BASIS },
-  { id: "frp-70", label: "F1 FRP 70 series (70 mm, 3-chamber)", group: "F1 FRP", sight: { frame: 58, sash: 58, mullion: 58 }, isoUf: 1.2, basis: F1_BASIS },
-  { id: "frp-80", label: "F1 FRP 80 series (80 mm, 3-chamber)", group: "F1 FRP", sight: { frame: 65, sash: 58, mullion: 65 }, isoUf: 1.0, basis: F1_BASIS },
-  { id: "frp-90", label: "F1 FRP 90 series (90 mm, 3-chamber)", group: "F1 FRP", sight: { frame: 72, sash: 58, mullion: 72 }, isoUf: 0.85, basis: F1_BASIS },
+  { id: "frp-70", label: "F1 FRP 70 series (70 mm, 3-chamber)", group: "F1 FRP", depthMm: 70, pocket: { stdMm: 36, maxMm: 54 }, sight: { frame: 58, sash: 58, mullion: 58 }, isoUf: 1.2, basis: F1_BASIS },
+  { id: "frp-80", label: "F1 FRP 80 series (80 mm, 3-chamber)", group: "F1 FRP", depthMm: 80, pocket: { stdMm: 42, maxMm: 64 }, sight: { frame: 65, sash: 58, mullion: 65 }, isoUf: 1.0, basis: F1_BASIS },
+  { id: "frp-85", label: "F1 FRP 85 series (85 mm, multi-chamber insulated)", group: "F1 FRP", depthMm: 85, pocket: { stdMm: 48, maxMm: 68 }, sight: { frame: 68, sash: 58, mullion: 68 }, isoUf: 0.92, basis: F1_BASIS },
+  { id: "frp-90", label: "F1 FRP 90 series (90 mm, deep multi-chamber)", group: "F1 FRP", depthMm: 90, pocket: { stdMm: 54, maxMm: 74 }, sight: { frame: 72, sash: 58, mullion: 72 }, isoUf: 0.85, basis: F1_BASIS },
+  { id: "frp-95", label: "F1 FRP 95 series (95 mm, passive-grade deep frame)", group: "F1 FRP", depthMm: 95, pocket: { stdMm: 60, maxMm: 78 }, sight: { frame: 76, sash: 58, mullion: 76 }, isoUf: 0.78, basis: F1_BASIS },
+  { id: "frp-65", label: "F1 FRP 65 series (65 mm, 2-chamber)", group: "F1 FRP", depthMm: 65, pocket: { stdMm: 32, maxMm: 48 }, sight: { frame: 54, sash: 58, mullion: 54 }, isoUf: 1.4, basis: F1_BASIS },
   {
     id: "fg-generic", label: "Insulated fiberglass or vinyl (generic)", group: "Comparison", sight: { frame: 46, sash: 33, mullion: 46 }, basis: ASHRAE_BASIS,
     ashrae: { operable: { metal: same(1.87, 1.82), insulated: same(1.82, 1.48) }, fixed: { metal: same(1.87, 1.82), insulated: same(1.82, 1.48) } },
@@ -118,7 +132,7 @@ export const NA_FRAMES: readonly NaFrame[] = [
 ];
 
 /** F1 sash or panel face width by product type, mm (the frame library's casement sash elsewhere). */
-const F1_SASH: Partial<Record<ProductTypeId, number>> = { slider: 70, "sliding-door": 70, door: 85 };
+export const F1_SASH: Partial<Record<ProductTypeId, number>> = { slider: 70, "sliding-door": 70, door: 85, "door-double": 85 };
 
 export function frameSightlines(frame: NaFrame, type: ProductTypeId, operable: boolean) {
   const sash = !operable ? 0 : frame.group === "F1 FRP" ? F1_SASH[type] ?? frame.sight.sash : frame.sight.sash;

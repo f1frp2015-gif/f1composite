@@ -23,7 +23,12 @@ import {
    the message. */
 const FENESTRATION_SLUG = "/products/frp-window-frames";
 const FRP_SERIES: Record<string, string> = {
-  "frp-65": "65-Series", "frp-70": "70-Series", "frp-80": "80-Series", "frp-90": "90-Series",
+  "frp-65": "65-Series",
+  "frp-70": "70-Series",
+  "frp-80": "80-Series",
+  "frp-85": "85-Series",
+  "frp-90": "90-Series",
+  "frp-95": "95-Series",
   [PHI_FRAME_ID]: "Fengdu Passive GFRP 90 certificate reference",
 };
 
@@ -779,28 +784,32 @@ export function IsoCalculator({ onNorthAmerica }: { onNorthAmerica?: () => void 
 }
 
 /* ══════════════════════════════════════════════════════
-   Method switch: EN ISO 10077-1 stays the default view; the North American
-   method (NFRC 100 / NFRC 200 / CSA A440.2) opens from its tab or from links
-   carrying #m=na.
+   Method switch: North America (NFRC 100 / NFRC 200 / CSA A440.2) is the
+   primary default view; EN ISO 10077-1 opens from its tab, from #m=iso, or
+   from legacy deep links carrying #frame=... / #glass=... without m=.
    ══════════════════════════════════════════════════════ */
 
 export type UValueMethod = "na" | "iso";
 
 const METHODS: { id: UValueMethod; label: string; note: string }[] = [
-  { id: "iso", label: "Europe & international", note: "EN ISO 10077-1 · Uw" },
   { id: "na", label: "United States & Canada", note: "NFRC 100/200 · CSA A440.2 · U-factor, SHGC, ER" },
+  { id: "iso", label: "Europe & international", note: "EN ISO 10077-1 · Uw" },
 ];
 
-export default function UValueCalculator({ initialMethod = "iso" }: { initialMethod?: UValueMethod }) {
+export default function UValueCalculator({ initialMethod = "na" }: { initialMethod?: UValueMethod }) {
   const [method, setMethod] = useState<UValueMethod>(initialMethod);
 
   useEffect(() => {
-    /* One-time URL hydration: m=na opens the North American method; any other
-       link, including older ones without m=, opens EN ISO 10077-1. */
+    /* One-time URL hydration: North America is the default view; #m=iso or
+       legacy ISO preset links (#frame=... / #glass=... without m=) open ISO. */
     /* eslint-disable react-hooks/set-state-in-effect */
     const sp = readToolStateParams(window.location);
     const m = sp.get("m");
-    if (m === "na" || m === "iso") setMethod(m);
+    if (m === "na" || m === "iso") {
+      setMethod(m);
+    } else if (sp.has("frame") || sp.has("glass") || sp.has("type")) {
+      setMethod("iso");
+    }
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 

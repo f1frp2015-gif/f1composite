@@ -7,8 +7,19 @@ import { loadProjectModule } from "./load-project-module.mjs";
 const Calculator = loadProjectModule("app/technology/frp-u-value-calculator/UValueCalculator.tsx").default;
 const { parseRfqFragment } = loadProjectModule("lib/rfq.ts");
 
-test("rendered U-value quote preserves the complete calculation prefill outside the HTTP query", () => {
-  const html = renderToStaticMarkup(createElement(Calculator));
+test("default North American U-factor quote and ISO U-value quote preserve complete calculation prefill", () => {
+  const naHtml = renderToStaticMarkup(createElement(Calculator));
+  const naMatch = naHtml.match(/href="([^"]+)"[^>]*>Get a window quote<\/a>/);
+  assert.ok(naMatch, "The default North American view must expose a quote link");
+  const naUrl = new URL(naMatch[1].replaceAll("&amp;", "&"), "https://www.f1composite.com");
+  assert.equal(naUrl.pathname, "/contact");
+  const naPrefill = parseRfqFragment(naUrl.hash);
+  assert.equal(naPrefill.error, undefined);
+  assert.equal(naPrefill.context.tool, "u-factor-na");
+  assert.equal(naPrefill.context.location, "US climate zone 5");
+  assert.match(naPrefill.context.frame, /F1 FRP 85 series/);
+
+  const html = renderToStaticMarkup(createElement(Calculator, { initialMethod: "iso" }));
   const match = html.match(/href="([^"]+)"[^>]*>Get a window quote<\/a>/);
   assert.ok(match, "The computed result must expose a quote link");
   const url = new URL(match[1].replaceAll("&amp;", "&"), "https://www.f1composite.com");
