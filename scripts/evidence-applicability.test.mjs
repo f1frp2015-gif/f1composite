@@ -10,7 +10,7 @@ const today = "2026-10-11";
 const tube = { sectionId: "f1-section-rt-001", categorySlug: "round-tube", formulationCode: "E23-ISO" };
 
 test("all public documents retain original files, holders and explicit unverified catalog bindings", () => {
-  assert.equal(engineeringEvidence.length, 13);
+  assert.equal(engineeringEvidence.length, 15);
   for (const record of engineeringEvidence) {
     const scope = documentScope(record);
     assert.equal(scope.evidenceId, record.id);
@@ -45,6 +45,10 @@ const checks = [
   ["PHI 90 cannot cover 80 series", "phi-2491wi03", { windowSeries: "80" }, "not-applicable"],
   ["PHI 90 alone does not establish glazing and climate equivalence", "phi-2491wi03", { windowSeries: "90" }, "needs-review"],
   ["a window certificate does not cover a tube", "phi-2491wi03", tube, "not-applicable"],
+  ["CABR 3-Star window certificate cannot cover 140 sliding door", "cabr-cgp-035", { windowSeries: "140" }, "not-applicable"],
+  ["CABR 3-Star window certificate covers turn-and-tilt only with scope review", "cabr-cgp-035", { windowSeries: "80", openingType: "turn-and-tilt" }, "needs-review"],
+  ["CABR carbon footprint is a PU profile reference, not a VE approval", "cabr-cfc-202532001", { ...tube, formulationCode: "VE-E23" }, "not-applicable"],
+  ["CABR carbon footprint is reference-only for PU profiles", "cabr-cfc-202532001", { ...tube, formulationCode: "PU-E23" }, "reference-only"],
   ["historical lift-sliding does not cover compression-seal", "intertek-sliding", { windowSeries: "140", openingType: "compression-seal" }, "not-applicable"],
   ["a matching opening still requires specimen review", "intertek-sliding", { windowSeries: "140", openingType: "lift-sliding" }, "needs-review"],
   ["turn-and-tilt report does not cover another opening", "intertek-turn-tilt", { windowSeries: "80", openingType: "sliding" }, "not-applicable"],

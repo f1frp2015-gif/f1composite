@@ -122,7 +122,7 @@ test('material selector preserves a viewed alternative and per-report RFQs retai
   const Explorer = loadProjectModule('components/downloads/EvidenceExplorer.tsx').default;
   const reports = renderToStaticMarkup(React.createElement(Explorer, { target: { categorySlug: 'square-tube', sectionId: null, formulationCode: 'VE-E23' }, configuration: selection.configuration, asOf: '2026-10-11' }));
   const links = [...reports.matchAll(/href="([^"]+)"/g)].map(match => match[1].replaceAll('&amp;', '&')).filter(link => link.startsWith('/contact?'));
-  assert.equal(links.length, 13);
+  assert.equal(links.length, 15);
   for (const href of links) {
     const context = parseRfqFragment(new URL(href, 'https://example.test').hash).context;
     assert.equal(context.catalogSelections[0].catalogKey, profile.catalogKey);

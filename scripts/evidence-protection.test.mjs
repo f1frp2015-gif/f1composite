@@ -92,6 +92,8 @@ const LAB_ORIGINALS = {
   "/downloads/sgs-full-section-modulus-shin2608002943cm01-en.pdf": "d4310f5fb2f19e9db29e85d26b62bf791f7eea3d6314a659f4b80da42aea1a0e",
   "/downloads/sgs-full-section-modulus-shin2608002943cm02-en.pdf": "c5da3bf2bf06629d686244b9aa98571ac822bd7478fbc0a5c250b84ee6527475",
   "/downloads/phi-certificate-gfrp-90-series-2491wi03.pdf": "f5d68bd4bc5f6019e77758e6a3991c3c2fd18abbb236b1cc18981a4a0f00bf1e",
+  "/downloads/cabr-3star-green-building-certificate-gfrp-windows-cgp-035-original-zh.pdf": "49f0bda4bbe89edb930e446af4ac02304ed6aeb9028aaeadd9730ed1151bf9d1",
+  "/downloads/cabr-epd-carbon-footprint-gfrp-profiles-202532001-original-zh.pdf": "bbd48541076694446e793f57503ef7a6e5dcef92331ec9be8198d9e7b5fd2684",
   "/downloads/intertek-report-240821010SHF-001-turn-tilt-window.pdf": "d2d2fb6194516479df391c4ad10f2cce9c0af56b30aadee31508a00cd9c01bbf",
   "/downloads/intertek-report-240821010SHF-002-lift-sliding-door.pdf": "b14cb98ade80348ff3989f948a6a0d243403bbbe83eec09808fe22e21ec067ab",
   "/downloads/frp-pv-module-frame-material-performance-test-report-2025dacs20319-original-zh.pdf": "86c37a8406a61188cc883365f47e658edd3c2c10352759fdf4da49c4cfcd4ddc",
@@ -111,6 +113,11 @@ test("laboratory originals are published unaltered", () => {
   // The signed originals are the ones a buyer can check in Acrobat Reader.
   assert.equal(publishedFileFacts("/downloads/intertek-report-240821010SHF-001-turn-tilt-window.pdf").digitallySigned, true);
   assert.equal(publishedFileFacts("/downloads/frp-pv-module-frame-jotun-coating-tuv-test-report-cn24kz3a-002.pdf").digitallySigned, false);
+  // CNAS laboratory accreditation certificate is published unaltered as issued.
+  assert.equal(
+    publishedFileFacts("/downloads/cnas-iso-17025-laboratory-accreditation-l19536-en.pdf").sha256,
+    "f350379c56f9c8e434fb0c989d124e50a1d58e04f175e64dcefae1eda53ccd8b",
+  );
 });
 
 test("verification pages reach the sitemap, search, llms.txt and the AI context", async () => {

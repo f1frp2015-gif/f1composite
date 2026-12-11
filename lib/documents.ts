@@ -22,6 +22,7 @@ const ISSUERS: [RegExp, string][] = [
   [/\bSGS\b/, "SGS"],
   [/Passive House Institute|\bPHI\b/, "Passive House Institute"],
   [/\bCABR\b|China Academy of Building Research/, "CABR"],
+  [/\bCNAS\b|China National Accreditation Service/i, "CNAS"],
 ];
 
 function issuerOf(text: string): string | null {

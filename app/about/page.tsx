@@ -63,7 +63,17 @@ const publishedReports: Array<{
     ],
   },
   {
-    text: "CABR 3-star green building material certificate for the window range, and a CABR EPD and carbon-footprint report for GFRP profiles",
+    text: "CABR 3-star green building material certificate for 65/70/80/90-series windows, and CABR environmental impact and carbon-footprint statement for GFRP profiles",
+    links: [
+      { label: "Verify CABR CGP-035", href: "/resources/evidence/cabr-cgp-035" },
+      { label: "Verify CABR CFC-202532001", href: "/resources/evidence/cabr-cfc-202532001" },
+    ],
+  },
+  {
+    text: "CNAS ISO/IEC 17025:2017 laboratory accreditation CNAS L19536 for group testing laboratory Chongqing Fast Testing Technology Co., Ltd. (valid until 19 November 2029)",
+    links: [
+      { label: "Open CNAS L19536 (PDF)", href: "/downloads/cnas-iso-17025-laboratory-accreditation-l19536-en.pdf" },
+    ],
   },
 ];
 

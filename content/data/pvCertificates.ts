@@ -23,11 +23,19 @@ const dir = "/images/products/solar-certificates";
 export const pvCertificates: PvCertificate[] = [
   {
     src: `${dir}/frp-pv-module-frame-tuv-rheinland-certificate-ak-50644770.webp`,
-    alt: "TÜV Rheinland certificate of conformity AK 50644770 0001 for the GFF polymer composite PV module frame",
+    alt: "Page 1 of TÜV Rheinland certificate of conformity AK 50644770 0001 for the GFF polymer composite PV module frame",
     group: "frame",
-    kind: "Certificate",
+    kind: "Certificate (page 1)",
     reference: "TÜV Rheinland AK 50644770 0001",
-    caption: "Certificate of conformity to 2 PfG 2923/11.22 for five GFF frame sections, holder Chongqing Fengdu New Material Co., Ltd., 27 August 2024.",
+    caption: "Certificate of conformity to 2 PfG 2923/11.22, holder Chongqing Fengdu New Material Co., Ltd., issued 27 August 2024 (page 1 of 2).",
+  },
+  {
+    src: `${dir}/frp-pv-module-frame-tuv-rheinland-certificate-ak-50644770-page-2.webp`,
+    alt: "Page 2 of TÜV Rheinland certificate AK 50644770 0001 listing the five GFF composite PV frame models and 2 PfG 2923/11.22 ratings",
+    group: "frame",
+    kind: "Certificate (page 2)",
+    reference: "TÜV Rheinland AK 50644770 0001 — models",
+    caption: "Certified type designations GFF-SS-3023, GFF-SD-3018, GFF-SD-3023, GFF-SD-3320 and GFF-SD-3323: −40 °C to +85 °C, TI 90 °C, flammability V-0, 1,000 h damp heat and 2,000 h UV.",
   },
   {
     src: `${dir}/frp-pv-module-frame-tuv-rheinland-constructional-data-form.webp`,

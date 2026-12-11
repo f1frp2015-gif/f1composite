@@ -72,7 +72,7 @@ const rows = products.map((p) => {
 });
 const byShape = (shape) => rows.filter((r) => r.shape === shape);
 const spanFamilies = buildSpanTables();
-const epd = fallbackDownloads.find((d) => d.file === "/downloads/f1composite-epd-carbon-footprint-frp-profiles-2025.pdf");
+const epd = fallbackDownloads.find((d) => d.file === "/downloads/cabr-epd-carbon-footprint-gfrp-profiles-202532001-original-zh.pdf");
 const ul94 = pvFrameReports.find((r) => r.id === "sgs-gzmr260702529004");
 const author = authorsBySlug["yifan-liu"];
 const reviewer = authorsBySlug["haifeng-gong"];
@@ -1049,7 +1049,7 @@ page(`
   ${table({ head: ["Document", "Issuer and reference", "Tested or described", "Result or scope", "Date"], widths: ["40mm", "34mm", "auto", "auto", "20mm"], cls: "small", body: [
     ...profileEvidence.map((e) => { const r = resultsByFile.get(e.file); return [esc(e.title), esc(e.reference), r ? esc(r.tested) : esc(e.productLabel), r ? esc(r.result) : `<span class="small">${esc(e.scope)}</span>`, r ? `${esc(r.dateLabel)} ${esc(r.date)}` : "—"]; }),
     [esc(ul94.indexTitle), esc(`${ul94.issuer} ${ul94.reference}`), esc(ul94.tested), esc(ul94.result), `Issued ${esc(ul94.issued)}`],
-    ...(epd ? [[esc(epd.title), "CABR Certification Center", "Pultruded GFRP composite profile products, 1 m² functional unit", "Cradle-to-gate 33,934 g CO₂e/m²; cradle-to-grave 36,099 g CO₂e/m² (GB/T 24025, ISO 14067, PAS 2050)", "Issued 2025-04-30"]] : []),
+    ...(epd ? [[esc(epd.title), "CABR CFC-01(02)-202532001", "Pultruded GFRP composite profile, 1 t functional unit (Yancheng plant)", "Cradle-to-gate 3,609.32 kg CO₂ eq./t (raw materials 3,354.34; manufacturing & transport 254.99; ISO 14067, PAS 2050)", "Issued 2025-04-30"]] : []),
   ] })}
   <div class="cols2 top">
   ${h3("On request, with holder, number and scope")}

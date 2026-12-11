@@ -32,7 +32,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/resources/evidence",
 });
 
-const summary = `F1 Composite publishes ${engineeringEvidence.length} documents: SGS full-section modulus tests of ${e40Reports.map((report) => report.average).join(" and ")} GPa, a Passive House Institute window certificate at Uw 0.78 W/(m²·K), Intertek AS 2047 window and door reports, TÜV Rheinland and CPVT PV frame reports and an SGS UL 94 V-0 material test. Each result applies only to the item named in the document.`;
+const summary = `F1 Composite publishes ${engineeringEvidence.length} documents: SGS full-section modulus tests of ${e40Reports.map((report) => report.average).join(" and ")} GPa, a Passive House Institute window certificate at Uw 0.78 W/(m²·K), a CABR 3-Star Green Building Material window certificate, Intertek AS 2047 window and door reports, TÜV Rheinland and CPVT PV frame reports, an SGS UL 94 V-0 material test and a CABR profile carbon-footprint report. Each result applies only to the item named in the document.`;
 
 const baseNavItems = [
   { id: "reported-results", label: "Reported results" },

@@ -215,7 +215,7 @@ const hubDownloads = [
   "/downloads/f1composite-frp-profile-design-manual-2026-rev-b.pdf",
   "/downloads/f1composite-pu-gf-pultruded-mechanical-data.pdf",
   "/downloads/f1composite-wind-energy-pultruded-laminate-datasheet.pdf",
-  "/downloads/f1composite-epd-carbon-footprint-frp-profiles-2025.pdf",
+  "/downloads/cabr-epd-carbon-footprint-gfrp-profiles-202532001-original-zh.pdf",
 ];
 const designManualHref = hubDownloads[0];
 
