@@ -483,7 +483,7 @@ Tailwind 遇到主题里不存在的类名不会报错，只是不生成样式�
 | 中 | 隐私政策由法务审阅 | 待审阅 |
 | 高 | 在 GA4 把 `whatsapp_click`、`email_click`、`phone_click` 标为关键事件，再导入 Google Ads 作为次要转化 | 待操作 |
 | 高 | 设计手册 PDF：Rev. A 已于 2026-10 由 Rev. B 取代（`f1composite-frp-profile-design-manual-2026-rev-b.pdf`，由 `npm run build:manual` 从站内数据生成，见"设计手册"一节）。旧文件已删除，旧网址 301 跳转到新文件；下载页、设计指南、拉挤型材页、What is FRP、案例页、证据库、AI 知识数据和目录 seed 的链接已恢复；`withdrawnDownloads` 清空，noindex 规则删除；技术数据页和 seed 注明 Rev. B | 已完成 |
-| 高 | EPD 与绿色建材三星证书英文版把持证方写成 "F1 Composite Co., Ltd."，与 Intertek 报告上的 Fengdu New Material (Yancheng) Co., Ltd. 及法定主体不一致，需按原证书核对 | 待核实 |
+| 高 | EPD 与绿色建材三星证书英文版把持证方写成 "F1 Composite Co., Ltd."，与 Intertek 报告上的 Fengdu New Material (Yancheng) Co., Ltd. 及法定主体不一致：已于 2026-12-11 下线两份非官方英文摘要并设置 301 跳转，替换为 CABR 盖章原件 `CABR-01(02)-(2023)-CGP-035`（2026-09-01 监督换发，委托人/生产者重庆纤居，生产企业重庆风渡）与 `CABR-CFC-01(02)-202532001`（风渡盐城，功能单位 1 t，摇篮到大门 3,609.32 kg CO₂ eq./t），同步接入 `/resources/evidence` 核验页 | 已完成 |
 | 高 | 光伏页（`/products/frp-solar-mounting-systems`）摘录了 TÜV 报告 CN24KZ3A 002/003 的强度和保持率数值，下载页也写了 Intertek 窗报告的部分结果；TÜV 报告封面写明未经检测机构许可不得摘录复制，Intertek 报告也只允许整份复制。请向两家机构确认许可，或删去这些摘录。2026-09-25 业主决定暂时保留 | 暂时保留 |
 | 中 | 化学耐腐蚀选型页：需要树脂供应商授权的耐腐蚀数据或自测浸泡数据 | 待提供数据 |
 | 中 | 格栅载荷/挠度表页面：需要各格栅系列的载荷表（目前只有尺寸、重量和开孔率） | 待提供数据 |

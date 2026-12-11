@@ -81,7 +81,7 @@ export default function QualityTestingPage() {
     <PageSection id="scope" title="Start with document scope">
       <div className="max-w-[820px] space-y-[12px] text-f16 leading-golden text-t2">
         <p className="text-f18 text-t1">{commercialFacts.compliance}</p>
-        <p>A quality-management certificate describes a management-system scope; it does not establish the performance of every product. Request the current holder and scope for the proposed supply. Published technical references do not replace a project approval or a batch inspection report.</p>
+        <p>A quality-management certificate describes a management-system scope; it does not establish the performance of every product. Likewise, the group testing laboratory&apos;s <a href="/downloads/cnas-iso-17025-laboratory-accreditation-l19536-en.pdf" target="_blank" rel="noopener" className="font-semibold text-teal-text underline underline-offset-4 hover:text-teal">CNAS ISO/IEC 17025:2017 accreditation certificate (CNAS L19536, Chongqing Fast Testing Technology Co., Ltd., valid until 19 November 2029)</a> covers only the test methods listed in its attached CNAS schedule (verifiable at cnas.org.cn) and is not a blanket product approval. Request the current holder and scope for the proposed supply. Published technical references do not replace a project approval or a batch inspection report.</p>
       </div>
     </PageSection>
 

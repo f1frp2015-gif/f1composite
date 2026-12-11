@@ -130,13 +130,13 @@ const caseStudyData: Record<
     downloads: [
       {
         label: "3-Star Green Building Material Cert (PDF)",
-        href: "/downloads/f1composite-3star-green-building-cert-frp-windows-2025.pdf",
-        description: "CABR-01(02)-(2025)-CGP-035 — 3-Star Green Building Material rating for the 65/70/80/90-series pultruded GFRP-PU window family supplied to this project.",
+        href: "/downloads/cabr-3star-green-building-certificate-gfrp-windows-cgp-035-original-zh.pdf",
+        description: "CABR-01(02)-(2023)-CGP-035 — Official Chinese 3-Star Green Building Material certificate and annex (reissued 2026-09-01) for 65/70/80/90-series inward-opening tilt-and-turn GFRP-PU windows.",
       },
       {
         label: "EPD & Carbon Footprint Analysis (PDF)",
-        href: "/downloads/f1composite-epd-carbon-footprint-frp-profiles-2025.pdf",
-        description: "Environmental Product Declaration and life-cycle carbon-footprint analysis for the pultruded GFRP composite profile range, including chemical-resistance and durability data.",
+        href: "/downloads/cabr-epd-carbon-footprint-gfrp-profiles-202532001-original-zh.pdf",
+        description: "CABR Certification Center life-cycle environmental impact analysis and carbon-footprint calculation statement CABR-CFC-01(02)-202532001 (3,609.32 kg CO₂ eq./t cradle-to-gate for 1 t of GFRP profile).",
       },
       {
         label: "FRP Window & Door Catalog (PDF)",
@@ -174,13 +174,13 @@ const caseStudyData: Record<
     downloads: [
       {
         label: "3-Star Green Building Material Cert (PDF)",
-        href: "/downloads/f1composite-3star-green-building-cert-frp-windows-2025.pdf",
-        description: "CABR-01(02)-(2025)-CGP-035 — 3-Star Green Building Material rating for the 65/70/80/90-series pultruded GFRP-PU window family used on this project.",
+        href: "/downloads/cabr-3star-green-building-certificate-gfrp-windows-cgp-035-original-zh.pdf",
+        description: "CABR-01(02)-(2023)-CGP-035 — Official Chinese 3-Star Green Building Material certificate and annex (reissued 2026-09-01) for 65/70/80/90-series inward-opening tilt-and-turn GFRP-PU windows.",
       },
       {
         label: "EPD & Carbon Footprint Analysis (PDF)",
-        href: "/downloads/f1composite-epd-carbon-footprint-frp-profiles-2025.pdf",
-        description: "Environmental Product Declaration and life-cycle carbon-footprint analysis for the pultruded GFRP composite profile range — cradle-to-grave 36.1 kg CO₂e/m².",
+        href: "/downloads/cabr-epd-carbon-footprint-gfrp-profiles-202532001-original-zh.pdf",
+        description: "CABR Certification Center life-cycle environmental impact analysis and carbon-footprint calculation statement CABR-CFC-01(02)-202532001 — cradle-to-gate 3,609.32 kg CO₂ eq. per metric ton of GFRP profile.",
       },
       {
         label: "FRP Window & Door Catalog (PDF)",
@@ -223,8 +223,8 @@ const caseStudyData: Record<
       },
       {
         label: "EPD & Carbon Footprint Analysis (PDF)",
-        href: "/downloads/f1composite-epd-carbon-footprint-frp-profiles-2025.pdf",
-        description: "Environmental Product Declaration and carbon-footprint analysis for the pultruded GFRP composite profile range — cradle-to-grave 36.1 kg CO₂e/m².",
+        href: "/downloads/cabr-epd-carbon-footprint-gfrp-profiles-202532001-original-zh.pdf",
+        description: "CABR Certification Center life-cycle environmental impact analysis and carbon-footprint calculation statement CABR-CFC-01(02)-202532001 — cradle-to-gate 3,609.32 kg CO₂ eq. per metric ton of GFRP profile.",
       },
       {
         label: "PU-GF Pultruded Mechanical Data Sheet (PDF)",

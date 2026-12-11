@@ -160,6 +160,14 @@ const LEGACY_PATH_REDIRECTS = [
     "/downloads/f1composite-frp-profile-design-manual-2026.pdf",
     "/downloads/f1composite-frp-profile-design-manual-2026-rev-b.pdf",
   ],
+  [
+    "/downloads/f1composite-3star-green-building-cert-frp-windows-2025.pdf",
+    "/downloads/cabr-3star-green-building-certificate-gfrp-windows-cgp-035-original-zh.pdf",
+  ],
+  [
+    "/downloads/f1composite-epd-carbon-footprint-frp-profiles-2025.pdf",
+    "/downloads/cabr-epd-carbon-footprint-gfrp-profiles-202532001-original-zh.pdf",
+  ],
   ["/products", "/products/product-lines"],
   ["/products/frp-stake", "/products/fiberglass-stakes"],
   ["/products/frp-stakes", "/products/fiberglass-stakes"],
@@ -289,6 +297,18 @@ const nextConfig: NextConfig = {
       {
         source: "/downloads/f1composite-frp-profile-design-manual-2026.pdf",
         destination: "/downloads/f1composite-frp-profile-design-manual-2026-rev-b.pdf",
+        statusCode: 301,
+      },
+      // Replaced unofficial English summaries (December 2026) with the authentic
+      // CABR Chinese certificate (2026-09-01 surveillance reissue) and carbon-footprint scan.
+      {
+        source: "/downloads/f1composite-3star-green-building-cert-frp-windows-2025.pdf",
+        destination: "/downloads/cabr-3star-green-building-certificate-gfrp-windows-cgp-035-original-zh.pdf",
+        statusCode: 301,
+      },
+      {
+        source: "/downloads/f1composite-epd-carbon-footprint-frp-profiles-2025.pdf",
+        destination: "/downloads/cabr-epd-carbon-footprint-gfrp-profiles-202532001-original-zh.pdf",
         statusCode: 301,
       },
       // /products lands on the all-products hub the main navigation uses;

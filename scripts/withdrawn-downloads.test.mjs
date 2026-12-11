@@ -46,3 +46,24 @@ test("the replaced design manual Rev. A redirects to Rev. B", () => {
   assert.match(config.slice(at, at + 200), /destination: "\/downloads\/f1composite-frp-profile-design-manual-2026-rev-b\.pdf"/);
   assert.ok(!existsSync(join(root, "public/downloads/f1composite-frp-profile-design-manual-2026.pdf")), "the withdrawn Rev. A file should be gone");
 });
+
+test("retired unofficial CABR summaries redirect to the official Chinese originals", () => {
+  const config = read("next.config.ts");
+  const pairs = [
+    [
+      "/downloads/f1composite-3star-green-building-cert-frp-windows-2025.pdf",
+      "/downloads/cabr-3star-green-building-certificate-gfrp-windows-cgp-035-original-zh.pdf",
+    ],
+    [
+      "/downloads/f1composite-epd-carbon-footprint-frp-profiles-2025.pdf",
+      "/downloads/cabr-epd-carbon-footprint-gfrp-profiles-202532001-original-zh.pdf",
+    ],
+  ];
+  for (const [oldPath, newPath] of pairs) {
+    const at = config.indexOf(`source: "${oldPath}"`);
+    assert.ok(at > 0, `next.config.ts has no redirect for ${oldPath}`);
+    assert.ok(config.slice(at, at + 260).includes(`destination: "${newPath}"`), `${oldPath} does not redirect to ${newPath}`);
+    assert.ok(!existsSync(join(root, "public", oldPath)), `${oldPath} should be removed after deduplication`);
+    assert.ok(existsSync(join(root, "public", newPath)), `${newPath} must exist`);
+  }
+});

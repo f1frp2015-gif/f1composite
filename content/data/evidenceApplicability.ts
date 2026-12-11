@@ -2,7 +2,7 @@ import { engineeringEvidence, type EvidenceRecord } from "./engineeringEvidence"
 import { reportVerifications } from "./reportVerification";
 
 /** This revision describes applicability notes, never a new laboratory issue date. */
-export const applicabilityRevision = "2026-10-11";
+export const applicabilityRevision = "2026-12-11";
 
 export const structuralCategories = ["i-beam", "channel", "angle", "square-tube", "round-tube", "rod", "flat-bar"] as const;
 
@@ -118,11 +118,20 @@ export function assessDocumentApplicability(evidenceId: string, target: Evidence
     if (category && category !== "square-tube") return notApplicable("The SGS full-section report concerns a square-tube specimen. It does not verify round tubes or other section families.");
     return review("The report's specification and specimen dimensions need reconciliation. Neither size similarity nor an E40 label binds the report to a catalog section or resin.");
   }
-  if (["phi-2491wi03", "intertek-turn-tilt", "intertek-sliding", "window-catalog"].includes(record.id)) {
+  if (["phi-2491wi03", "cabr-cgp-035", "intertek-turn-tilt", "intertek-sliding", "window-catalog"].includes(record.id)) {
     if (category || (target.productPath && !["/products/frp-window-frames", "/products/window-door-profiles", "/products/fiberglass-windows-doors"].includes(target.productPath))) {
       return notApplicable("This document concerns a window or door configuration, not the selected structural profile.");
     }
     if (record.id === "window-catalog") return { status: "reference-only", reason: "Purchasing reference only. Each proposed window or door needs its own configuration and evidence check." };
+    if (record.id === "cabr-cgp-035") {
+      if (target.windowSeries && !["65", "70", "80", "90"].includes(target.windowSeries)) {
+        return notApplicable("This certificate covers the 65, 70, 80 and 90 series listed in its annex, not the selected series.");
+      }
+      if (target.openingType && target.openingType !== "turn-and-tilt") {
+        return notApplicable("This certificate covers inward-opening tilt-and-turn GFRP-PU windows as stated in its annex.");
+      }
+      return review("Confirm the Chinese 3-Star Green Building Material scope, named manufacturer, glazing build-up and target climate zone. It is not CE, NFRC or PHI certification.");
+    }
     const series = record.id === "phi-2491wi03" ? "90" : record.id === "intertek-turn-tilt" ? "80" : "140";
     if (target.windowSeries && target.windowSeries !== series) return notApplicable(`This document concerns series ${series}, not the selected series.`);
     if (record.id === "intertek-sliding" && target.openingType && target.openingType !== "lift-sliding") {
@@ -142,6 +151,12 @@ export function assessDocumentApplicability(evidenceId: string, target: Evidence
     const coating = record.id === "tuv-cn24kz3a-002" ? "Jotun Jota Solar CL" : record.id === "tuv-cn24kz3a-003" ? "B9986S" : null;
     if (coating && target.coating && target.coating !== coating) return notApplicable(`This coating-change report concerns ${coating}, not the selected coating.`);
     return review("Match the frame, material and coating to the original report. The other coating or a generic resin label does not establish equivalence.");
+  }
+  if (record.id === "cabr-cfc-202532001") {
+    if (target.formulationCode && !target.formulationCode.startsWith("PU-")) {
+      return notApplicable("The CABR environmental analysis models glass-fiber/polyurethane profile production at the Yancheng plant, not the selected non-PU formulation.");
+    }
+    return { status: "reference-only", reason: "Plant-level cradle-to-gate environmental and carbon-footprint reference per metric ton of GFRP profile (Yancheng plant, 2024 enterprise data), not a section mechanical approval or per-m² window EPD." };
   }
   if (record.id === "pu-gf-data") {
     if (target.formulationCode && !target.formulationCode.startsWith("PU-")) return notApplicable("The PU-GF material sheet does not establish properties of the selected non-PU formulation.");
