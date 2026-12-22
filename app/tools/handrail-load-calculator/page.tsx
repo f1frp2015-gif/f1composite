@@ -125,6 +125,7 @@ export default function HandrailLoadCalculatorPage() {
         groups={[
           { title: "Access systems", links: [
             { href: "/products/frp-handrail-systems", label: "FRP handrail systems" },
+            { href: "/technology/industrial-handrail-systems", label: "Industrial handrail systems compared" },
             { href: "/products/frp-ladders", label: "FRP fixed ladders" },
             { href: "/products/frp-stair-treads", label: "FRP stair treads" },
           ] },
