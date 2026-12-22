@@ -104,7 +104,7 @@ export const constructionApplications = [
     products: [
       { label: "Solar frames & mounting profiles", href: "/products/frp-solar-mounting-systems" },
       { label: "Cable tray support applications", href: "/applications/frp-cable-tray-supports" },
-      { label: "Cooling tower profile applications", href: "/applications/frp-cooling-tower-profiles" },
+      { label: "FRP cooling tower profiles", href: "/applications/frp-cooling-tower-profiles" },
     ],
     heading: "Coordinate supports with the roof and its equipment",
     paragraphs: [

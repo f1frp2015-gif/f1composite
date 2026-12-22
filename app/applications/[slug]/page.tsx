@@ -11,6 +11,7 @@ import AgricultureStakesApplication from "@/components/sections/AgricultureStake
 import CableTrayApplication from "@/components/sections/CableTrayApplication";
 import UtilityCrossarmApplication from "@/components/sections/UtilityCrossarmApplication";
 import PedestrianBridgeGuide, { bridgeFaqs, bridgeRfqHref } from "@/components/sections/PedestrianBridgeGuide";
+import CoolingTowerGuide, { coolingTowerFaqs } from "@/components/sections/CoolingTowerGuide";
 import RelatedLinks from "@/components/sections/RelatedLinks";
 import JsonLd from "@/components/seo/JsonLd";
 import { primaryImageObject } from "@/lib/imageSeo";
@@ -216,10 +217,21 @@ export default async function ApplicationDetailPage({ params }: PageProps) {
   }
 
   if (bridge) {
-    sections.push(
-      { id: "bridge-guide", label: "Specification guide", title: "FRP pedestrian bridge specification guide", content: () => <PedestrianBridgeGuide /> },
-      { id: "faq", label: "FAQ", title: "FRP pedestrian bridge questions", content: () => <FAQList items={bridgeFaqs} /> },
-    );
+    sections.push({ id: "bridge-guide", label: "Specification guide", title: "FRP pedestrian bridge specification guide", content: () => <PedestrianBridgeGuide /> });
+  }
+
+  const coolingTower = page.slug === "frp-cooling-tower-profiles";
+  if (coolingTower) {
+    sections.splice(1, 0, { id: "tower-guide", label: "Tower components", title: "What is an FRP cooling tower?", content: () => <CoolingTowerGuide /> });
+  }
+
+  const faq = bridge
+    ? { title: "FRP pedestrian bridge questions", items: bridgeFaqs }
+    : coolingTower
+      ? { title: "FRP cooling tower questions", items: coolingTowerFaqs }
+      : null;
+  if (faq) {
+    sections.push({ id: "faq", label: "FAQ", title: faq.title, content: () => <FAQList items={faq.items} /> });
   }
 
   const tone = (index: number): Tone => (index % 2 === 0 ? "white" : "muted");

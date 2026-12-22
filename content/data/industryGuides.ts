@@ -247,7 +247,7 @@ export const industryGuides = {
           checksTitle: "Confirm before selection",
           checks: ["Water chemistry, biocides and maximum temperature", "Long-duration loads, buckling and service deflection", "Connections, cut-edge treatment and replacement staging"],
           links: [
-            { label: "Cooling tower application guide", href: "/applications/frp-cooling-tower-profiles" },
+            { label: "FRP cooling tower components", href: "/applications/frp-cooling-tower-profiles" },
             { label: "FRP I-beams", href: "/products/fiberglass-structural-shapes/frp-i-beam" },
             { label: "FRP square tubes", href: "/products/fiberglass-structural-shapes/frp-square-tube" },
           ],

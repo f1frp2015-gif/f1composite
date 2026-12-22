@@ -377,7 +377,7 @@ export default async function IBeamPage() {
         <ApplicationCards cards={applications} />
         <p className="mt-[16px] flex flex-wrap gap-x-[24px] gap-y-[8px] text-f14 font-semibold text-teal-text">
           <Link href="/applications/frp-cooling-tower-profiles" className="underline underline-offset-4 hover:text-teal">
-            Cooling tower replacement and OEM members
+            FRP cooling tower members
           </Link>
           <Link href="/industries/infrastructure" className="underline underline-offset-4 hover:text-teal">
             Infrastructure and bridges
