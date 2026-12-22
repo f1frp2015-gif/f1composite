@@ -502,7 +502,7 @@ The foundation reports that the bridge body was factory-prefabricated in three s
 
 Our reading of that approach is that access should shape the bridge concept from the start. For a future mountain crossing, a design discussion would need to cover the delivery route, the space available beside the river and how the proposed sections could be handled. The relevant comparison is the complete journey from factory to installed structure.
 
-Prefabrication can move some work into a controlled production setting, but a project team still has to plan the interfaces with site construction. A concept drawing should therefore distinguish the supplied superstructure from the foundations, approaches and assembly work. The illustration accompanying this article explains that separation without claiming to reproduce Pengshui's erection procedure.
+Prefabrication can move some work into a controlled production setting, but a project team still has to plan the interfaces with site construction. A concept drawing should therefore distinguish the supplied superstructure from the foundations, approaches and assembly work. The illustration accompanying this article explains that separation without claiming to reproduce Pengshui's erection procedure. For the delivery options and design loads that apply to any material, see our guide to [prefabricated pedestrian bridges](/technology/prefabricated-pedestrian-bridge).
 
 ## Original design and construction credits
 

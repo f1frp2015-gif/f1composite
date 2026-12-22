@@ -161,6 +161,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/technology/fiberglass-rebar-vs-steel`, lastModified: "2026-09-21", changeFrequency: "monthly", priority: 0.85 },
     { url: `${BASE}/technology/frp-vs-steel-gratings`, lastModified: "2026-10-11", changeFrequency: "monthly", priority: 0.85 },
     { url: `${BASE}/technology/industrial-handrail-systems`, lastModified: "2026-12-21", changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/technology/prefabricated-pedestrian-bridge`, lastModified: "2026-12-21", changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/technology/molded-vs-pultruded-frp-grating`, lastModified: "2026-11-24", changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/technology/frp-vs-pvc-windows`, lastModified: "2026-10-26", changeFrequency: "monthly", priority: 0.85 },
     { url: `${BASE}/technology/china-alternative-to-strongwell-fiberline-exel`, lastModified: "2026-10-26", changeFrequency: "monthly", priority: 0.85 },
