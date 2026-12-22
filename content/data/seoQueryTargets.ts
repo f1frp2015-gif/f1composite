@@ -235,8 +235,8 @@ export const seoQueryTargets = [
     targetUrl: "/applications/frp-cooling-tower-profiles",
     primaryQuery: "FRP cooling tower profiles",
     intent: "commercial",
-    title: "FRP Cooling Tower Profiles | Replacement & OEM Supply",
-    description: "Specify FRP cooling tower profiles for replacement, new-tower OEM or maintenance access: member drawings, loads, water chemistry and component supply scope.",
+    title: "FRP Cooling Tower Profiles & Structural Components",
+    description: "FRP cooling tower profiles for frames, fan decks and access. See which tower parts are FRP, how it compares with steel and wood, and what to send for a quote.",
     supportingUrls: [
       "/products/fiberglass-structural-shapes/frp-square-tube",
       "/products/fiberglass-structural-shapes/frp-i-beam",

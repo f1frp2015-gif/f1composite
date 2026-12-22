@@ -276,7 +276,7 @@ export default async function SquareTubePage() {
           <Link href="/technology/frp-profile-machining" className="underline underline-offset-4 hover:text-teal">Specify cutting, drilled holes and machining tolerances</Link>
           <Link href="/technology/quality-testing#machining-records" className="underline underline-offset-4 hover:text-teal">Plan the inspection record</Link>
           <Link href="/resources/design-guides" className="underline underline-offset-4 hover:text-teal">Review fabrication and connection guidance</Link>
-          <Link href="/applications/frp-cooling-tower-profiles" className="underline underline-offset-4 hover:text-teal">Cooling tower specification inputs</Link>
+          <Link href="/applications/frp-cooling-tower-profiles" className="underline underline-offset-4 hover:text-teal">FRP cooling tower frames</Link>
         </p>
       </ProductSection>
 

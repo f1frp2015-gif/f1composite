@@ -426,11 +426,11 @@ export const applicationPages: ApplicationPage[] = [
   },
   {
     slug: "frp-cooling-tower-profiles",
-    lastModified: "2026-10-11",
-    title: "FRP Cooling Tower Profiles | Replacement & OEM Supply",
+    lastModified: "2026-12-21",
+    title: "FRP Cooling Tower Profiles & Structural Components",
     shortTitle: "FRP cooling tower profiles",
     description:
-      "Specify FRP cooling tower profiles for replacement, new-tower OEM or maintenance access: member drawings, loads, water chemistry and component supply scope.",
+      "FRP cooling tower profiles for frames, fan decks and access. See which tower parts are FRP, how it compares with steel and wood, and what to send for a quote.",
     h1: "FRP cooling tower profiles for wet and chlorinated service",
     intro:
       "Start with the tower task: replace existing members, supply profiles for a new-tower OEM, or provide maintenance-access components. F1 Composite supplies pultruded beams, tubes and angles to an agreed scope; member selection depends on loads, connections and the actual water-treatment exposure.",

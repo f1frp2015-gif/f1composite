@@ -392,7 +392,7 @@ export default function StandardProfilesPage() {
         <p className="mt-[16px] flex flex-wrap gap-x-[24px] gap-y-[8px] text-f14 font-semibold text-teal-text">
           <Link href="/products/custom-pultruded-profiles" className="underline underline-offset-4 hover:text-teal">Start a custom section</Link>
           <Link href="/resources/evidence#structural-design" className="underline underline-offset-4 hover:text-teal">Check report scope before specifying a grade</Link>
-          <Link href="/applications/frp-cooling-tower-profiles" className="underline underline-offset-4 hover:text-teal">Specify members for a cooling tower</Link>
+          <Link href="/applications/frp-cooling-tower-profiles" className="underline underline-offset-4 hover:text-teal">FRP cooling tower profiles</Link>
         </p>
       </PageSection>
 
