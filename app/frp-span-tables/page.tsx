@@ -218,6 +218,7 @@ export default function SpanTablesPage() {
             links: [
               { href: "/pultruded-frp-profiles", label: "All pultruded FRP profiles" },
               { href: "/products/fiberglass-structural-shapes", label: "Fiberglass structural shapes" },
+              { href: "/products/fiberglass-structural-shapes/frp-channel", label: "Fiberglass channel sizes" },
               { href: "/products/fiberglass-structural-shapes/frp-square-tube", label: "Fiberglass square tube sizes" },
               { href: "/products/fiberglass-structural-shapes/frp-tube", label: "Fiberglass round tube sizes" },
               { href: "/datasheets", label: "Profile datasheets and drawings" },
