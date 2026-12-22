@@ -253,7 +253,7 @@ export default function AustraliaSolarPage() {
             links: [
               { href: "/products/frp-solar-mounting-systems", label: "FRP solar mounting systems" },
               { href: "/products/custom-pultruded-profiles", label: "Custom solar mounting profiles" },
-              { href: "/products/fiberglass-structural-shapes", label: "Standard FRP structural profiles" },
+              { href: "/products/fiberglass-structural-shapes", label: "FRP structural shapes" },
             ],
           },
           {

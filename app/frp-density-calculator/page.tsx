@@ -346,7 +346,7 @@ export default function DensityPage() {
             { href: "/fiberglass-pultruded-profile-price", label: "Profile price estimator" },
           ] },
           { title: "Profiles", links: [
-            { href: "/products/fiberglass-structural-shapes", label: "Standard FRP structural profiles" },
+            { href: "/products/fiberglass-structural-shapes", label: "FRP structural shapes" },
             { href: "/products/fiberglass-structural-shapes/frp-square-tube", label: "FRP square tubes" },
             { href: "/datasheets", label: "Profile datasheets" },
           ] },

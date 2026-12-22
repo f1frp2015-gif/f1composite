@@ -239,7 +239,7 @@ export default function UsaRegionPage() {
             title: "Products",
             links: [
               { href: "/products/custom-pultruded-profiles", label: "Custom pultrusions" },
-              { href: "/products/fiberglass-structural-shapes", label: "Standard FRP structural profiles" },
+              { href: "/products/fiberglass-structural-shapes", label: "FRP structural shapes" },
               { href: "/products/frp-gratings", label: "Pultruded FRP gratings" },
               { href: "/products/frp-window-frames", label: "FRP window and door systems, 50–140 mm" },
             ],

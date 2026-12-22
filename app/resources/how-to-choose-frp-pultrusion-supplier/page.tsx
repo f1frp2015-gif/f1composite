@@ -233,7 +233,7 @@ export default function ChooseSupplierGuidePage() {
             title: "Products",
             links: [
               { href: "/pultruded-frp-profiles", label: "All pultruded FRP profiles" },
-              { href: "/products/fiberglass-structural-shapes", label: "F1-STRUX structural profiles" },
+              { href: "/products/fiberglass-structural-shapes", label: "FRP structural shapes" },
               { href: "/technology/china-alternative-to-strongwell-fiberline-exel", label: "China alternative to Strongwell and Exel" },
             ],
           },

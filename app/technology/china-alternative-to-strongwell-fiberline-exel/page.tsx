@@ -256,7 +256,7 @@ export default function ChinaAlternativePage() {
           {
             title: "Products",
             links: [
-              { href: "/products/fiberglass-structural-shapes", label: "F1-STRUX structural profiles" },
+              { href: "/products/fiberglass-structural-shapes", label: "FRP structural shapes" },
               { href: "/pultruded-frp-profiles", label: "All pultruded FRP profiles" },
             ],
           },

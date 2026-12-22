@@ -153,9 +153,9 @@ export const seoQueryTargets = [
     targetUrl: "/products/fiberglass-structural-shapes",
     primaryQuery: "fiberglass structural shapes",
     intent: "commercial",
-    title: "FRP & Fiberglass Structural Shapes — Sizes & Weights",
+    title: "Fiberglass & FRP Structural Shapes: Sizes & Weights",
     description:
-      "Compare 114 fiberglass structural shapes, also called GRP sections: beams, channels, angles, tubes, flat bars and rods, with sizes and weights.",
+      "Compare 114 FRP structural shapes, also called fiberglass or GRP sections: beams, channels, angles, tubes, flat bars and rods, with sizes and weights.",
     supportingUrls: [
       "/products/fiberglass-structural-shapes/frp-i-beam",
       "/products/fiberglass-structural-shapes/frp-channel",
