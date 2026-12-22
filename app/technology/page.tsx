@@ -216,6 +216,7 @@ export default function TechnologyPage() {
               { href: "/technology/polyurethane-pultrusion-windows", label: "Polyurethane pultrusion windows (GFRP-PU)" },
               { href: "/technology/frp-vs-steel-gratings", label: "FRP vs steel gratings" },
               { href: "/technology/industrial-handrail-systems", label: "Industrial handrail systems: steel, aluminum and FRP" },
+              { href: "/technology/prefabricated-pedestrian-bridge", label: "Prefabricated pedestrian bridges: materials and spans" },
               { href: "/technology/quality-testing", label: "Quality testing (EN 13706 / ASTM)" },
               { href: "/resources/design-guides", label: "Engineering design guides" },
               { href: "/resources/blog/engineers-most-asked-questions-pultruded-frp", label: "10 questions engineers ask before specifying FRP" },

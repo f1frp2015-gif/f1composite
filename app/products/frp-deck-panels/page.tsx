@@ -269,6 +269,7 @@ export default function FrpDeckPanelsPage() {
             links: [
               { href: "/applications/frp-bridge-deck-panels", label: "FRP bridge deck panels" },
               { href: "/applications/frp-pedestrian-bridge-superstructures", label: "Pedestrian bridge superstructures" },
+              { href: "/technology/prefabricated-pedestrian-bridge", label: "Prefabricated pedestrian bridges compared" },
               { href: "/industries/infrastructure", label: "Infrastructure applications" },
               { href: "/case-studies/beam-bridge", label: "Beam bridge design & verified case studies" },
             ],

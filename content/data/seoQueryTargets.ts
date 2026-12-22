@@ -751,6 +751,21 @@ export const seoQueryTargets = [
     ],
   },
   {
+    targetUrl: "/technology/prefabricated-pedestrian-bridge",
+    primaryQuery: "prefabricated pedestrian bridge",
+    intent: "comparison",
+    title: "Prefabricated Pedestrian Bridge: Materials & Spans",
+    description:
+      "Compare prefabricated pedestrian bridges in steel, FRP, aluminum, timber and concrete: spans, AASHTO loads, delivery options, quote scope and a buyer checklist.",
+    supportingUrls: [
+      "/applications/frp-pedestrian-bridge-superstructures",
+      "/applications/frp-bridge-deck-panels",
+      "/products/frp-deck-panels",
+      "/resources/blog/china-first-all-composite-truss-bridge-pengshui",
+      "/technology",
+    ],
+  },
+  {
     targetUrl: "/technology/molded-vs-pultruded-frp-grating",
     primaryQuery: "molded vs pultruded grating",
     intent: "comparison",
