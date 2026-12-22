@@ -737,6 +737,20 @@ export const seoQueryTargets = [
     ],
   },
   {
+    targetUrl: "/technology/industrial-handrail-systems",
+    primaryQuery: "industrial handrail systems",
+    intent: "comparison",
+    title: "Industrial Handrail Systems: Steel, Aluminum & FRP",
+    description:
+      "Compare industrial handrail systems in steel, aluminum and FRP: weight, strength and deflection under the same load, mounting types and OSHA 1910.29 dimensions.",
+    supportingUrls: [
+      "/products/frp-handrail-systems",
+      "/products/frp-access-platforms-stairs",
+      "/tools/handrail-load-calculator",
+      "/technology",
+    ],
+  },
+  {
     targetUrl: "/technology/molded-vs-pultruded-frp-grating",
     primaryQuery: "molded vs pultruded grating",
     intent: "comparison",

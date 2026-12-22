@@ -170,6 +170,7 @@ f1composite.com
 | `/technology/frp-vs-aluminum-windows` | "FRP vs aluminum window frames" | passive house aluminum 替代 | 窗框竞品对比 |
 | `/technology/frp-vs-pvc-windows` | "FRP vs PVC window frames" | 替换 PVC 选 FRP | 窗框竞品对比 |
 | `/technology/frp-vs-steel-gratings` | "FRP vs steel grating" | 化工厂格栅替代 | 格栅竞品对比 |
+| `/technology/industrial-handrail-systems` | "industrial handrail systems" | "industrial handrail" / "types of industrial handrails" / "OSHA industrial stair handrail" | 跨材料选型页（2026-12-21）：钢、铝、FRP 同荷载对比；数字由 `lib/handrailMaterialComparison.ts` 计算。与 `/products/frp-handrail-systems`（主词 "fiberglass handrail systems"，有流量，只微调）分词 |
 | `/technology/molded-vs-pultruded-frp-grating` | "molded vs pultruded grating" | "difference between molded and pultruded grating" | 两类格栅对比+何时选哪种；数据全部由两张规格表计算（2026-11-24） |
 
 ### Product family (按几何/品类找型材)

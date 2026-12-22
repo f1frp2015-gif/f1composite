@@ -252,7 +252,11 @@ export default function HandrailSystemsPage() {
               <Link href="/products/frp-ladders" className={link}>
                 fiberglass fixed ladder systems
               </Link>{" "}
-              page; for raw profile stock, use the round- and square-tube pages.
+              page; for raw profile stock, use the round- and square-tube pages. Still choosing a material? See{" "}
+              <Link href="/technology/industrial-handrail-systems" className={link}>
+                industrial handrail systems in steel, aluminum and FRP
+              </Link>
+              .
             </p>
             <MaterialTerminologyNote title="Specifying GRP handrails or guardrails?">
               These glass-reinforced systems are also called GRP handrails. A graspable handrail and an edge-protection guardrail serve different functions: confirm the layout, loading and connections before ordering. A material name alone does not establish system compliance.
