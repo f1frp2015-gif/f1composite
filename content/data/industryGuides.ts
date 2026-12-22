@@ -269,7 +269,7 @@ export const industryGuides = {
           checks: ["Cable load, future fill, route geometry and support spacing", "Bracket anchors, splices and concentrated maintenance loads", "Electrical, fire and hazardous-area requirements"],
           links: [
             { label: "Cable tray support guide", href: "/applications/frp-cable-tray-supports" },
-            { label: "FRP channels", href: "/products/fiberglass-structural-shapes/frp-channel" },
+            { label: "Fiberglass channel", href: "/products/fiberglass-structural-shapes/frp-channel" },
             { label: "Custom profiles", href: "/products/custom-pultruded-profiles" },
           ],
         },
@@ -341,7 +341,7 @@ export const industryGuides = {
           checks: ["Fixture loads, door cycles, vibration and allowable deflection", "Metal-interface bearing, bond or bolt detail and thermal movement", "Stone impact, cleanability, finish repair and applicable fire rules"],
           links: [
             { label: "Custom pultruded profiles", href: "/products/custom-pultruded-profiles" },
-            { label: "FRP channels", href: "/products/fiberglass-structural-shapes/frp-channel" },
+            { label: "Fiberglass channel", href: "/products/fiberglass-structural-shapes/frp-channel" },
           ],
         },
         {

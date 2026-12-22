@@ -41,7 +41,7 @@ const structureTypes = [
 
 const componentMap = [
   { element: "Columns and posts", products: [{ label: "Wide flange (WF) beams", href: "/products/fiberglass-structural-shapes/frp-wide-flange-beam" }, { label: "Square tubes", href: "/products/fiberglass-structural-shapes/frp-square-tube" }] },
-  { element: "Beams, bearers and stringers", products: [{ label: "I-beams", href: "/products/fiberglass-structural-shapes/frp-i-beam" }, { label: "Channels", href: "/products/fiberglass-structural-shapes/frp-channel" }] },
+  { element: "Beams, bearers and stringers", products: [{ label: "I-beams", href: "/products/fiberglass-structural-shapes/frp-i-beam" }, { label: "Fiberglass channel", href: "/products/fiberglass-structural-shapes/frp-channel" }] },
   { element: "Bracing and brackets", products: [{ label: "Angles", href: "/products/fiberglass-structural-shapes/frp-angle" }, { label: "Flat bars", href: "/products/fiberglass-structural-shapes/frp-flat-bar" }] },
   { element: "Deck and landings", products: [{ label: "Pultruded grating", href: "/products/frp-gratings" }, { label: "Molded grating", href: "/products/molded-frp-grating" }] },
   { element: "Grating hold-downs", products: [{ label: "Grating clips", href: "/products/frp-grating-clips" }] },

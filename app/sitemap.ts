@@ -108,7 +108,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/products/fiberglass-structural-shapes/frp-i-beam`, lastModified: "2026-11-24", changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/products/fiberglass-structural-shapes/frp-wide-flange-beam`, lastModified: "2026-11-24", changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/products/fiberglass-structural-shapes/frp-angle`, lastModified: "2026-10-11", changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/products/fiberglass-structural-shapes/frp-channel`, lastModified: "2026-11-04", changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/products/fiberglass-structural-shapes/frp-channel`, lastModified: "2026-12-21", changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/products/fiberglass-structural-shapes/frp-square-tube`, lastModified: "2026-11-25", changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/products/fiberglass-structural-shapes/frp-tube`, lastModified: "2026-11-25", changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/products/fiberglass-structural-shapes/frp-flat-bar`, lastModified: "2026-11-25", changeFrequency: "monthly", priority: 0.7 },

@@ -389,7 +389,7 @@ export const applicationPages: ApplicationPage[] = [
     ],
     related: [
       { href: "/products/rtrc-fiberglass-conduit", label: "RTRC fiberglass conduit" },
-      { href: "/products/fiberglass-structural-shapes/frp-channel", label: "FRP channels" },
+      { href: "/products/fiberglass-structural-shapes/frp-channel", label: "Fiberglass channel" },
       { href: "/products/fiberglass-structural-shapes/frp-angle", label: "FRP angles" },
       { href: "/products/custom-pultruded-profiles", label: "Custom pultruded profiles" },
       { href: "/industries/energy", label: "Energy applications" },
@@ -600,7 +600,7 @@ export const applicationPages: ApplicationPage[] = [
       "Target service life and UV/color requirements",
     ],
     related: [
-      { href: "/products/fiberglass-structural-shapes/frp-channel", label: "FRP channels" },
+      { href: "/products/fiberglass-structural-shapes/frp-channel", label: "Fiberglass channel" },
       { href: "/products/fiberglass-structural-shapes/frp-square-tube", label: "FRP square tubes" },
       { href: "/industries/energy", label: "Energy applications" },
       { href: "/case-studies/chongqing-rooftop-pv-frp-rail", label: "Rooftop PV rail case study" },
