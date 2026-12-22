@@ -18,17 +18,19 @@ import { e40EvidenceHref, e40Reports, e40TestMethod } from "@/content/data/e40Ev
 import { pageDates } from "@/content/data/pageDates";
 import { getSeoQueryTarget } from "@/content/data/seoQueryTargets";
 import { authorsBySlug, reviewerCredit } from "@/lib/authors";
+import { sectionRow } from "@/lib/catalog/sectionRows";
+import type { ShapeId } from "@/lib/catalog/shapes";
+import { buildProducts } from "@/lib/catalog/standardProfiles";
 import { productCovers, toolCovers } from "@/lib/covers";
 import { buildRfqHref } from "@/lib/rfq";
 import { buildPageMetadata, buildProductFamilyPageSchema, absoluteUrl, priceRangeFromWeights } from "@/lib/seo";
 
-// Real lightest/heaviest SKU across all 7 standard-profile families (rod Ø6
-// at 0.05 kg/m; SHS 240×240×12 square tube at 16.8 kg/m — see each
-// sub-category page's own size table). This hub page doesn't fetch the
-// catalog DB itself, so the band is pinned to these two real extremes rather
-// than derived live; update them if a new size ever pushes past either end.
-const CATALOG_WEIGHT_EXTREMES_KG_PER_M = [0.05, 16.8];
-const CATALOG_TOTAL_SKUS = "114";
+const catalog = buildProducts();
+const byWeight = [...catalog].sort((a, b) => a.weight - b.weight);
+const lightest = byWeight[0];
+const heaviest = byWeight[byWeight.length - 1];
+const CATALOG_WEIGHT_EXTREMES_KG_PER_M = [lightest.weight, heaviest.weight];
+const CATALOG_TOTAL_SKUS = String(catalog.length);
 const pagePath = "/products/fiberglass-structural-shapes";
 const seoTarget = getSeoQueryTarget(pagePath);
 const publishedAt = "2026-04-04";
@@ -48,6 +50,11 @@ const faqItems = [
     question: "What are FRP structural shapes?",
     answer:
       "FRP structural shapes are fiberglass-reinforced polymer members with a constant cross-section, such as I-beams, wide flange beams, channels, angles, square and round tubes, flat bars and rods. They are made by pultrusion, which gives continuous glass fibers along the length, and are used where corrosion, weight or electrical requirements make steel, aluminum or timber less suitable.",
+  },
+  {
+    question: "Which resin is used for FRP structural shapes?",
+    answer:
+      "Isophthalic polyester is the usual starting point for general structural shapes. Vinyl ester is considered for chemical exposure, immersion and marine work, and polyurethane for thin walls or parts loaded by fasteners. Fire-retardant versions are separate formulations with their own test evidence. State the chemicals, temperature and fire requirement with the section size.",
   },
   {
     question: "Which FRP structural shape suits columns or beams without bracing?",
@@ -114,7 +121,7 @@ const textLink = "font-semibold text-teal-text underline underline-offset-4 hove
 const keyFacts = [
   { label: "Section families", value: "I-beams and wide flanges, channels, angles, square and rectangular tubes, round tubes, flat bars and solid rods." },
   { label: "Catalog sizes", value: `${CATALOG_TOTAL_SKUS} sizes, from a Ø6 mm rod and a 12 × 3 mm flat bar up to 305 × 305 mm I-beams and 360 × 108 mm channels. Each family page lists dimensions, weights and section drawings.` },
-  { label: "Weight per meter", value: `${CATALOG_WEIGHT_EXTREMES_KG_PER_M[0]} kg/m for the Ø6 mm rod up to ${CATALOG_WEIGHT_EXTREMES_KG_PER_M[1]} kg/m for the 240 × 240 × 12 mm square tube.` },
+  { label: "Weight per meter", value: `${CATALOG_WEIGHT_EXTREMES_KG_PER_M[0]} kg/m for the Ø6 mm rod up to ${CATALOG_WEIGHT_EXTREMES_KG_PER_M[1]} kg/m for the ${heaviest.model.replace(/^I /, "").replaceAll("×", " × ")} mm wide flange section.` },
   { label: "Supply forms", value: `${supplyTerms.standardLengthM} m standard lengths, a cut list, or processed parts with drawing-controlled cutting, holes and end details. A section the catalog does not cover is developed from your drawing, up to 600 × 300 mm.` },
   { label: "Material", value: "E-glass reinforcement in polyester, vinyl ester or polyurethane resin. Chemical resistance depends on the resin and the exposure, so confirm compatibility for the service conditions." },
   { label: "Specification references", value: "EN 13706 grades E17 and E23, and ASTM D3917. They are specification references, not proof of blanket certification; confirm the report and scope that apply to the offered section." },
@@ -129,6 +136,39 @@ const keyFacts = [
   },
   { label: "Availability", value: commercialFacts.availability },
 ];
+
+// Representative catalog sizes for the chart: small, middle and large in each
+// family. Dimensions and masses come from the catalog; Ix from the same section
+// engine as the family size tables.
+const LB_PER_FT_PER_KG_PER_M = 0.671969;
+const chartFamilies = [
+  { slug: "frp-i-beam", name: "I-beam", models: ["I 76×38×6.4", "I 152×76×6.4", "I 200×100×10", "I 300×150×15"] },
+  { slug: "frp-wide-flange-beam", name: "Wide flange", models: ["I 305×305×12.7"] },
+  { slug: "frp-channel", name: "Channel", models: ["U 76×25×6.4", "U 152×43×6.4", "U 254×76×9.5", "U 360×108×18"] },
+  { slug: "frp-angle", name: "Angle", models: ["L 50×50×6", "L 76×76×6.4", "L 102×102×9.5", "L 152×152×12.7"] },
+  { slug: "frp-square-tube", name: "Square and rectangular tube", models: ["SHS 50×50×5", "SHS 100×100×6", "RHS 120×60×5", "SHS 152×152×9.5", "SHS 240×240×12"] },
+  { slug: "frp-tube", name: "Round tube", models: ["CHS 25×3", "CHS 50×5", "CHS 100×6", "CHS 150×8"] },
+  { slug: "frp-flat-bar", name: "Flat bar", models: ["FB 50×6", "FB 100×10", "FB 305×25"] },
+  { slug: "frp-rod", name: "Solid rod", models: ["Rod Ø12", "Rod Ø25", "Rod Ø50"] },
+] as const;
+const sizeChart = chartFamilies.map((family) => ({
+  ...family,
+  rows: family.models.map((model) => {
+    const product = catalog.find((item) => item.model === model);
+    const row = product && sectionRow(model, product.geometry.shape as ShapeId, product.geometry.dims, product.weight);
+    if (!product || !row) throw new Error(`Size chart row ${model} is not in the catalog`);
+    const mm = [row.d, row.b, row.t].filter((value): value is number => value != null);
+    const prefix = mm.length === 1 ? "Ø" : "";
+    return {
+      model,
+      mm: prefix + mm.join(" × "),
+      inches: prefix + mm.map((value) => (value / 25.4).toFixed(2)).join(" × "),
+      kgPerM: product.weight.toFixed(2),
+      lbPerFt: (product.weight * LB_PER_FT_PER_KG_PER_M).toFixed(2),
+      ix: row.Ix >= 100 ? Math.round(row.Ix).toLocaleString("en-US") : row.Ix >= 1 ? row.Ix.toFixed(1) : row.Ix.toFixed(2),
+    };
+  }),
+}));
 
 const quoteHref = buildRfqHref({
   source: "standard-profiles-hub",
@@ -236,13 +276,14 @@ export default function StandardProfilesPage() {
           { label: "Home", href: "/" },
           { label: "Products", href: "/products/product-lines" },
           { label: "Pultruded FRP Profiles", href: "/pultruded-frp-profiles" },
-          { label: "Standard Profiles" },
+          { label: "FRP Structural Shapes" },
         ]}
       />
       <PageNav
         items={[
           { id: "key-facts", label: "Key facts" },
           { id: "families", label: "Families" },
+          { id: "size-chart", label: "Size chart" },
           { id: "selection", label: "Choose a family" },
           { id: "supply", label: "Supply options" },
           { id: "tools", label: "Tools" },
@@ -272,6 +313,40 @@ export default function StandardProfilesPage() {
             <CoverCard href="/products/custom-pultruded-profiles" cover={productCovers["/products/custom-pultruded-profiles"]} title="Custom profiles" text="A section the catalog does not cover, developed from your drawing." facts={["Up to 600 × 300 mm"]} action="Start a custom profile" compact sizes="(max-width: 1024px) 50vw, 300px" />
           </li>
         </ul>
+      </PageSection>
+
+      <PageSection id="size-chart" title="FRP structural shapes size and weight chart" intro="Representative sizes from each family in millimeters and inches, with published nominal weight and the second moment of area Ix of the nominal section.">
+        <div className="overflow-x-auto rounded-card border border-border-default bg-white">
+          <table className="w-full min-w-[720px] text-left text-f14 leading-golden">
+            <caption className="sr-only">FRP structural shapes: representative sizes, weights and section stiffness by family</caption>
+            <thead className="bg-bg2 text-t1">
+              <tr>
+                {["Shape", "Size, mm", "Size, in", "Weight, kg/m", "Weight, lb/ft", "Ix, cm⁴"].map((heading) => (
+                  <th key={heading} scope="col" className="px-[18px] py-[12px]">{heading}</th>
+                ))}
+              </tr>
+            </thead>
+            {sizeChart.map((family) => (
+              <tbody key={family.slug} className="border-t border-border-default">
+                {family.rows.map((row, index) => (
+                  <tr key={row.model} className={index ? "border-t border-border-default" : undefined}>
+                    {index === 0 ? (
+                      <th scope="rowgroup" rowSpan={family.rows.length} className="px-[18px] py-[10px] align-top font-semibold">
+                        <Link href={`/products/fiberglass-structural-shapes/${family.slug}`} className={textLink}>{family.name}</Link>
+                      </th>
+                    ) : null}
+                    {[row.mm, row.inches, row.kgPerM, row.lbPerFt, row.ix].map((value, cell) => (
+                      <td key={cell} className="whitespace-nowrap px-[18px] py-[10px] text-t2">{value}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            ))}
+          </table>
+        </div>
+        <p className="mt-[16px] max-w-[900px] text-f14 leading-golden text-t2">
+          Inch values are conversions of the millimeter sizes. Depth, width and thickness are nominal. The family pages list every size with drawings; the <Link href="/tools/profile-finder" className={textLink}>profile finder</Link> filters all {CATALOG_TOTAL_SKUS}, and <Link href="/frp-span-tables" className={textLink}>FRP span tables</Link> give allowable uniform loads for beams, channels and tubes.
+        </p>
       </PageSection>
 
       <PageSection id="selection" title="Choose the family by the member's task" tone="muted" intro="These are starting points for selection. Capacity depends on the actual section, laminate, supports and connections; the family name does not establish a load rating.">

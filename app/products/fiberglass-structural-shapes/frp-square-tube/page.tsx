@@ -132,7 +132,7 @@ export default async function SquareTubePage() {
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Products", href: "/pultruded-frp-profiles" },
-          { label: "Standard Profiles", href: "/products/fiberglass-structural-shapes" },
+          { label: "FRP Structural Shapes", href: "/products/fiberglass-structural-shapes" },
           { label: "Square Tube" },
         ]}
       />

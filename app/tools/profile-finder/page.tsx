@@ -112,7 +112,7 @@ export default async function ProfileFinderPage() {
             { href: "/frp-density-calculator", label: "Density and weight calculator" },
           ] },
           { title: "Products", links: [
-            { href: "/products/fiberglass-structural-shapes", label: "Standard FRP structural profiles" },
+            { href: "/products/fiberglass-structural-shapes", label: "FRP structural shapes" },
             { href: "/products/custom-pultruded-profiles", label: "Custom pultrusions" },
             { href: "/pultruded-frp-profiles", label: "All pultruded FRP profiles" },
           ] },

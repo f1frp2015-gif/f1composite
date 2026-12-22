@@ -1803,7 +1803,7 @@ For a mine operator weighing a switch from steel or PE, the case rests on fewer 
     relatedLinks: [
       { label: "Fiberglass Pultruded Profile Price Estimator", href: "/fiberglass-pultruded-profile-price" },
       { label: "FRP vs Traditional Materials", href: "/technology/frp-vs-traditional-materials" },
-      { label: "Standard Profiles", href: "/products/fiberglass-structural-shapes" },
+      { label: "FRP Structural Shapes", href: "/products/fiberglass-structural-shapes" },
       { label: "Infrastructure", href: "/industries/infrastructure" },
       { label: "FRP Profile Calculator", href: "/frp-profile-calculator" },
     ],
@@ -2125,7 +2125,7 @@ Send the route drawing, cable schedule, support spacing, exposure, temperature a
     relatedLinks: [
       { label: "Infrastructure", href: "/industries/infrastructure" },
       { label: "Pedestrian & cycle beam bridge design guide", href: "/case-studies/beam-bridge" },
-      { label: "Standard Profiles", href: "/products/fiberglass-structural-shapes" },
+      { label: "FRP Structural Shapes", href: "/products/fiberglass-structural-shapes" },
       { label: "FRP Profile Calculator", href: "/frp-profile-calculator" },
     ],
     sourceLinks: [
@@ -3205,7 +3205,7 @@ F1 Composite supplies [pultruded fiberglass structural shapes](/products/fibergl
     ogChips: ["Material science", "Impact testing", "Comparison"],
     relatedLinks: [
       { label: "FRP vs Traditional Materials", href: "/technology/frp-vs-traditional-materials" },
-      { label: "Standard Profiles", href: "/products/fiberglass-structural-shapes" },
+      { label: "FRP Structural Shapes", href: "/products/fiberglass-structural-shapes" },
       { label: "I-Beam Profiles", href: "/products/fiberglass-structural-shapes/frp-i-beam" },
       { label: "Infrastructure Applications", href: "/industries/infrastructure" },
     ],

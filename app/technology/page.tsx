@@ -195,7 +195,7 @@ export default function TechnologyPage() {
             title: "Product references",
             links: [
               { href: "/pultruded-frp-profiles", label: "All pultruded FRP profiles" },
-              { href: "/products/fiberglass-structural-shapes", label: "Standard FRP structural profiles" },
+              { href: "/products/fiberglass-structural-shapes", label: "FRP structural shapes" },
               { href: "/products/custom-pultruded-profiles", label: "Custom pultrusions" },
               { href: "/products/frp-window-frames", label: "FRP window frames" },
               { href: "/products/frp-gratings", label: "Pultruded FRP grating" },

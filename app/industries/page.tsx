@@ -135,7 +135,7 @@ export default function IndustriesPage() {
             title: "Product families for every sector",
             links: [
               { href: "/pultruded-frp-profiles", label: "All pultruded FRP profiles" },
-              { href: "/products/fiberglass-structural-shapes", label: "Standard structural profiles" },
+              { href: "/products/fiberglass-structural-shapes", label: "FRP structural shapes" },
               { href: "/products/custom-pultruded-profiles", label: "Custom pultrusion services" },
               { href: "/products/frp-window-frames", label: "FRP window frames" },
               { href: "/products/frp-gratings", label: "Pultruded FRP grating" },
