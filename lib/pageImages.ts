@@ -48,6 +48,7 @@ export const ownedPhotoPlacements: Record<string, string[]> = {
   "/about": [owned("f1-composite-pultrusion-production-line-aerial.webp"), owned("f1-composite-pultrusion-hall-krauss-maffei-lines.webp")],
   "/what-is-frp": [owned("f1-composite-pultrusion-plant-floor.webp")],
   "/technology/pultrusion-process": [owned("f1-composite-pultrusion-plant-floor.webp")],
+  "/technology/industrial-handrail-systems": [owned("frp-factory-access-staircase-hero.webp")],
   "/products/pultrusion-carbon-fiber": [owned("f1-composite-pultrusion-hall-krauss-maffei-rows.webp")],
   "/products/frp-facade-panels": [owned("pultruded-frp-sunshade-plate-multilayer-fabric-e40.webp")],
   "/products/fiberglass-sheets": [owned("pultruded-fiberglass-sheet-black-surface.webp"), owned("pultruded-frp-sheet-formed-edge-sample.webp")],
@@ -132,6 +133,11 @@ export function routeImages(): Map<string, string[]> {
     "/images/products/molded-frp-grating/molded-grating-coastal-walkway.webp",
     "/images/products/pultruded-frp-grating/pultruded-grating-rooftop-walkway.webp",
     "/images/products/grating/catwalk-grating-panel-layout-detailing.webp",
+  ]);
+  add("/products/frp-handrail-systems", [
+    "/images/products/frp-handrail-systems/frp-square-handrail-system-layout.webp",
+    "/images/products/frp-handrail-systems/frp-round-handrail-system-components.webp",
+    "/images/products/frp-handrail-systems/frp-industrial-handrail-configurations-mounting.webp",
   ]);
   add("/resources/blog/phenolic-resin", [
     "/images/covers/blog/phenolic-industrial-applications-map.webp",

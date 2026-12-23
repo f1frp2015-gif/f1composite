@@ -170,7 +170,7 @@ f1composite.com
 | `/technology/frp-vs-aluminum-windows` | "FRP vs aluminum window frames" | passive house aluminum 替代 | 窗框竞品对比 |
 | `/technology/frp-vs-pvc-windows` | "FRP vs PVC window frames" | 替换 PVC 选 FRP | 窗框竞品对比 |
 | `/technology/frp-vs-steel-gratings` | "FRP vs steel grating" | 化工厂格栅替代 | 格栅竞品对比 |
-| `/technology/industrial-handrail-systems` | "industrial handrail systems" | "industrial handrail" / "types of industrial handrails" / "OSHA industrial stair handrail" | 跨材料选型页（2026-12-21）：钢、铝、FRP 同荷载对比；数字由 `lib/handrailMaterialComparison.ts` 计算。与 `/products/frp-handrail-systems`（主词 "fiberglass handrail systems"，有流量，只微调）分词 |
+| `/technology/industrial-handrail-systems` | "industrial handrail systems" | "industrial handrail" / "types of industrial handrails" / "OSHA industrial stair handrail" / "modular industrial handrail" | 跨材料与全构型深度选型页（2026-12-21 上线，2026-12-23 对标 Bedford ReadySeries 深度补强）：6 类厂区构型细分、焊接/管卡/免动火螺栓成套对比、圆管抓握与 4 in 球体填充规则、碳钢/316SS/铝/FRP 同荷载对比与 FRP 立柱刚度调优表（`lib/handrailMaterialComparison.ts`）、五国规范与 06 82 14 规范模板；与 `/products/frp-handrail-systems`（主词 "fiberglass handrail systems"，有流量，仅补强 KeyFacts、构型/供货模式与图版）分词，词簇见 `docs/seo/industrial-handrail-systems-keywords.md` |
 | `/technology/prefabricated-pedestrian-bridge` | "prefabricated pedestrian bridge" | "prefab footbridge" / "modular pedestrian bridge" | 跨材料选型页（2026-12-21）：钢、FRP、铝、木、混凝土；FRP 梁跨度由 `lib/pedestrianBridgeScreening.ts` 计算。只写 F1 供构件，不写供整桥。与 `/applications/frp-pedestrian-bridge-superstructures`（"FRP pedestrian bridge"，有流量，只微调）分词 |
 | `/technology/molded-vs-pultruded-frp-grating` | "molded vs pultruded grating" | "difference between molded and pultruded grating" | 两类格栅对比+何时选哪种；数据全部由两张规格表计算（2026-11-24） |
 

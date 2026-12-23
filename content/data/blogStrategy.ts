@@ -104,10 +104,52 @@ export const blogTopics: BlogTopic[] = [
     startHere: ["how-to-read-frp-grating-load-table", "how-to-install-frp-grating", "frp-handrail-guardrail-requirements-osha-ibc-iso-14122"],
     nextLinks: [
       { label: "Compare fiberglass grating systems", href: "/products/grating" },
+      { label: "Industrial handrail systems compared", href: "/technology/industrial-handrail-systems" },
       { label: "Handrail systems and components", href: "/products/frp-handrail-systems" },
       { label: "Fixed ladder specifications", href: "/products/frp-ladders" },
       { label: "Access geometry checker", href: "/tools/access-geometry-checker" },
     ],
+    engineeringGuide: {
+      title: "Engineering selection guide for industrial walkways, handrails and fixed ladders",
+      intro: "Specify industrial access structures as one connected load path—from deck grating and hold-down clips to guardrail posts, stair grab rails, base anchors and vertical ladder transitions.",
+      sections: [
+        {
+          heading: "1. Separate graspable stair handrails from edge-protection guardrails",
+          body: "Under OSHA 29 CFR 1910.29 and IBC Sections 1014–1015, horizontal platform guardrails sit at 42 in (1,067 mm) nominal height (1,100 mm minimum under EN ISO 14122-3), while stair handrails sit at 30–38 in (34–38 in IBC) with circular 1.25–2.0 in (32–51 mm) outside diameter and at least 2.25 in (57 mm) finger clearance. Open stairs installed since January 17, 2017 under OSHA require both a 42 in stair rail and a separate graspable handrail.",
+        },
+        {
+          heading: "2. Stiffness, post base moments and grating span checks",
+          body: "Pultruded EN 13706 E23 profiles have a longitudinal modulus of 23 GPa (about one ninth of carbon steel), so deflection governs both catwalk grating spans (check L/200 comfort and 300 lb point loads) and handrail post spacing. An 890 N (200 lb) top-rail load at 1,067 mm generates 0.95 kN·m of service base moment—always bolt guardrail posts into structural concrete, steel or FRP stringers, never into grating panels alone.",
+        },
+        {
+          heading: "3. Modular cold assembly, resin chemistry and cut-edge sealing",
+          body: "Pre-cut, pre-drilled bolted FRP kits assemble with standard hand tools and structural adhesive without field welding or hot-work permits. Match isophthalic polyester (with UV veil) to general outdoor and water-treatment service, upgrade to vinyl ester for acid and hypochlorite splash, and coat every shop-cut, field-cut or drilled edge with catalyzed sealing resin.",
+        },
+      ],
+      checklistTitle: "RFQ & drawing checklist for industrial access packages",
+      checklist: [
+        {
+          parameter: "Governing code & occupancy",
+          reference: "OSHA 1910.28/29 · IBC · EN ISO 14122 · AS 1657",
+          guidance: "State top-rail height, point/line loads, deflection limit, and whether 2-rail industrial or 4 in sphere infill applies.",
+        },
+        {
+          parameter: "Deck grating & clip schedule",
+          reference: "Section 06 74 13 · L/200 walk comfort",
+          guidance: "Specify molded mesh or pultruded bearing-bar span direction, clear span, anti-slip grit and 316SS clip count per panel.",
+        },
+        {
+          parameter: "Post mounting & base anchorage",
+          reference: "0.95 kN·m service moment (200 lb at 1,067 mm)",
+          guidance: "Choose top-mount foot bases or side-mount stringer fixing; confirm concrete edge distance and anchor designer of record.",
+        },
+        {
+          parameter: "Resin matrix & hardware",
+          reference: "EN 13706 E23 · Section 06 82 14",
+          guidance: "List chemicals, temperature, UV, fire-report requirement (ASTM E84 / UL 94) and metallic vs non-metallic fastener limits.",
+        },
+      ],
+    },
   },
   {
     slug: "cable-management",

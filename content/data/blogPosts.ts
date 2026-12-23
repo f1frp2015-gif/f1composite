@@ -5190,6 +5190,7 @@ If your project needs a different point on the density map (an E-CR glass lamina
     ],
     relatedLinks: [
       { label: "Fiberglass Handrail & Guardrail Systems", href: "/products/frp-handrail-systems" },
+      { label: "Industrial Handrail Systems: Steel, Aluminum & FRP", href: "/technology/industrial-handrail-systems" },
       { label: "FRP Fixed Ladders: OSHA and ISO 14122-4 Requirements", href: "/resources/blog/fixed-ladder-requirements-osha-iso-14122-4" },
       { label: "FRP Stair Treads", href: "/products/frp-stair-treads" },
       { label: "How to Install FRP Grating", href: "/resources/blog/how-to-install-frp-grating" },
@@ -5298,7 +5299,7 @@ The F1 catalog handrail systems list a 1,500 mm maximum post spacing, which line
 
 ## What to send with an RFQ
 
-Send a plan and elevations with every run, corner, gate and stair flight; the governing standard and edition; target height and post-spacing limit; the substrate and preferred fixing; toe protection; the exposure and any fire requirement; the color; and quantities with the delivery destination. See the [fiberglass handrail systems](/products/frp-handrail-systems) page for the catalog profiles and fittings, and pair the rail layout with the access ladders covered in our [fixed ladder requirements guide](/resources/blog/fixed-ladder-requirements-osha-iso-14122-4).`,
+Send a plan and elevations with every run, corner, gate and stair flight; the governing standard and edition; target height and post-spacing limit; the substrate and preferred fixing; toe protection; the exposure and any fire requirement; the color; and quantities with the delivery destination. See the [fiberglass handrail systems](/products/frp-handrail-systems) page for the catalog profiles and fittings, compare pipe stiffness across [industrial handrail systems](/technology/industrial-handrail-systems), and pair the rail layout with the access ladders covered in our [fixed ladder requirements guide](/resources/blog/fixed-ladder-requirements-osha-iso-14122-4).`,
   },
   {
     slug: "fixed-ladder-requirements-osha-iso-14122-4",
@@ -6113,6 +6114,7 @@ To choose between tray and ladder, and between FRP and metal, read the [cable tr
     ],
     relatedLinks: [
       { label: "Fiberglass Handrail & Guardrail Systems", href: "/products/frp-handrail-systems" },
+      { label: "Industrial Handrail Systems: Types, Materials & Codes", href: "/technology/industrial-handrail-systems" },
       { label: "FRP Guardrail Requirements: OSHA, IBC and ISO 14122-3", href: "/resources/blog/frp-handrail-guardrail-requirements-osha-ibc-iso-14122" },
       { label: "FRP Fixed Ladders: OSHA and ISO 14122-4 Requirements", href: "/resources/blog/fixed-ladder-requirements-osha-iso-14122-4" },
       { label: "FRP Fasteners and Fittings", href: "/products/frp-fasteners-fittings" },
@@ -6199,7 +6201,7 @@ UFGS 06 82 14 asks for materials to arrive in the manufacturer's marked bundles 
 
 Walk the whole run. Check every post for plumb and every rail for line and level, look for missing rivets or screws and uncured or squeezed-out adhesive, and confirm that anchors are tightened to the drawing. Every cut end should be sealed, with no sharp edges at fittings or end caps. Kick plates and gates should be complete. UFGS 06 82 14 also asks for a signed manufacturer's certification of installation and the manufacturer's instructions for care and maintenance, which make a good handover record on any project.
 
-To choose a system, compare the square- and round-tube options on our [fiberglass handrail and guardrail systems](/products/frp-handrail-systems) page, and send the layout, governing standard, base substrate and exposure through it for a project review.`,
+To choose a system, compare steel, aluminum and composite stiffness on our [industrial handrail systems](/technology/industrial-handrail-systems) guide, review the square- and round-tube options on our [fiberglass handrail and guardrail systems](/products/frp-handrail-systems) page, and send the layout, governing standard, base substrate and exposure through it for a project review.`,
   },
   {
     slug: "how-to-install-gfrp-rebar",

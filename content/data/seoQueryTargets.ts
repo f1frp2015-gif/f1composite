@@ -740,14 +740,17 @@ export const seoQueryTargets = [
     targetUrl: "/technology/industrial-handrail-systems",
     primaryQuery: "industrial handrail systems",
     intent: "comparison",
-    title: "Industrial Handrail Systems: Steel, Aluminum & FRP",
+    title: "Industrial Handrail Systems: Types, Materials & Codes",
     description:
-      "Compare industrial handrail systems in steel, aluminum and FRP: weight, strength and deflection under the same load, mounting types and OSHA 1910.29 dimensions.",
+      "Compare industrial handrail systems by plant configuration, modular vs welded build, steel, 316SS, aluminum and FRP stiffness, mounting and OSHA/IBC codes.",
     supportingUrls: [
       "/products/frp-handrail-systems",
       "/products/frp-access-platforms-stairs",
       "/tools/handrail-load-calculator",
       "/technology",
+      "/technology/frp-vs-traditional-materials",
+      "/resources/blog/frp-handrail-guardrail-requirements-osha-ibc-iso-14122",
+      "/resources/blog/how-to-install-frp-handrail",
     ],
   },
   {
