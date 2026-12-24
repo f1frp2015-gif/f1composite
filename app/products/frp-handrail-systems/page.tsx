@@ -5,11 +5,13 @@ import PageHeader from "@/components/layout/PageHeader";
 import PageNav from "@/components/layout/PageNav";
 import PageSection from "@/components/layout/PageSection";
 import ProductRfq from "@/components/products/ProductRfq";
+import KeyFacts from "@/components/sections/KeyFacts";
 import MaterialTerminologyNote from "@/components/sections/MaterialTerminologyNote";
 import RelatedLinks from "@/components/sections/RelatedLinks";
 import JsonLd from "@/components/seo/JsonLd";
 import { FAQList } from "@/components/ui/FAQ";
 import Figure from "@/components/ui/Figure";
+import { supplyTerms, weeks } from "@/content/data/company";
 import {
   frpHandrailCatalogSystems,
   frpHandrailManualImageAssets,
@@ -24,7 +26,9 @@ import { buildPageMetadata, buildProductFamilyPageSchema } from "@/lib/seo";
 const pagePath = "/products/frp-handrail-systems";
 const seoTarget = getSeoQueryTarget(pagePath);
 const publishedAt = "2026-04-04";
-const updatedAt = "2026-11-24";
+const updatedAt = "2026-12-23";
+const configurationSchematic =
+  "/images/products/frp-handrail-systems/frp-industrial-handrail-configurations-mounting.webp";
 const author = authorsBySlug["yifan-liu"];
 const reviewer = authorsBySlug["haifeng-gong"];
 
@@ -63,8 +67,77 @@ const specificationInputs = [
 ] as const;
 
 // Code rows with published preset values in the handrail load calculator (lib/guardrailLoads.ts).
-const codeRows = GUARD_LOAD_CASES.filter((item) => !item.userEntry && ["US", "EU", "UK", "CA"].includes(item.region));
+const codeRows = GUARD_LOAD_CASES.filter((item) => !item.userEntry && ["US", "EU", "UK", "CA", "AU"].includes(item.region));
 const kn = (value: number | null) => (value == null || value === 0 ? "—" : `${value} kN`);
+
+const applicationConfigurations = [
+  {
+    zone: "Platform, mezzanine and catwalk guardrails",
+    geometry: "2-rail or 3-rail horizontal runs (42 in ± 3 in OSHA; ≥ 1,100 mm EN ISO 14122-3) plus ≥ 100 mm (≥ 3.5 in) kick plate where tools or parts can drop.",
+    detailing: "Square 50 × 50 × 6.4 mm or round 50 × 5 mm tubes; side-mount posts to channel or I-beam stringers to preserve clear walkway width, or top-mount foot bases to concrete curbs.",
+  },
+  {
+    zone: "Industrial stair-rail systems and separate grab rails",
+    geometry: "Raked flights (30°–50° OSHA 1910.25; 20°–45° EN ISO 14122-3). New OSHA 1910.29(f) stair rails serving as guards need a ≥ 42 in top rail plus a separate handrail at 30–38 in (34–38 in IBC).",
+    detailing: "Adjustable 39°–180° square connectors or mitered/molded fittings on raked runs; add a round offset handrail (32–51 mm / 1.25–2.0 in OD) with ≥ 57 mm (2.25 in) finger clearance where circular graspability governs.",
+  },
+  {
+    zone: "Crossovers and pipe-rack service walkways",
+    geometry: "Continuous raked-to-horizontal transitions up, across and down over piping, conveyors, cable trays or containment bunds.",
+    detailing: "Continuous or elbowed top-rail transitions at landings so operators maintain unbroken hand support; never bolt posts to FRP grating panels alone.",
+  },
+  {
+    zone: "Fixed-ladder walk-through openings and gate bays",
+    geometry: "Step-through openings at elevated landings (OSHA 1910.29(b)(13) and EN ISO 14122-4) framed to prevent unprotected fall gaps.",
+    detailing: "Reinforced return posts spaced and drilled to accept a self-closing swing gate (with top and midrail protection) or an offset guardrail bay; chains do not replace a required gate.",
+  },
+  {
+    zone: "Public or mixed-occupancy 4-inch-sphere barriers",
+    geometry: "Areas governed by IBC §1015.4 public opening limits (no 4 in / 102 mm sphere up to 36 in) rather than the 21 in industrial equipment-platform exception.",
+    detailing: "Requires vertical pickets or molded FRP grating infill panels checked for the 50 lb on 1 ft² (0.22 kN) infill load and higher lateral wind/base reactions.",
+  },
+] as const;
+
+const environmentSelection = [
+  {
+    service: "Outdoor water treatment, coastal air and general washdown",
+    laminate: "EN 13706 E23 isophthalic polyester + UV inhibitor + polyester surfacing veil",
+    hardware: "Type 316 stainless steel bolts, rivets and base anchors; safety yellow or gray pigment",
+  },
+  {
+    service: "Acid splash, chlor-alkali, sodium hypochlorite and pickling",
+    laminate: "Vinyl ester resin + synthetic surfacing veil; vinyl-ester-sealed shop and field cuts",
+    hardware: "Type 316SS, Alloy C-276 or non-metallic fasteners matched to chemical concentration and temperature",
+  },
+  {
+    service: "High-voltage substations, switchgear yards and rail traction",
+    laminate: "Electrically non-conductive pultruded E-glass / thermoset tubes",
+    hardware: "FRP bolts, nuts and pinned joints where metallic hardware is restricted inside electrical clearances",
+  },
+  {
+    service: "Enclosed process halls, tunnels and fire-regulated corridors",
+    laminate: "Project-qualified fire-retardant polyester, FR vinyl ester or phenolic formulation",
+    hardware: "316SS fasteners; specimen-specific ASTM E84 or UL 94 test report confirmed per specified formulation on request",
+  },
+] as const;
+
+const supplyScopes = [
+  {
+    tag: "Scope A",
+    title: `${supplyTerms.standardLengthM} m stock lengths and fittings`,
+    body: `Pultruded square or round tubes in ${supplyTerms.standardLengthM} m lengths, kick plates, internal splices and molded BMC elbows, tees, crosses and foot bases for fabricators and plant maintenance crews cutting on site.`,
+  },
+  {
+    tag: "Scope B",
+    title: "Cut-and-drilled marked bolted kits",
+    body: "Rails, posts and kick plates pre-cut and pre-drilled to an approved layout drawing, part-marked against the BOM for cold hand-tool assembly on site without welding or hot-work permits.",
+  },
+  {
+    tag: "Scope C",
+    title: "Coordinated platform and stair package",
+    body: "Handrail kits consolidated on one export shipment and drawing revision with F1-STRUX framing beams, F1-GRID molded or pultruded grating, 316SS clips, stair treads and fixed ladders.",
+  },
+] as const;
 
 const faqItems = [
   {
@@ -101,6 +174,16 @@ const faqItems = [
     question: "Should I choose round or square FRP handrail?",
     answer:
       "Choose from the required handrail function, project geometry, fitting strategy, visual preference and approved load check. The round system uses molded tee, elbow and cross fittings; the square system uses internal splices and fabricated corner details. Do not swap components between the two catalog systems without a revised BOM.",
+  },
+  {
+    question: "Can a 50 × 50 mm square guardrail top rail serve as a stair handrail?",
+    answer:
+      "On horizontal platforms a 50 × 50 mm square tube functions as an edge-protection guardrail top rail, not a stair grab rail. Under OSHA 1910.29(f) for stair-rail systems installed on or after January 17, 2017, an open stair side needs a ≥ 42 in stair rail plus a separate graspable handrail at 30–38 in (34–38 in under IBC §1014.2). Circular handrails use 1.25–2.0 in (32–51 mm) outside diameter with at least 2.25 in (57 mm) finger clearance; non-circular Type I handrails under IBC §1014.3.1 are limited to a 4–6.25 in (102–160 mm) perimeter, which a 50 × 50 mm square tube (200 mm / 7.87 in perimeter) exceeds unless a separate round grab rail is bracketed inside.",
+  },
+  {
+    question: "Can FRP handrails be ordered as pre-cut bolted kits instead of 6 m stock lengths?",
+    answer:
+      "Yes. F1 supplies either 6 m stock tubes with loose splices and molded fittings for field cutting, or pre-cut, pre-drilled and part-marked bolted run kits built to an approved layout drawing and BOM. Catalog profile runs are produced to order in 4–8 weeks, assemble cold with standard hand tools and bonding adhesive without hot-work permits, and require every field cut or drilled hole to be sealed with compatible resin.",
   },
   {
     question: "What information is needed for an industrial FRP handrail quote?",
@@ -229,15 +312,45 @@ export default function HandrailSystemsPage() {
 
       <PageNav
         items={[
+          { id: "key-facts", label: "Key facts" },
           { id: "overview", label: "Overview" },
           { id: "specifications", label: "Specifications" },
           { id: "components", label: "Components" },
+          { id: "configurations", label: "Configurations & kits" },
           { id: "inputs", label: "Inputs" },
           { id: "code-requirements", label: "Code values" },
           { id: "handoff", label: "Order documents" },
           { id: "faq", label: "FAQ" },
           { id: "related", label: "Related" },
           { id: "quote", label: "Quote" },
+        ]}
+      />
+
+      <KeyFacts
+        title="Fiberglass handrail and guardrail systems: key facts"
+        tone="muted"
+        summary={`Fiberglass handrail and guardrail systems combine pultruded square or round FRP tubes, kick plates, splices, molded fittings and bases into bolted industrial edge protection. F1 Composite supplies ${supplyTerms.standardLengthM} m stock lengths or cut-and-drilled marked kits against an approved layout drawing and BOM, produced in ${weeks(supplyTerms.catalogLeadTimeWeeks)}.`}
+        facts={[
+          {
+            label: "Two catalog systems",
+            value: "Square-tube (50 × 50 × 6.4 mm rails with 38 × 38 × 6.4 mm internal splices) and round-tube (50 × 5 mm catalog notation with molded BMC elbows, tees, crosses and foot bases), both with 1,500 mm maximum catalog post spacing.",
+          },
+          {
+            label: "Plant configurations",
+            value: "Configured for horizontal platform, mezzanine and catwalk guardrails, raked stair-rail systems with separate round grab rails, crossover transitions, fixed-ladder landing gate bays and infill-protected walkways.",
+          },
+          {
+            label: "Bolted, no hot work",
+            value: "Thermoset FRP assemblies connect with mechanical fasteners and structural adhesive using standard hand tools, eliminating field welding, hot-work permits and post-weld coating touch-up.",
+          },
+          {
+            label: "Resin and hardware",
+            value: "EN 13706 E23 isophthalic polyester with UV inhibitor and surfacing veil for general outdoor service, vinyl ester for acid and chlorine splash, non-metallic fasteners for electrical clearances, and project-qualified FR grades on request.",
+          },
+          {
+            label: "Whole-assembly code check",
+            value: "Evaluated as a complete post, rail, fitting, base and anchor assembly against OSHA 29 CFR 1910.29, IBC / ASCE 7-22, EN ISO 14122-3:2016, BS 6180, NBC 4.1.5.14 or AS 1657:2018.",
+          },
         ]}
       />
 
@@ -316,7 +429,87 @@ export default function HandrailSystemsPage() {
         </div>
       </PageSection>
 
-      <PageSection id="inputs" title="Six inputs for a coordinated industrial handrail system" tone="muted">
+      <PageSection
+        id="configurations"
+        title="FRP industrial handrail configurations, mounting and supply modes"
+        tone="muted"
+        intro="Break the railing takeoff down by functional zone, post mounting condition, service exposure and delivery format before locking the BOM."
+      >
+        <div className="overflow-x-auto rounded-card border border-border-default bg-white">
+          <table className="w-full min-w-[760px] border-collapse text-left text-f14 leading-golden">
+            <caption className="sr-only">FRP industrial handrail and guardrail configurations by plant zone</caption>
+            <thead>
+              <tr className="border-b border-border-default bg-bg2">
+                {["Plant zone and function", "Code geometry to confirm", "FRP profile and connection detailing"].map((heading) => (
+                  <th key={heading} scope="col" className="px-[14px] py-[10px] font-semibold text-t1">{heading}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {applicationConfigurations.map((row) => (
+                <tr key={row.zone} className="border-b border-border-default align-top last:border-b-0">
+                  <th scope="row" className="w-[24%] px-[14px] py-[10px] font-semibold text-t1">{row.zone}</th>
+                  <td className="w-[38%] px-[14px] py-[10px] text-t2">{row.geometry}</td>
+                  <td className="px-[14px] py-[10px] text-t2">{row.detailing}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="mt-[24px]">
+          <Figure
+            number={4}
+            title="FRP joint architecture, post mounting options and export kit scopes"
+            note="Schematic · not to scale"
+            caption="Square internal-splice versus round molded-BMC joints, top-mounted foot base versus side-mounted stringer fixing, and F1's three export supply scopes. Final sections, bolts and anchorage follow the approved project drawing."
+          >
+            <div className="relative aspect-[16/10] bg-white">
+              <Image
+                src={configurationSchematic}
+                alt="Technical schematic comparing square internal-splice and round molded-fitting FRP handrails, top-mount foot base versus side-mount stringer connection, and three export kit supply scopes"
+                fill
+                sizes="(max-width: 1024px) 96vw, 1100px"
+                className="object-contain"
+              />
+            </div>
+          </Figure>
+        </div>
+
+        <div className="mt-[24px] grid grid-cols-1 gap-[16px] lg:grid-cols-3">
+          {supplyScopes.map((scope) => (
+            <article key={scope.tag} className="rounded-card border border-border-default bg-bg2 p-[20px]">
+              <p className="font-mono text-f12 uppercase tracking-[0.06em] text-t3">{scope.tag}</p>
+              <h3 className="mt-[4px] text-f18 font-bold text-t1">{scope.title}</h3>
+              <p className="mt-[8px] text-f14 leading-golden text-t2">{scope.body}</p>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-[24px] overflow-x-auto rounded-card border border-border-default bg-white">
+          <table className="w-full min-w-[720px] border-collapse text-left text-f14 leading-golden">
+            <caption className="sr-only">FRP handrail resin matrix and fastener selection by industrial environment</caption>
+            <thead>
+              <tr className="border-b border-border-default bg-bg2">
+                {["Industrial exposure", "Resin matrix and surface protection", "Fasteners and verification note"].map((heading) => (
+                  <th key={heading} scope="col" className="px-[14px] py-[10px] font-semibold text-t1">{heading}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {environmentSelection.map((row) => (
+                <tr key={row.service} className="border-b border-border-default align-top last:border-b-0">
+                  <th scope="row" className="w-[28%] px-[14px] py-[10px] font-semibold text-t1">{row.service}</th>
+                  <td className="w-[36%] px-[14px] py-[10px] text-t2">{row.laminate}</td>
+                  <td className="px-[14px] py-[10px] text-t2">{row.hardware}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </PageSection>
+
+      <PageSection id="inputs" title="Six inputs for a coordinated industrial handrail system">
         <ol className="grid grid-cols-1 gap-[12px] md:grid-cols-2 lg:grid-cols-3">
           {specificationInputs.map((input, index) => (
             <li key={input.title} className="rounded-card border border-border-default bg-white p-[20px]">
@@ -338,6 +531,7 @@ export default function HandrailSystemsPage() {
       <PageSection
         id="code-requirements"
         title="Industrial handrail system loads and heights by code"
+        tone="muted"
         intro="Values the handrail load calculator uses for each rule. They show what the completed system is checked against; they are not a rating of any catalog component."
       >
         <div className="overflow-x-auto rounded-card border border-border-default bg-white">
@@ -388,9 +582,16 @@ export default function HandrailSystemsPage() {
             </li>
           ))}
         </ol>
+        <p className="mt-[16px] max-w-[900px] text-f14 leading-golden text-t2">
+          Preparing a project manual? Download the editable three-part{" "}
+          <a href="/downloads/f1-frp-handrail-guide-specification.txt" className={link}>
+            Section 06 82 14 FRP handrail and guardrail guide specification (TXT)
+          </a>{" "}
+          and fill in the bracketed load, resin, mounting and submittal fields for your engineer of record.
+        </p>
       </PageSection>
 
-      <PageSection id="faq" title="Questions buyers ask">
+      <PageSection id="faq" title="Questions buyers ask" tone="muted">
         <FAQList items={faqItems} />
       </PageSection>
 

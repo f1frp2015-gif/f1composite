@@ -1,0 +1,145 @@
+F1 COMPOSITE - FRP INDUSTRIAL HANDRAIL & GUARDRAIL GUIDE SPECIFICATION (EDITABLE TEMPLATE)
+Revision: 2026-12-23
+Source page: https://www.f1composite.com/products/frp-handrail-systems
+
+HOW TO USE THIS TEMPLATE
+- Text in [square brackets] is a project input or option. Replace it or delete the line.
+- Heights, openings, loads, deflection limits, fire performance and anchorage safety
+  factors come from the governing code, the owner's specification and the engineer of
+  record. This template sets no project ratings of its own.
+- Delete the system paragraphs that do not apply (for example, square-tube internal-splice
+  or round-tube molded-fitting assemblies).
+- Section number: commercial specifications commonly use CSI MasterFormat 06 82 14
+  (Composite Railings / FRP Pipe and Tube Railings), matching US Department of Defense
+  UFGS 06 82 14. Use the section number your project manual requires.
+
+======================================================================================
+SECTION [06 82 14] - FIBERGLASS REINFORCED POLYMER (FRP) INDUSTRIAL HANDRAIL & GUARDRAIL SYSTEMS
+======================================================================================
+
+PART 1 - GENERAL
+
+1.1 SUMMARY
+  A. Section includes: pultruded fiberglass reinforced polymer (FRP / GRP) industrial
+     [guardrail systems], [stair-rail systems], [graspable stair and ramp handrails],
+     [kick plates / toe boards], [picket or grating infill panels], splices, molded or
+     fabricated fittings, post bases and assembly fasteners.
+  B. Supply format: [6 m stock profile lengths and loose fittings for field cutting]
+     [pre-cut, pre-drilled and part-marked bolted run kits per approved layout BOM].
+  C. Related sections:
+     1. FRP or steel access platforms, stairs and stringers: Section [___].
+     2. Molded and pultruded FRP grating and stair treads: Section [06 74 13 / ___].
+     3. Fiberglass fixed ladders: Section [___].
+     4. Concrete anchorage and non-shrink grout: Section [___].
+
+1.2 REFERENCES
+  A. Governing access and safety standard (select applicable edition):
+     1. [OSHA 29 CFR 1910.28 and 1910.29 - Walking-Working Surfaces and Fall Protection]
+     2. [IBC Chapter 10 (Sections 1014, 1015) and Chapter 16 (Section 1607.9) with ASCE/SEI 7]
+     3. [EN ISO 14122-3:2016 - Permanent Means of Access to Machinery: Stairs, Stepladders and Guard-Rails]
+     4. [BS 6180 / BS EN 1991-1-1 National Annex] [NBC Division B Article 4.1.5.14] [AS 1657:2018]
+  B. Pultruded structural profile reference: [EN 13706-1/-2/-3, Grade E23] [ASTM D3917 / D4385].
+  C. Concrete anchor testing: [ASTM E488/E488M] [ACI 318 Chapter 17], by anchor designer.
+  D. Surface burning characteristics (where specified): [ASTM E84] [UL 94], specimen-specific.
+
+1.3 SYSTEM GEOMETRY & DESIGN REQUIREMENTS
+  A. Functional classification by run (mark on drawings):
+     1. Platform, mezzanine and catwalk guardrails: top edge height [42 in +/- 3 in (1,067 mm)]
+        [1,100 mm minimum] above finished walking surface.
+     2. Stair-rail systems: top rail height [42 in (1,067 mm) minimum] above tread nosing line,
+        with [separate graspable handrail at 30-38 in / 34-38 in] and [2.25 in (57 mm) minimum]
+        finger clearance where required by the governing code.
+     3. Intermediate protection: [single midrail] [two intermediate rails] [picket or grating
+        infill stopping a 4 in (102 mm) / 19 in / 21 in / 500 mm sphere].
+     4. Toe board / kick plate: [100 mm / 3.5 in minimum] high, bottom gap [6 mm / 0.25 in or
+        10 mm maximum] above walking level.
+     5. Ladder and access openings: frame return posts for [self-closing swing gate by ___]
+        [offset guardrail bay]; flexible chains shall not substitute where code requires a gate.
+  B. Structural loads (applied to the completed assembly, including posts, joints and bases):
+     1. Top rail concentrated load: [200 lbf (0.89 kN)] [1.0 kN] [0.6 kN] [300 N/m x post spacing]
+        in any outward or downward direction.
+     2. Top rail uniform line load: [50 lbf/ft (0.73 kN/m)] [20 lbf/ft (0.29 kN/m) non-public
+        industrial] [0.74 kN/m] [0.35 kN/m], not combined with concentrated load unless required.
+     3. Midrail / infill load: [150 lbf (0.67 kN)] [50 lbf on 1 sq ft (0.22 kN)].
+     4. Toe board load: [50 lbf (0.22 kN)] [100 N].
+     5. Deflection limits: [top edge shall not drop below 39 in (991 mm) under 200 lbf downward
+        load per OSHA 1910.29(b)(4)] [horizontal deflection <= 30 mm under EN ISO 14122-3 test load]
+        [<= ___ mm].
+     6. Maximum post center-to-center spacing: [1,500 mm] [1,200 mm] [___ mm], verified by
+        calculation or full-assembly test.
+
+1.4 MATERIAL & ENVIRONMENTAL REQUIREMENTS
+  A. Resin matrix: [isophthalic polyester] [vinyl ester] [fire-retardant ATH polyester / VE]
+     selected for [listed chemicals, concentrations and continuous service temperature ___ deg C].
+  B. UV and surface protection: integral pigment in [safety yellow, RAL 1003 / ANSI Z535]
+     [industrial gray, RAL 7035] with UV inhibitor and synthetic surfacing veil.
+  C. Fire performance [delete if not required]: flame spread index [<= 25 per ASTM E84] tested
+     on the specified resin formulation; submit report naming holder, report number and scope.
+  D. Electrical exposure [delete if not required]: non-conductive FRP tubes with [316 stainless
+     steel] [non-metallic FRP] fasteners inside electrical clearance zones.
+
+1.5 SUBMITTALS & DESIGN RESPONSIBILITY
+  A. Shop drawings and marked BOM: plan and elevations showing every run, post spacing, rail
+     elevation, stair rake angle, splice location, corner/return detail, kick plate, mounting
+     type ([top-mounted foot base] [side-mounted stringer connection]) and part mark.
+  B. Product data: nominal tube dimensions, wall thicknesses, laminate grade (EN 13706 E23 or
+     agreed basis), fitting material, adhesive kit data and sealing resin instructions.
+  C. Engineering and anchorage boundary:
+     1. Railing component and kit supply by: [railing supplier].
+     2. Structural sizing check and seal for project loads by: [Engineer of Record / agreed party].
+     3. Base anchors and supporting concrete/steel/FRP substrate check by: [Engineer of Record].
+        [Where UFGS 06 82 14 applies: anchors verified for 4x design load in concrete and 6x in
+        masonry per ASTM E488.]
+  D. Acceptance package: batch/material inspection records, dimensional check against approved
+     BOM, packing list with part marks and installation/cut-sealing instructions.
+
+PART 2 - PRODUCTS
+
+2.1 SQUARE-TUBE FRP RAILING SYSTEM [delete if round-tube system is selected]
+  A. Top and middle rails: pultruded FRP square tube, nominal [50 x 50 x 6.4 mm] [___ mm].
+  B. Posts: pultruded FRP square tube, nominal [50 x 50 x 6.4 mm] [60 x 60 x 5 mm]
+     [75 x 75 x 6 mm] sized for post height, spacing and base moment.
+  C. Internal splices and corners: [38 x 38 x 6.4 mm] internal FRP insert splices, fabricated
+     90-degree angle fittings or adjustable [39 to 180 deg] stair-rake connectors as detailed.
+  D. Kick plate: corrugated/ribbed FRP profile, nominal [100 x 14 x 3 mm] with splice plates
+     and 90-degree corner angles.
+
+2.2 ROUND-TUBE FRP RAILING SYSTEM [delete if square-tube system is selected]
+  A. Posts, top rails and middle rails: pultruded FRP round tube, nominal [50 x 5 mm] [___ mm];
+     stair/offset graspable handrails [38 to 50 mm (1.5 to 1.97 in) OD] where circular
+     graspability applies.
+  B. Molded fittings: compression-molded BMC composite elbows, tees, crosses and foot bases
+     matched to tube outside diameter.
+  C. Kick plate: ribbed FRP profile, nominal [101 x 14 x 3 mm] with corner and straight splices.
+
+2.3 FASTENERS, ADHESIVES & CUT-EDGE SEALANT
+  A. Mechanical fasteners: [Type 316 stainless steel] [Alloy C-276] [FRP bolts/rivets], sized
+     and spaced per approved connection detail.
+  B. Structural bonding adhesive: two-part [epoxy / methacrylate / polyurethane] adhesive kit
+     supplied or specified for bonded splice and fitting joints.
+  C. Cut-edge sealant: catalyzed [vinyl ester / compatible] sealing resin for all shop-cut,
+     field-cut and field-drilled surfaces.
+
+PART 3 - EXECUTION
+
+3.1 STORAGE & HANDLING
+  A. Store bundled tubes, fittings and kick plates off the ground on level supports in a dry,
+     shaded area; store structural adhesives and sealing resins within manufacturer temperature
+     limits ([21 to 29 deg C / 70 to 85 deg F] where UFGS 06 82 14 governs).
+
+3.2 COLD INSTALLATION (NO HOT WORK)
+  A. Set end, corner and stair-transition posts first; align intermediate posts to string line.
+  B. Alignment tolerances: set posts plumb within [1.6 mm in 0.9 m (1/16 in per 3 ft)] and rails
+     level or parallel to stair rake within [6.4 mm in 3.7 m (1/4 in per 12 ft)].
+  C. Never anchor guardrail posts solely to FRP grating panels; bolt top-mount bases or
+     side-mount posts directly into structural concrete, steel or pultruded framing members.
+  D. Cut and drill with carbide or diamond tools using dust extraction; deburr holes and coat
+     every cut or drilled surface with sealing resin before assembly.
+  E. Bond and mechanically pin/bolt splices and fittings per approved drawing; do not apply
+     service or test loads until structural adhesive reaches full cure.
+
+3.3 HANDOVER INSPECTION
+  A. Verify post spacing, rail heights, stair finger clearance, kick-plate bottom gap, fastener
+     tightness, cured adhesive joints, sealed cut ends and smooth snag-free surfaces across
+     every run before opening the platform or stair to personnel.
+======================================================================================
