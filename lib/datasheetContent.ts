@@ -16,6 +16,13 @@
 // while noindex. Sizes without a span-table row get a title and description
 // that promise the DXF drawing and section data, not span loads.
 //
+// Search Console 90-day review (2026-12-25): keep the 17 sizes with Google
+// Search Console impressions in the 90 days to 2026-12-25 plus fb-100x6 from
+// the Bing-impression trio (18 sizes total). The 29 zero-impression pilot sizes
+// return to app/datasheets/layout.tsx's default noindex and leave sitemap.xml
+// so crawl budget concentrates on commercial product, application and guide
+// pages; every datasheet URL and DXF drawing stays online.
+//
 // scripts/submit-indexnow.mjs reads INDEXED_DATASHEET_SLUGS from this file's
 // source, so keep it a plain array of string literals.
 
@@ -27,54 +34,26 @@ import { approximateInches } from "@/lib/productInquiry";
 import { buildSpanTables, SPANS_MM, type SpanRow } from "@/lib/spanTables";
 
 export const INDEXED_DATASHEET_SLUGS: readonly string[] = [
+  // First batch (2026-09) sizes with 90-day Search Console impressions.
   "i-76x38x6-4",
-  "i-100x50x6",
   "i-152x76x6-4",
-  "i-200x100x10",
-  "i-240x120x12",
-  "i-300x150x15",
-  "u-76x38x6-4",
   "u-100x50x6",
   "u-152x43x6-4",
-  "u-200x60x8",
-  "u-240x72x8",
   "shs-25x25x3-2",
-  "shs-38x38x4-8",
-  "shs-50x50x5",
   "shs-75x75x6",
   "shs-100x100x6",
   "shs-152x152x9-5",
   "rhs-100x60x8",
   "rhs-120x60x5",
-  "chs-32x3",
-  "chs-50x4",
-  "chs-60x5",
-  "chs-76x6-4",
-  "chs-100x6",
-  // Second batch, 2026-10-23.
-  "i-120x60x6",
+  // Second batch (2026-10-23) sizes with 90-day Search Console impressions.
   "i-160x80x8",
   "i-305x305x12-7",
-  "u-50x25x5",
-  "u-100x30x6",
-  "u-120x50x6",
-  "u-150x40x6",
   "u-160x48x8",
-  "u-300x90x15",
-  "shs-60x60x5",
   "shs-100x100x8",
-  "shs-114x114x6",
-  "shs-160x160x8",
-  "shs-200x200x10",
-  "shs-240x240x12",
-  "rhs-80x60x5",
-  "chs-25x3",
-  "chs-38x3-2",
-  "chs-89x6-4",
   "chs-114x6-4",
-  // Third batch, 2026-11-09: sizes without a span table (angles and flat
-  // bars) that Bing already showed in search while they were noindex. They
-  // carry their DXF drawing, section data and size answers instead of loads.
+  // Third batch (2026-11-09): sizes without a span table (angles and flat
+  // bars) with Search Console or Bing impressions. They carry their DXF
+  // drawing, section data and size answers instead of loads.
   "l-50x50x6",
   "fb-200x15",
   "fb-100x6",

@@ -343,15 +343,18 @@ export default function DensityPage() {
           { title: "Other tools", links: [
             { href: "/tools", label: "All engineering tools" },
             { href: "/frp-profile-calculator", label: "FRP profile calculator" },
+            { href: "/tools/frp-unit-converter/kg-m-to-lb-ft", label: "Convert kg/m to lb/ft" },
             { href: "/fiberglass-pultruded-profile-price", label: "Profile price estimator" },
           ] },
           { title: "Profiles", links: [
             { href: "/products/fiberglass-structural-shapes", label: "FRP structural shapes" },
             { href: "/products/fiberglass-structural-shapes/frp-square-tube", label: "FRP square tubes" },
+            { href: "/products/thick-pultruded-fiberglass-plate", label: "Thick solid fiberglass plate" },
             { href: "/datasheets", label: "Profile datasheets" },
           ] },
           { title: "Material data", links: [
             { href: "/resources/technical-data", label: "FRP technical data" },
+            { href: "/technology/pultrusion-resin-systems", label: "Pultrusion resin systems" },
             { href: "/resources/blog/frp-density-fiberglass-profile-density-explained", label: "FRP density explained" },
             { href: "/technology/pultruded-profile-performance", label: "Pultruded profile performance" },
           ] },
