@@ -5,6 +5,7 @@ import PageHeader from "@/components/layout/PageHeader";
 import PageNav from "@/components/layout/PageNav";
 import PageSection from "@/components/layout/PageSection";
 import ToolSection from "@/components/layout/ToolSection";
+import { ToolNextSteps } from "@/components/tools/ToolNextSteps";
 import InnerCTA from "@/components/sections/InnerCTA";
 import RelatedLinks from "@/components/sections/RelatedLinks";
 import JsonLd from "@/components/seo/JsonLd";
@@ -84,6 +85,142 @@ const FACTOR_FAQ_ANSWERS: Record<ConversionQuantityId, string> = {
     "The exact NIST SP 811 definition 1 in = 25.4 mm raised to the fourth power (1 in⁴ = 416,231.4256 mm⁴). The table rounds to four significant figures; use the converter above for full precision.",
   "u-value":
     "The NIST SP 811 International Table Btu (1,055.05585262 J), 1 ft = 0.3048 m and Δ1 °F = 5/9 K. Converting units does not make an EN ISO 10077-1 Uw interchangeable with an NFRC 100 U-factor.",
+};
+
+const NEXT_STEPS_BY_QUANTITY: Record<
+  ConversionQuantityId,
+  {
+    title: string;
+    intro: string;
+    items: readonly { href: string; title: string; description: string }[];
+  }
+> = {
+  modulus: {
+    title: "Select an F1 catalog profile for your stiffness target",
+    intro: "Because pultruded FRP modulus (23 GPa / 3.34 Msi for EN 13706 E23) is lower than steel, deflection usually governs section choice before strength.",
+    items: [
+      {
+        href: "/tools/profile-finder",
+        title: "Filter 114 catalog profiles by Ix & weight",
+        description: "Shortlist standard I-beams, channels, tubes and angles by minimum moment of inertia, depth and linear mass.",
+      },
+      {
+        href: "/frp-profile-calculator",
+        title: "Check beam deflection & steel equivalent",
+        description: "Run bending, shear and Timoshenko deflection checks on published F1 sections using EN 13706 E23 modulus.",
+      },
+      {
+        href: "/pultruded-frp-profiles",
+        title: "Browse standard & custom FRP profiles",
+        description: "Compare 7 stock-die structural families or request a custom pultrusion die for your cross-section.",
+      },
+    ],
+  },
+  stress: {
+    title: "Compare laminate strengths and size an FRP section",
+    intro: "Match your converted MPa or ksi design stress against published EN 13706 E23 minimums and check whether deflection or buckling governs the member.",
+    items: [
+      {
+        href: "/resources/technical-data",
+        title: "Review F1 E23 laminate mechanical data",
+        description: "Compare longitudinal and transverse tensile, flexural, compressive and pin-bearing properties with ASTM / EN test methods.",
+      },
+      {
+        href: "/tools/profile-finder",
+        title: "Filter 114 standard FRP profiles",
+        description: "Search catalog beams, channels, tubes, angles, rods and flat bars by dimensions, weight and section stiffness.",
+      },
+      {
+        href: "/frp-profile-calculator",
+        title: "Check member bending, shear & deflection",
+        description: "Verify section utilization under ASCE/SEI 74-23 or CEN/TS 19101 screening factors and send an RFQ snapshot.",
+      },
+    ],
+  },
+  "mass-length": {
+    title: "Match your target kg/m or lb/ft to F1 catalog sections",
+    intro: "Filter published catalog weights across 114 pultruded shapes or estimate project pricing from linear mass and total meterage.",
+    items: [
+      {
+        href: "/tools/profile-finder",
+        title: "Filter 114 catalog sizes by max kg/m",
+        description: "Set a weight ceiling and minimum stiffness to compare standard FRP sections side by side with DXF downloads.",
+      },
+      {
+        href: "/fiberglass-pultruded-profile-price",
+        title: "Estimate budget price per meter",
+        description: "Get a planning price range per meter with quantity breaks from section weight and resin family.",
+      },
+      {
+        href: "/frp-density-calculator",
+        title: "Calculate kg/m from layup or CAD area",
+        description: "Estimate linear mass for custom pultruded cross-sections from roving, mat and resin fractions.",
+      },
+    ],
+  },
+  "line-load": {
+    title: "Check allowable spans and guardrail loads with your converted line load",
+    intro: "Apply your kN/m or lbf/ft distributed load directly to F1's published beam span tables or industrial handrail post checks.",
+    items: [
+      {
+        href: "/frp-span-tables",
+        title: "Check FRP beam, channel & tube span tables",
+        description: "Compare allowable uniform loads in kN/m over 1–6 m spans with L/180 to L/360 deflection limits.",
+      },
+      {
+        href: "/tools/handrail-load-calculator",
+        title: "Verify guardrail post & top-rail loads",
+        description: "Screen pultruded square and round guardrail posts against OSHA, IBC, EN ISO 14122-3, BS 6180 and AS 1657.",
+      },
+      {
+        href: "/tools/profile-finder",
+        title: "Shortlist F1 structural sections by Ix",
+        description: "Filter all 114 standard profiles by stiffness and weight, then request a project quotation.",
+      },
+    ],
+  },
+  inertia: {
+    title: "Filter F1 catalog profiles by second moment of area (Ix)",
+    intro: "Take your converted mm⁴ or in⁴ requirement straight into the catalog filter or beam deflection calculator.",
+    items: [
+      {
+        href: "/tools/profile-finder",
+        title: "Filter 114 catalog sections by minimum Ix",
+        description: "Find the lightest standard I-beam, channel or tube that meets your required second moment of area.",
+      },
+      {
+        href: "/frp-profile-calculator",
+        title: "Run full beam deflection & shear checks",
+        description: "Check bending and shear deflection on your selected F1 profile and compare against steel.",
+      },
+      {
+        href: "/frp-span-tables",
+        title: "Browse allowable-load span tables",
+        description: "Review pre-calculated uniform load tables across 1–6 m spans for standard F1 shapes.",
+      },
+    ],
+  },
+  "u-value": {
+    title: "Match your converted U-value to an F1 FRP window system",
+    intro: "Unit conversion alone does not translate EN ISO 10077-1 Uw to NFRC 100 U-factor; screen real frame and glazing build-ups below.",
+    items: [
+      {
+        href: "/technology/frp-u-value-calculator",
+        title: "Calculate whole-window Uw or NFRC U-factor",
+        description: "Model F1 65–95 series frames with double or triple low-e glazing against ENERGY STAR, IECC, Part L and PHI targets.",
+      },
+      {
+        href: "/products/frp-window-frames",
+        title: "Compare 9 FRP window & door systems",
+        description: "Review 50–140 mm pultruded series, PHI 2491wi03 Uw 0.78 certification, and profile vs finished-unit supply routes.",
+      },
+      {
+        href: "/ai/passive-house",
+        title: "Open Passive House window selector",
+        description: "Shortlist a pultruded frame series by climate zone, opening type and thermal target.",
+      },
+    ],
+  },
 };
 
 export default async function UnitConversionPage({ params }: PageProps) {
@@ -172,11 +309,18 @@ export default async function UnitConversionPage({ params }: PageProps) {
         ]}
       />
 
-      <PageNav items={[{ id: "tool", label: "Converter" }, { id: "table", label: `${from} to ${to} table` }, { id: "frp-values", label: "FRP values" }, { id: "faq", label: "FAQ" }]} />
+      <PageNav items={[{ id: "tool", label: "Converter" }, { id: "next-steps", label: "Select profiles" }, { id: "table", label: `${from} to ${to} table` }, { id: "frp-values", label: page.quantity === "stress" ? "FRP & steel values" : "FRP values" }, { id: "faq", label: "FAQ" }]} />
 
       <ToolSection label={`${from} to ${to} converter`}>
         <UnitConverter initialQuantity={page.quantity} initialFrom={page.from} initialValue="1" />
       </ToolSection>
+
+      <ToolNextSteps
+        id="next-steps"
+        title={NEXT_STEPS_BY_QUANTITY[page.quantity].title}
+        intro={NEXT_STEPS_BY_QUANTITY[page.quantity].intro}
+        items={NEXT_STEPS_BY_QUANTITY[page.quantity].items}
+      />
 
       <PageSection id="table" title={`${from} to ${to} conversion table`} tone="white">
         <p id="conversion-summary" className="mb-[18px] max-w-[820px] text-f16 leading-golden text-t2">
@@ -208,7 +352,12 @@ export default async function UnitConversionPage({ params }: PageProps) {
         )}
       </PageSection>
 
-      <PageSection id="frp-values" title={`FRP values in ${from} and ${to}`} intro="Reference values from the converter, converted with the same factors." tone="muted">
+      <PageSection
+        id="frp-values"
+        title={page.quantity === "stress" ? `FRP, steel and aluminum design strengths in ${from} and ${to}` : `FRP values in ${from} and ${to}`}
+        intro={page.quantity === "stress" ? "Published EN 13706 E17/E23 laminate minimums alongside ASTM A36, ASTM A992 / S355 steel and 6061-T6 aluminum yield strengths, converted with the same NIST SP 811 factor." : "Reference values from the converter, converted with the same factors."}
+        tone="muted"
+      >
         <div className="relative overflow-x-auto rounded-card border border-border-default bg-white">
           <table className="w-full min-w-[480px] border-collapse text-left text-f14">
             <thead>

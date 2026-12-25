@@ -24,8 +24,8 @@ import { buildWindowRfqHref } from "@/lib/windowInquiry";
 const updatedAt = "2026-11-24";
 
 const pagePath = "/products/frp-window-frames";
-const description = "Compare nine FRP window profile systems and 11 finished window and door families. Review configurations, catalogs and project supply scope.";
-export const metadata: Metadata = buildPageMetadata({ title: "FRP Window Frames & Profiles: 9 Fiberglass Window Systems", description, path: pagePath, image: "/products/frp-window-frames/opengraph-image" });
+const description = "FRP window frames in 9 pultruded systems (50–140 mm): PHI-certified Uw 0.78 90 series & AS 2047 data. Buy lineals to fabricate or finished windows & doors.";
+export const metadata: Metadata = buildPageMetadata({ title: "FRP Window Frames & Profiles: Uw 0.78 PHI & 9 Systems", description, path: pagePath, image: "/products/frp-window-frames/opengraph-image" });
 
 const profileQuote = buildWindowRfqHref({ mode: "profiles", source: "window-hub", productPath: pagePath });
 const finishedQuote = buildWindowRfqHref({ mode: "finished", source: "window-hub", productPath: pagePath });
@@ -140,7 +140,7 @@ export default function FenestrationSystemsPage() {
       groups={[
         { title: "Window and door products", links: [{ href: "/products/window-door-profiles", label: "Window and door profiles for fabricators" }, { href: "/products/fiberglass-windows-doors", label: "Finished fiberglass windows and doors" }, { href: "/products/frp-door-frames", label: "FRP door frame profiles" }, { href: "/products/frp-window-reinforcement", label: "Fiberglass reinforcement for uPVC windows" }] },
         { title: "Guides and tools", links: [{ href: "/resources/frp-windows-guide", label: "FRP windows: materials, fabrication and buying" }, { href: "/technology/polyurethane-pultrusion-windows", label: "Polyurethane pultrusion for windows" }, { href: "/technology/frp-u-value-calculator", label: "Whole-window U-value calculator" }, { href: "/ai/passive-house", label: "Passive House window selector" }] },
-        { title: "Evidence and markets", links: [{ href: "/resources/evidence", label: "Test reports and their scope" }, { href: "/technology/china-alternative-to-tencom-creative-pultrusions-windows", label: "Compared with North American window lineal suppliers" }, { href: "/regions/frp-passive-house-windows-germany", label: "Passive house windows: Germany" }, { href: "/industries/construction", label: "FRP in construction" }, { href: "/resources/downloads", label: "Data sheets and certificates" }] },
+        { title: "Evidence and markets", links: [{ href: "/resources/evidence", label: "Test reports and their scope" }, { href: "/regions/grp-windows-uk", label: "GRP windows: UK (Part L & Passivhaus)" }, { href: "/technology/china-alternative-to-tencom-creative-pultrusions-windows", label: "Compared with North American window lineal suppliers" }, { href: "/regions/frp-passive-house-windows-germany", label: "Passive house windows: Germany" }, { href: "/industries/construction", label: "FRP in construction" }, { href: "/resources/downloads", label: "Data sheets and certificates" }] },
       ]}
     />
 

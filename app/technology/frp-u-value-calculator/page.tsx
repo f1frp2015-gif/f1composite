@@ -237,23 +237,23 @@ export default function UValueCalculatorPage() {
 
       <ToolNextSteps
         id="next-steps"
-        title="Choose your window supply route"
-        intro="Use this simplified U-value result to discuss your target and assembly. It is not finished-window certification; confirm the required rating or test evidence for your project."
+        title="Match your U-value target to an F1 FRP window system"
+        intro="Use this screening result to compare F1's 65–90 series frame depths and choose between factory-direct lineals for fabrication or finished glazed units. Confirm project certification or hot-box evidence before release."
         items={[
           {
+            href: "/products/frp-window-frames#series",
+            title: "Compare 9 FRP window & door systems",
+            description: "Match your Uw or NFRC U-factor target against 50–140 mm pultruded series and PHI 2491wi03 (Uw 0.78) evidence.",
+          },
+          {
             href: "/products/window-door-profiles",
-            title: "Profiles for window fabricators",
-            description: "Review FRP profiles for local fabrication and discuss frame series, glazing and assembly requirements.",
+            title: "Lineals for window fabricators",
+            description: "Source pultruded frame, sash, mullion and glazing-bead profile sets with gaskets and BOM templates.",
           },
           {
             href: "/products/fiberglass-windows-doors",
             title: "Finished fiberglass windows and doors",
-            description: "Define opening sizes, quantities, project location and required evidence for a finished-unit quotation.",
-          },
-          {
-            href: "/resources/frp-windows-guide",
-            title: "FRP windows buyer guide",
-            description: "Compare supply options and the specification checks to complete before requesting a quote.",
+            description: "Send your opening schedule, glazing build-up, project climate and required test reports for quotation.",
           },
         ]}
       />

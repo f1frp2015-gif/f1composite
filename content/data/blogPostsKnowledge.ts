@@ -538,7 +538,7 @@ Industrial buildings use fiberglass on roofs in two ways:
 
 ## FRP products for roof areas
 
-F1 Composite does not make GRP roofing laminates or roof deck systems. For industrial roofs it supplies pultruded components: [structural FRP deck panels](/products/frp-deck-panels) and [FRP grating](/products/frp-gratings) for rooftop walkways, [fiberglass siding panels](/products/fiberglass-siding-panels) for walls, and [rooftop solar supports](/products/frp-solar-mounting-systems). Each roof application is reviewed for loads, uplift, fire class and local approval.`,
+F1 Composite does not make GRP roofing laminates or roof deck systems. For industrial roofs it supplies pultruded components: [structural FRP deck panels](/products/frp-deck-panels) and [pultruded FRP grating](/products/frp-gratings) for rooftop walkways, [fiberglass siding panels](/products/fiberglass-siding-panels) for walls, and [rooftop solar supports](/products/frp-solar-mounting-systems). Each roof application is reviewed for loads, uplift, fire class and local approval.`,
   },
   {
     slug: "fiberglass-utility-poles-guide",

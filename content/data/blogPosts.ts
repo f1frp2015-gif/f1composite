@@ -613,7 +613,7 @@ For published laminate values and test methods, use the [FRP technical data page
 
 ## Where fiberglass reinforced plastic is used
 
-GFRP is valuable where corrosion, weight, electrical isolation, or thermal bridging creates a lifecycle penalty for metal. [Structural shapes](/products/fiberglass-structural-shapes) and [gratings](/products/frp-gratings) support chemical plants, wastewater facilities, cooling towers, marine walkways, pedestrian bridges, rooftop equipment, and substations, usually with [stair treads](/products/frp-stair-treads) and [handrails](/products/frp-handrail-systems) on the same access routes. Pultruded window profiles combine structural stability with low thermal conductivity. Custom pultrusions create [cable-tray supports](/applications/frp-cable-tray-supports), façade components, solar rails, transportation parts, and reinforcement inserts that consolidate several metal pieces into one section.
+GFRP is valuable where corrosion, weight, electrical isolation, or thermal bridging creates a lifecycle penalty for metal. [Structural shapes](/products/fiberglass-structural-shapes) and [FRP gratings](/products/grating) support chemical plants, wastewater facilities, cooling towers, marine walkways, pedestrian bridges, rooftop equipment, and substations, usually with [stair treads](/products/frp-stair-treads) and [handrails](/products/frp-handrail-systems) on the same access routes. Pultruded window profiles combine structural stability with low thermal conductivity. Custom pultrusions create [cable-tray supports](/applications/frp-cable-tray-supports), façade components, solar rails, transportation parts, and reinforcement inserts that consolidate several metal pieces into one section.
 
 The material is not automatically the best answer for every project. Steel remains efficient where stiffness, very high temperature, or established fabrication infrastructure dominates. Aluminum may be preferable when ductility and familiar recycling routes control. The useful question is not “is fiberglass reinforced plastic better?” but “which service requirement creates enough value to justify this laminate and process?”
 
@@ -2974,10 +2974,10 @@ For specifiers weighing FRP against traditional materials on lifecycle grounds, 
       "Glass fibers themselves do not burn, but fiberglass products can contain combustible resin, binder or facing. Fibreglass is the British spelling of the same material. For FRP or GRP profiles, assess the complete product: ASTM E84 measures surface burning, while BS EN 13501-1 classifies reaction to fire. Neither establishes a structural fire-resistance duration.",
     category: "Technical Guide",
     date: "2026-04-06",
-    updatedAt: "2026-11-04",
+    updatedAt: "2026-12-25",
     readTime: "10 min",
     excerpt:
-      "Does fiberglass burn, and is fibreglass flammable? Compare glass fibers, insulation and FRP resin, then learn what fire ratings actually prove.",
+      "Does fiberglass burn, and is fibreglass flammable? Separate building glass-wool insulation from structural FRP/GRP profiles and compare ASTM E84, UL 94 and BS EN 13501-1 fire ratings.",
     authorName: "F1 Composite Editorial Team",
     authorType: "Organization",
     authorRole: "Technical content and sourcing guidance",
@@ -3006,11 +3006,14 @@ For specifiers weighing FRP against traditional materials on lifecycle grounds, 
       "Match the test report to the formulation, thickness and installation being supplied.",
     ],
     ogDescription:
-      "Glass fibers do not burn; resin, binder and facings can. See what ASTM E84 and EN 13501-1 classify for FRP and GRP profiles, and what neither test proves.",
+      "Glass fibers do not burn, unlike insulation facings or polymer resin. Compare glass wool vs structural FRP/GRP profiles (ASTM E84 Class A, UL 94, EN 13501-1).",
     ogChips: ["Glass vs resin", "Insulation vs FRP", "Fire test scope"],
     relatedLinks: [
       { label: "What is FRP? Fiberglass and GRP explained", href: "/what-is-frp" },
       { label: "Pultrusion resin selection", href: "/technology/pultrusion-resin-systems" },
+      { label: "Fire-retardant rail profiles", href: "/products/fire-retardant-rail-profiles" },
+      { label: "RTRC fiberglass conduit", href: "/products/rtrc-fiberglass-conduit" },
+      { label: "FRP grating: molded and pultruded", href: "/products/grating" },
       { label: "Fiberglass structural shapes", href: "/products/fiberglass-structural-shapes" },
       { label: "Pultruded FRP grating", href: "/products/frp-gratings" },
       { label: "Product-specific test evidence", href: "/resources/evidence" },
@@ -3067,6 +3070,8 @@ For specifiers weighing FRP against traditional materials on lifecycle grounds, 
 | Fiberglass reinforced plastic, FRP or GRP | Glass reinforcement embedded in polymer resin | The resin can burn; assess the complete laminate and its test evidence |
 
 The cover photograph shows a woven reinforcement, not a tested structural laminate. For terminology and product forms, see [FRP, fiberglass and GRP explained](/what-is-frp). A material name alone is not a fire specification.
+
+Sourcing flame-retardant pultruded composites rather than building insulation? Review project-scoped options for [fire-retardant rail profiles](/products/fire-retardant-rail-profiles), [RTRC fiberglass conduit](/products/rtrc-fiberglass-conduit), [molded and pultruded FRP grating](/products/grating) and [pultrusion resin systems](/technology/pultrusion-resin-systems) (including [phenolic resin](/resources/blog/phenolic-resin) and flame-retardant polyester or vinyl ester formulations), or inspect [published fire and mechanical test reports](/resources/evidence).
 
 ## Is fibreglass flammable?
 
@@ -3151,7 +3156,7 @@ For reaction-to-fire classifications, identify the applicable BS EN 13501-1 repo
 
 ## Specifying pultruded fiberglass profiles for a project
 
-For a fiberglass structural shape, [FRP grating](/products/frp-gratings) or custom section, begin with the required fire performance and the drawing. Do not choose a resin name first and assume the rating will follow. The procurement review should answer these questions:
+For a fiberglass structural shape, [FRP grating](/products/grating) or custom section, begin with the required fire performance and the drawing. Do not choose a resin name first and assume the rating will follow. The procurement review should answer these questions:
 
 - **Product identity:** Does the report identify the formulation, reinforcement, thickness, surface treatment and product being offered?
 - **Test scope:** Are the method, edition, laboratory, specimen arrangement and reported result visible?
@@ -3161,7 +3166,7 @@ For a fiberglass structural shape, [FRP grating](/products/frp-gratings) or cust
 
 These questions help distinguish a useful report from a rating copied into a sales table. They also make comparisons between quotations more meaningful: two offers with the same resin-family label may describe different materials and different evidence.
 
-F1 Composite supplies [pultruded fiberglass structural shapes](/products/fiberglass-structural-shapes), [custom pultruded profiles](/products/custom-pultruded-profiles), [FRP grating](/products/frp-gratings), [FRP stair treads](/products/frp-stair-treads) and [FRP cable tray supports](/applications/frp-cable-tray-supports). For a project with fire requirements, send the section drawing, intended use, installation details and required classification for review. Available documents must be checked against the proposed product; this article assigns no blanket fire rating to the F1 range.
+F1 Composite supplies [pultruded fiberglass structural shapes](/products/fiberglass-structural-shapes), [custom pultruded profiles](/products/custom-pultruded-profiles), [FRP grating](/products/grating), [fire-retardant rail profiles](/products/fire-retardant-rail-profiles), [RTRC fiberglass conduit](/products/rtrc-fiberglass-conduit), [FRP stair treads](/products/frp-stair-treads) and [FRP cable tray supports](/applications/frp-cable-tray-supports). For a project with fire requirements, send the section drawing, intended use, installation details and required classification for review. Available documents must be checked against the proposed product; this article assigns no blanket fire rating to the F1 range.
 
 [Review the product evidence index](/resources/evidence)
 

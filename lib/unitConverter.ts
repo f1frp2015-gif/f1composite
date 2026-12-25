@@ -49,6 +49,9 @@ export const QUANTITIES: readonly Quantity[] = [
       { label: "EN 13706 E23 tensile strength", value: 240, unit: "MPa" },
       { label: "EN 13706 E17 tensile strength", value: 170, unit: "MPa" },
       { label: "E23 interlaminar shear", value: 25, unit: "MPa" },
+      { label: "ASTM A36 steel minimum yield", value: 250, unit: "MPa" },
+      { label: "ASTM A992 / S355 steel yield", value: 345, unit: "MPa" },
+      { label: "Aluminum 6061-T6 minimum yield", value: 240, unit: "MPa" },
     ],
   },
   {

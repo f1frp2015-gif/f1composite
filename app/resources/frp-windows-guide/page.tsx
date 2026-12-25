@@ -113,6 +113,7 @@ const stages: Stage[] = [
       { href: "/products/window-door-profiles", label: "Fiberglass window and door profiles: series selection and BOM" },
       { href: "/products/fiberglass-windows-doors", label: "Finished units: configuration and window schedule" },
       { href: "/products/frp-window-frames", label: "F1 window and door systems, 50–140 mm" },
+      { href: "/regions/grp-windows-uk", label: "GRP windows for UK Part L and Passivhaus projects" },
       { href: "/products/frp-window-reinforcement", label: "Window reinforcement profiles" },
       { href: "/resources/how-to-choose-frp-pultrusion-supplier", label: "How to choose an FRP supplier" },
     ],
