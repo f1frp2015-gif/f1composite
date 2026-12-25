@@ -166,6 +166,11 @@ const profileFamily: Array<{
 // Products built from these profiles. The product hub keeps a link to each
 // specialist page so buyers who start from the use find the profile.
 const applicationProducts = [
+  { href: "/products/thick-pultruded-fiberglass-plate", title: "Thick solid fiberglass plate" },
+  { href: "/products/frp-aquaculture-walkway", title: "Aquaculture walkway planks" },
+  { href: "/products/frp-access-platforms-stairs", title: "Access platforms and stairs" },
+  { href: "/products/carbon-fiber-roller-tubes", title: "Carbon fiber roller tubes" },
+  { href: "/products/frp-switchgear-insulating-profiles", title: "Switchgear insulating profiles" },
   { href: "/products/fiberglass-dog-bone", title: "Fiberglass dog bone profiles" },
   { href: "/products/frp-solar-mounting-systems", title: "Solar frames and supports" },
   { href: "/products/wind-turbine-blade-panels", title: "Wind turbine blade panels" },
@@ -209,6 +214,16 @@ const applicationLinks = [
     title: "FRP pedestrian bridges",
     description: "I-beam girders, cross-members and deck panels for footbridges and cycle bridges with a bolted assembly.",
   },
+  {
+    href: "/applications/frp-wastewater-clarifier-components",
+    title: "Wastewater clarifier components",
+    description: "Pultruded sludge collector flights, weirs, scum baffles and support profiles sized to tank interfaces.",
+  },
+  {
+    href: "/applications/composite-overhead-conductor-cores",
+    title: "Composite overhead conductor cores",
+    description: "Pultruded tensile core rods and qualification checks for high-temperature, low-sag overhead conductors.",
+  },
 ];
 
 const hubDownloads = [
@@ -230,8 +245,11 @@ const tools = [
 const topicLinks = [
   { href: "/technology/pultrusion-process", title: "Pultrusion process", text: "Reinforcement, resin impregnation, the heated die and cut-off, step by step." },
   { href: "/technology/pultrusion-resin-systems", title: "Resin systems", text: "Isophthalic polyester, vinyl ester, polyurethane, phenolic and epoxy: where each is specified." },
+  { href: "/technology/pultruded-profile-performance", title: "Pultruded profile performance", text: "Longitudinal vs transverse properties, bearing checks, thermal behavior and test evidence." },
   { href: "/technology/quality-testing", title: "EN 13706 grades and testing", text: "What E17 and E23 mean, the test methods behind each property, and the reports supplied." },
   { href: "/technology/frp-vs-traditional-materials", title: "FRP vs steel, aluminum and timber", text: "Density, strength, modulus, conductivity and installed cost, with a worked comparison." },
+  { href: "/technology/industrial-handrail-systems", title: "Industrial handrail systems", text: "Platform guardrails, stair rails and kickplates compared across steel, aluminum and pultruded FRP." },
+  { href: "/technology/prefabricated-pedestrian-bridge", title: "Prefabricated pedestrian bridges", text: "Material screening and pultruded FRP girder and deck supply boundaries for footbridges." },
   { href: "/resources/how-to-choose-frp-pultrusion-supplier", title: "Choosing a pultrusion supplier", text: "What to check before ordering from any FRP manufacturer: documents, samples, inspection and terms." },
   { href: "/resources/glossary", title: "Pultrusion glossary", text: "Roving, mat, veil, Barcol hardness and the other terms on a profile datasheet." },
 ] as const;

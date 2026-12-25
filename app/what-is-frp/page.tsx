@@ -147,10 +147,13 @@ const productShortcuts = [
   { href: "/products/frp-gratings", label: "FRP grating" },
   { href: "/products/frp-stair-treads", label: "FRP stair treads" },
   { href: "/products/frp-handrail-systems", label: "FRP handrails" },
+  { href: "/products/frp-access-platforms-stairs", label: "FRP access platforms and stairs" },
   { href: "/applications/frp-cable-tray-supports", label: "FRP cable tray supports" },
   { href: "/products/fiberglass-structural-shapes/frp-i-beam", label: "FRP I-beams" },
   { href: "/products/fiberglass-structural-shapes/frp-channel", label: "FRP channels" },
   { href: "/products/fiberglass-structural-shapes/frp-square-tube", label: "FRP square tubes" },
+  { href: "/products/thick-pultruded-fiberglass-plate", label: "Thick fiberglass plate" },
+  { href: "/products/frp-aquaculture-walkway", label: "FRP aquaculture walkway" },
   { href: "/products/frp-fasteners-fittings", label: "FRP bolts and threaded rod" },
   { href: "/products/frp-rebar", label: "GFRP rebar" },
 ] as const;
@@ -833,7 +836,10 @@ export default function WhatIsFrpPage() {
             title: "Technology",
             links: [
               { href: "/technology/pultrusion-process", label: "The pultrusion process explained" },
+              { href: "/technology/pultrusion-resin-systems", label: "Pultrusion resin systems" },
+              { href: "/technology/pultruded-profile-performance", label: "Pultruded profile performance" },
               { href: "/technology/frp-vs-traditional-materials", label: "FRP vs steel and aluminum" },
+              { href: "/technology/industrial-handrail-systems", label: "Industrial handrail systems" },
               { href: "/resources/technical-data", label: "Technical data" },
               { href: "/resources/design-guides", label: "Design guides" },
             ],
@@ -842,8 +848,10 @@ export default function WhatIsFrpPage() {
             title: "Products and tools",
             links: [
               { href: "/pultruded-frp-profiles", label: "All pultruded FRP profiles" },
-              { href: "/products/custom-pultruded-profiles", label: "Custom pultrusion" },
+              { href: "/products/custom-pultruded-profiles", label: "Custom pultruded profiles" },
               { href: "/frp-profile-calculator", label: "FRP profile calculator" },
+              { href: "/resources/frp-windows-guide", label: "FRP windows buyer guide" },
+              { href: "/resources/downloads", label: "Catalogs and test reports" },
             ],
           },
         ]}

@@ -31,6 +31,11 @@ const resources = [
 ];
 
 const secondaryLinks = [
+  { label: "Pultrusion process", href: "/technology/pultrusion-process" },
+  { label: "Test reports and evidence", href: "/resources/evidence" },
+  { label: "FRP windows guide", href: "/resources/frp-windows-guide" },
+  { label: "Compare Western pultruders", href: "/technology/china-alternative-to-strongwell-fiberline-exel" },
+  { label: "Industrial & chemical", href: "/industries/industrial" },
   { label: "Design guides", href: "/resources/design-guides" },
   { label: "Engineering blog", href: "/resources/blog" },
   { label: "Price estimator", href: "/fiberglass-pultruded-profile-price" },

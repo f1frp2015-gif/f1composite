@@ -494,9 +494,11 @@ export default function UValueCalculatorPage() {
             { href: "/regions/grp-windows-uk", label: "GRP windows: UK" },
           ] },
           { title: "Guides", links: [
+            { href: "/resources/frp-windows-guide", label: "FRP windows: materials, fabrication and buying" },
             { href: "/resources/blog/en-iso-10077-window-u-value-calculation", label: "How the whole-window U-value is calculated" },
             { href: "/resources/blog/window-u-value-vs-shgc-climate", label: "U-value vs SHGC by climate" },
             { href: "/technology/frp-vs-aluminum-windows", label: "FRP vs aluminum windows" },
+            { href: "/technology/frp-vs-pvc-windows", label: "FRP vs PVC windows" },
           ] },
         ]}
       />

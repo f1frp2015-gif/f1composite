@@ -140,7 +140,7 @@ export default function FenestrationSystemsPage() {
       groups={[
         { title: "Window and door products", links: [{ href: "/products/window-door-profiles", label: "Window and door profiles for fabricators" }, { href: "/products/fiberglass-windows-doors", label: "Finished fiberglass windows and doors" }, { href: "/products/frp-door-frames", label: "FRP door frame profiles" }, { href: "/products/frp-window-reinforcement", label: "Fiberglass reinforcement for uPVC windows" }] },
         { title: "Guides and tools", links: [{ href: "/resources/frp-windows-guide", label: "FRP windows: materials, fabrication and buying" }, { href: "/technology/polyurethane-pultrusion-windows", label: "Polyurethane pultrusion for windows" }, { href: "/technology/frp-u-value-calculator", label: "Whole-window U-value calculator" }, { href: "/ai/passive-house", label: "Passive House window selector" }] },
-        { title: "Evidence and markets", links: [{ href: "/resources/evidence", label: "Test reports and their scope" }, { href: "/industries/construction", label: "FRP in construction" }, { href: "/resources/downloads", label: "Data sheets and certificates" }] },
+        { title: "Evidence and markets", links: [{ href: "/resources/evidence", label: "Test reports and their scope" }, { href: "/technology/china-alternative-to-tencom-creative-pultrusions-windows", label: "Compared with North American window lineal suppliers" }, { href: "/regions/frp-passive-house-windows-germany", label: "Passive house windows: Germany" }, { href: "/industries/construction", label: "FRP in construction" }, { href: "/resources/downloads", label: "Data sheets and certificates" }] },
       ]}
     />
 

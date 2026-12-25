@@ -13,9 +13,9 @@ const productsBySlug = new Map(buildProducts().map((product) => [modelToSlug(pro
 // Sizes indexed without a span table (third batch, 2026-11-09).
 const WITHOUT_SPAN_TABLE = new Set(["l-50x50x6", "fb-200x15", "fb-100x6"]);
 
-test("the indexed list is 47 published sizes with a CAD drawing; all but the third batch have a span table", () => {
-  assert.equal(ds.INDEXED_DATASHEET_SLUGS.length, 47);
-  assert.equal(new Set(ds.INDEXED_DATASHEET_SLUGS).size, 47);
+test("the indexed list is 18 traffic-proven sizes with a CAD drawing; all but the third batch have a span table", () => {
+  assert.equal(ds.INDEXED_DATASHEET_SLUGS.length, 18);
+  assert.equal(new Set(ds.INDEXED_DATASHEET_SLUGS).size, 18);
   for (const slug of ds.INDEXED_DATASHEET_SLUGS) {
     const product = productsBySlug.get(slug);
     assert.ok(product, `${slug} is not in the catalog`);
@@ -29,6 +29,7 @@ test("the indexed list is 47 published sizes with a CAD drawing; all but the thi
     assert.ok(ds.isIndexedDatasheet(slug));
   }
   assert.equal(ds.isIndexedDatasheet("l-50x50x5"), false);
+  assert.equal(ds.isIndexedDatasheet("i-100x50x6"), false);
 });
 
 test("pilot titles and descriptions meet the SEO length limits", () => {
