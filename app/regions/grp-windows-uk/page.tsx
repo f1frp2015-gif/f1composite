@@ -3,6 +3,7 @@ import Image from "next/image";
 import PageHeader from "@/components/layout/PageHeader";
 import PageNav from "@/components/layout/PageNav";
 import PageSection from "@/components/layout/PageSection";
+import KeyFacts from "@/components/sections/KeyFacts";
 import RelatedLinks from "@/components/sections/RelatedLinks";
 import InnerCTA from "@/components/sections/InnerCTA";
 import { FAQList } from "@/components/ui/FAQ";
@@ -18,9 +19,9 @@ import { pageDates } from "@/content/data/pageDates";
 
 const updatedAt = pageDates["/regions/grp-windows-uk"];
 
-const pageTitle = "GRP Windows UK — Pultruded Fiberglass Frames Supplier";
+const pageTitle = "GRP Windows UK: Part L, Passivhaus Uw 0.78 & Frames";
 const pageDescription =
-  "Pultruded GRP (fiberglass) windows for UK projects: PHI certificate 2491wi03 (Uw 0.78), Part L and Passivhaus documents on request, and itemized DDP quotes.";
+  "Pultruded GRP (fiberglass) window frames & units for UK Part L, EnerPHit & Passivhaus (Uw 0.78 PHI 2491wi03). BS 6375 / EN 14351-1 scope & DDP UK quotes.";
 const pagePath = "/regions/grp-windows-uk";
 
 const cover = regionCovers[pagePath];
@@ -62,13 +63,29 @@ const faqs = [
     answer:
       "Both. For Passivhaus and other performance-driven projects, we ship complete GRP window units, assembled, glazed and gasketed in the factory, including tilt-and-turn openings. For UK fabricators, we supply pultruded profile sets with EPDM gaskets, corner kits and fabrication drawings for local assembly. AAMA 624 or 625 powder coatings are available in RAL colors, including the anthracite and other dark tones UK architects specify. GRP is a thermoset, so dark finishes do not soften the frame in strong sun as they can with uPVC.",
   },
+  {
+    question: "How do BS 6375 and PAS 24 (Approved Document Q) apply to GRP windows in the UK?",
+    answer:
+      "BS 6375-1 classifies UK weathertightness exposure categories using BS EN 14351-1+A2 air-permeability, watertightness and wind-resistance test results, while BS 6375-2 and BS 6375-3 cover operation, strength and additional performance. Project-specific type testing can be arranged for the agreed assembly. PAS 24:2022 security testing is required under Approved Document Q in England for easily accessible ground-floor and basement windows and doors in new dwellings. F1 has not tested complete assemblies to PAS 24, so UK fabricators requiring Document Q test their locally hardware-fitted assembly, while upper-storey replacements, non-dwelling buildings and council-housing refurbishments outside Document Q specify thermal and weather performance directly.",
+  },
+];
+
+const keyFacts = [
+  { label: "British GRP material", value: "GRP (glass-reinforced plastic) is the British term for pultruded fiberglass (FRP). Structural frame sections follow BS EN 13706 Grade E23 stiffness minimums (at least 23 GPa flexural modulus) without internal steel stiffeners." },
+  { label: "Part L & Future Homes", value: "England Approved Document L sets Uw <= 1.4 W/m²·K for replacement windows in existing dwellings and Uw 1.2 for the notional new dwelling (retained in Approved Document L 2026 taking effect 24 March 2027)." },
+  { label: "Passivhaus & EnerPHit", value: "The 90-series GFRP-PU window holds PHI component certificate 2491wi03 at Uw 0.78 W/m²·K (cool-temperate phB), meeting the Uw <= 0.80 criterion used on UK Passivhaus and council-housing retrofit schemes." },
+  { label: "BS 6375 & EN 14351-1", value: "BS EN 14351-1+A2 air, water and wind type testing underpins UK BS 6375-1 exposure ratings and UKCA or CE declarations of performance; documents are scoped and supplied per project configuration." },
+  { label: "PAS 24 / Document Q scope", value: "Complete assemblies have not been tested to PAS 24:2022 security requirements. Projects needing Document Q ground-floor new-build certification test the locally hardware-fitted unit; upper-storey and refurbishment openings outside Document Q are unaffected." },
+  { label: "Supply routes & UK DDP", value: "Nine series (50–140 mm depth) supplied as pultruded lineal sets for UK fabricators or factory-glazed finished windows and doors, quoted DDP to Felixstowe, Southampton or London Gateway with UK duty and 20% import VAT itemized." },
 ];
 
 const standards = [
-  { requirement: "Replacement windows", standard: "Part L: Uw ≤ 1.4 W/m²·K", provides: "Series and glazing chosen for the target", documents: "U-value calculation on request" },
-  { requirement: "New dwellings", standard: "Part L notional dwelling: Uw 1.2", provides: "Series and glazing chosen for the target", documents: "EN ISO 10077 calculation on request" },
+  { requirement: "Replacement windows", standard: "Approved Document L: Uw ≤ 1.4 W/m²·K", provides: "Series and glazing chosen for the target", documents: "U-value calculation on request" },
+  { requirement: "New dwellings", standard: "Part L / Future Homes notional: Uw 1.2", provides: "Series and glazing chosen for the target", documents: "EN ISO 10077 calculation on request" },
   { requirement: "Passivhaus / EnerPHit", standard: "PHI component criterion: Uw ≤ 0.80", provides: "90-series: 0.78, certificate 2491wi03", documents: "PHI certificate (published)" },
-  { requirement: "Type testing", standard: "EN 14351-1 (air, water, wind)", provides: "Type testing per project", documents: "Test reports and declaration of performance on request" },
+  { requirement: "Weathertightness & operation", standard: "BS 6375-1/-2 & BS EN 14351-1+A2", provides: "Type testing scoped to project exposure", documents: "Test reports and declaration of performance on request" },
+  { requirement: "Ground-floor new-build security", standard: "PAS 24:2022 (Approved Document Q)", provides: "Not factory-tested; fabricator assembly test or non-Doc-Q openings", documents: "Profile and hardware interface drawings for local test" },
+  { requirement: "Frame laminate stiffness", standard: "BS EN 13706-3 Grade E23 (≥ 23 GPa)", provides: "Pultruded GRP lineals without steel stiffeners", documents: "Laminate mechanical test data" },
   { requirement: "Product marking", standard: "CE or UKCA", provides: "Documents for the supplied configuration", documents: "CE / UKCA documents on request" },
   { requirement: "Trade costs", standard: "UK CBAM from 2027: iron, steel, aluminum", provides: "GRP falls outside its scope", documents: "HS classification in the quote" },
   { requirement: "Architectural finish", standard: "AAMA 624 / 625", provides: "Powder coating in RAL colors, including anthracite", documents: "Coater report on request" },
@@ -136,6 +153,14 @@ export default function UkRegionPage() {
       />
       <PageNav items={[{ id: "why", label: "Why F1" }, { id: "standards", label: "Standards" }, { id: "logistics", label: "Logistics" }, { id: "faq", label: "FAQ" }, { id: "evidence", label: "Evidence" }]} />
 
+      <KeyFacts
+        title="GRP windows for UK projects: key facts"
+        tone="muted"
+        summary="F1 Composite supplies pultruded GRP (glass-reinforced plastic) window frames and complete factory-glazed window and door assemblies for UK commercial, social-housing retrofit, Passivhaus and EnerPHit projects, shipped FOB or DDP with UK duty and VAT itemized."
+        facts={keyFacts}
+        updated={updatedAt}
+      />
+
       <PageSection id="why" title="Why GRP frames suit UK energy targets" tone="white">
         <div className="grid gap-[32px] lg:grid-cols-2">
           <div className="space-y-[20px] text-f16 leading-golden text-t2">
@@ -175,7 +200,7 @@ export default function UkRegionPage() {
         </div>
       </PageSection>
 
-      <PageSection id="standards" title="Part L, Passivhaus and EN 14351-1 documents" intro="What a UK specification usually asks of the window, and the document we supply for each requirement." tone="muted">
+      <PageSection id="standards" title="Part L, Passivhaus, BS 6375 and PAS 24 scope" intro="What a UK window specification checks across thermal, weather and security standards, and the exact scope F1 provides for each requirement." tone="muted">
         <div className="relative overflow-x-auto rounded-card border border-border-default bg-white">
           <table className="w-full min-w-[760px] border-collapse text-left text-f14">
             <thead>
@@ -264,8 +289,12 @@ export default function UkRegionPage() {
             ],
           },
           {
-            title: "Other markets",
+            title: "Other markets & UK GRP profiles",
             links: [
+              { href: "/pultruded-frp-profiles", label: "GRP pultruded structural profiles (BS EN 13706 E23)" },
+              { href: "/products/grating", label: "GRP molded and pultruded grating" },
+              { href: "/products/frp-handrail-systems", label: "GRP handrails and access systems" },
+              { href: "/products/frp-door-frames", label: "GRP door frame profiles" },
               { href: "/regions/frp-passive-house-windows-germany", label: "FRP passive house windows: Germany" },
               { href: "/regions/frp-passive-house-windows-canada", label: "FRP passive house windows: Canada" },
             ],

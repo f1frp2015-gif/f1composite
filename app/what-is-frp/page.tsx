@@ -144,7 +144,7 @@ const decisionPaths = [
 
 // Product owners that rank on page two or three; linked from the definition traffic.
 const productShortcuts = [
-  { href: "/products/frp-gratings", label: "FRP grating" },
+  { href: "/products/grating", label: "FRP grating" },
   { href: "/products/frp-stair-treads", label: "FRP stair treads" },
   { href: "/products/frp-handrail-systems", label: "FRP handrails" },
   { href: "/products/frp-access-platforms-stairs", label: "FRP access platforms and stairs" },

@@ -35,7 +35,7 @@ export const pageDates = {
   "/regions/frp-pultrusion-supplier-usa": "2026-10-26",
   "/regions/frp-supplier-australia": "2026-10-25",
   "/regions/frp-supplier-los-angeles-usa": "2026-10-23",
-  "/regions/grp-windows-uk": "2026-10-26",
+  "/regions/grp-windows-uk": "2026-12-25",
   "/regions/pultruded-frp-solar-mounting-australia": "2026-10-23",
 } as const satisfies Record<string, `${number}-${number}-${number}`>;
 

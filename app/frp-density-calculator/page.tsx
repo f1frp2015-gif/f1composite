@@ -4,6 +4,7 @@ import PageHeader from "@/components/layout/PageHeader";
 import PageNav from "@/components/layout/PageNav";
 import PageSection from "@/components/layout/PageSection";
 import ToolSection from "@/components/layout/ToolSection";
+import { ToolNextSteps } from "@/components/tools/ToolNextSteps";
 import RelatedLinks from "@/components/sections/RelatedLinks";
 import InnerCTA from "@/components/sections/InnerCTA";
 import JsonLd from "@/components/seo/JsonLd";
@@ -138,6 +139,7 @@ export default function DensityPage() {
       <PageNav
         items={[
           { id: "tool", label: "Calculator" },
+          { id: "next-steps", label: "Select profiles" },
           { id: "size-library", label: "Size library" },
           { id: "method", label: "Method" },
           { id: "layup", label: "From the layup" },
@@ -151,6 +153,29 @@ export default function DensityPage() {
       <ToolSection label="FRP density and weight calculator">
         <DensityCalculator />
       </ToolSection>
+
+      <ToolNextSteps
+        id="next-steps"
+        title="Filter F1 standard profiles or price your calculated weight"
+        intro="Use your linear mass (kg/m or lb/ft) and section dimensions to shortlist stock-die catalog shapes, estimate budget pricing, or submit a custom pultrusion layup."
+        items={[
+          {
+            href: "/tools/profile-finder",
+            title: "Filter 114 catalog profiles by kg/m & Ix",
+            description: "Compare standard I-beams, channels, tubes, angles, rods and flat bars by weight limit, dimensions and stiffness.",
+          },
+          {
+            href: "/fiberglass-pultruded-profile-price",
+            title: "Estimate budget price per meter",
+            description: "Turn section weight, resin choice and total meterage into an indicative planning price range.",
+          },
+          {
+            href: "/products/custom-pultruded-profiles",
+            title: "Quote a custom pultruded cross-section",
+            description: "Send your CAD net area, reinforcement schedule and target quantity for die and production review.",
+          },
+        ]}
+      />
 
       <PageSection id="method" title="How to calculate FRP density and weight" tone="muted">
         <div className="max-w-[820px] rounded-card border-l-4 border-l-teal bg-white p-[20px]">

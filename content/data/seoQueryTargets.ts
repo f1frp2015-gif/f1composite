@@ -86,7 +86,7 @@ export const seoQueryTargets = [
     intent: "guide",
     title: "What Is FRP? Meaning, Full Form & Material Guide",
     description:
-      "FRP stands for fiber reinforced polymer (or plastic): glass or carbon fibers bonded in resin. Compare FRP vs fiberglass and GRP, properties and uses.",
+      "FRP stands for fiber-reinforced polymer (or plastic): glass or carbon fibers in resin. Compare FRP vs GRP, EN 13706 E23 material properties & structural uses.",
     supportingUrls: [
       "/resources/blog/fiberglass-reinforced-plastic",
       "/resources/blog/frp-material",
@@ -139,9 +139,9 @@ export const seoQueryTargets = [
     targetUrl: "/pultruded-frp-profiles",
     primaryQuery: "pultruded FRP profiles",
     intent: "commercial",
-    title: "Pultruded FRP Profiles: Standard Sizes & Custom Sections",
+    title: "Pultruded FRP Profiles: 114 Sizes, Weights & Custom Dies",
     description:
-      "Pultruded FRP (GRP) profiles direct from a 370-line manufacturer: I-beams, channels, angles, tubes, rods and flat bars to EN 13706 E23. Sizes in mm and inches.",
+      "114 pultruded FRP (GRP) profile sizes in mm & inches with weights, span tables, DXF files & price estimator. EN 13706 E23 shapes or custom dies; 1,000 m MOQ.",
     supportingUrls: [
       "/products/fiberglass-structural-shapes",
       "/products/custom-pultruded-profiles",
@@ -434,9 +434,9 @@ export const seoQueryTargets = [
     targetUrl: "/products/frp-window-frames",
     primaryQuery: "FRP window frames",
     intent: "commercial",
-    title: "FRP Window Frames & Profiles: 9 Fiberglass Window Systems",
+    title: "FRP Window Frames & Profiles: Uw 0.78 PHI & 9 Systems",
     description:
-      "Nine FRP window and door systems, 50–140 mm frame depth; the 90 series is PHI-certified at Uw 0.78. Source fiberglass profiles to fabricate, or finished units.",
+      "FRP window frames in 9 pultruded systems (50–140 mm): PHI-certified Uw 0.78 90 series & AS 2047 data. Buy lineals to fabricate or finished windows & doors.",
     supportingUrls: [
       "/resources/frp-windows-guide",
       "/technology/polyurethane-pultrusion-windows",

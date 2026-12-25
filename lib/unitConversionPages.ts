@@ -26,7 +26,7 @@ export interface UnitConversionPage {
  * 2026-11-28). Feeds the visible date, the JSON-LD dateModified and the
  * sitemap <lastmod>; change it when the pages or their values change.
  */
-export const unitConversionPagesUpdated = "2026-11-28";
+export const unitConversionPagesUpdated = "2026-12-25";
 
 export const UNIT_CONVERSION_PAGES: readonly UnitConversionPage[] = [
   {
@@ -162,6 +162,10 @@ export function referenceRows(page: UnitConversionPage) {
 
 export function conversionTitle(page: UnitConversionPage): string {
   const { from, to } = conversionLabels(page);
+  if (page.quantity === "stress") {
+    const withMaterials = `${from} to ${to} Converter & FRP / Steel Table (×${tableValue(convertPair(page, 1))})`;
+    if (withMaterials.length <= 60) return withMaterials;
+  }
   const full = `${from} to ${to} Converter: 1 ${from} = ${tableValue(convertPair(page, 1))} ${to}`;
   if (full.length <= 60) return full;
   const compact = `${from} to ${to} Converter (×${tableValue(convertPair(page, 1))})`;
@@ -170,7 +174,7 @@ export function conversionTitle(page: UnitConversionPage): string {
 
 const DESCRIPTION_REFS: Record<ConversionQuantityId, string> = {
   modulus: "FRP and steel moduli",
-  stress: "EN 13706 FRP strengths",
+  stress: "FRP E17/E23, A36 steel & 6061-T6 strengths",
   "mass-length": "FRP profile weights",
   "line-load": "IBC and UK guard line loads",
   inertia: "FRP I-beam inertia values",
