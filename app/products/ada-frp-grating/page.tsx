@@ -19,7 +19,7 @@ import { buildPageMetadata, buildProductFamilyPageSchema } from "@/lib/seo";
 
 const pagePath = "/products/ada-frp-grating";
 const seoTarget = getSeoQueryTarget(pagePath);
-const LAST_UPDATED = "2026-11-24";
+const LAST_UPDATED = "2026-12-26";
 const adaSource = "https://www.access-board.gov/ada/#ada-302_3";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -66,6 +66,10 @@ function OpeningRuleFigure() {
 }
 
 const faqItems = [
+  {
+    question: "Is there truly ADA compliant grating?",
+    answer: "No bare grating panel certifies an entire walkway as ADA compliant on its own. A panel can satisfy the 2010 ADA Standards §302.3 opening limit (≤ ½ in / 13 mm clear opening) when laid with elongated slots perpendicular to travel, but full compliance also requires firm, slip-resistant surfaces, compliant level transitions (§303), running slope (≤ 1:20 walking / 1:12 ramp) and cross slope (≤ 1:48).",
+  },
   {
     question: "What does the ADA require for grating openings?",
     answer: "Section 302.3 of the 2010 ADA Standards says openings in floor or ground surfaces must not let a sphere more than ½ in (13 mm) in diameter pass, and elongated openings must run with their long dimension perpendicular to the dominant direction of travel. It applies to surfaces on an accessible route.",
@@ -175,6 +179,24 @@ export default function AdaGratingPage() {
               <Image src={pultrudedGratingManualImages.closeup} alt="Close-up of pultruded FRP grating: parallel T-bar bearing bars joined by cross-rods" fill sizes="(max-width: 1023px) 94vw, 46vw" className="object-cover" />
             </div>
           </Figure>
+        </div>
+        <div className="mt-[24px] overflow-x-auto rounded-card border border-border-default bg-white">
+          <table className="w-full min-w-[760px] border-collapse text-left text-f14 leading-golden">
+            <caption className="sr-only">2010 ADA Standards requirements for accessible routes beyond opening size</caption>
+            <thead>
+              <tr className="border-b border-border-default bg-bg2">
+                <th scope="col" className={`${cell} font-semibold text-t1`}>ADA section</th>
+                <th scope="col" className={`${cell} font-semibold text-t1`}>Requirement on an accessible route</th>
+                <th scope="col" className={`${cell} font-semibold text-t1`}>Grating layout check</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-border-default"><th scope="row" className={`${cell} font-semibold text-t1`}>§302.1</th><td className={`${cell} text-t2`}>Stable, firm and slip-resistant floor or ground surface</td><td className={`${cell} text-t2`}>Confirm wet slip test data (e.g., grit top surface) for the actual finish offered</td></tr>
+              <tr className="border-b border-border-default"><th scope="row" className={`${cell} font-semibold text-t1`}>§302.3</th><td className={`${cell} text-t2`}>Openings shall not pass a ½ in (13 mm) sphere; elongated slots perpendicular to dominant travel</td><td className={`${cell} text-t2`}>Verify clear opening at the top walking face (not just bar pitch) and arrow travel direction on drawings</td></tr>
+              <tr className="border-b border-border-default"><th scope="row" className={`${cell} font-semibold text-t1`}>§303.2–303.3</th><td className={`${cell} text-t2`}>Changes in level ≤ ¼ in (6.4 mm) vertical, or ¼–½ in beveled at ≤ 1:2 slope</td><td className={`${cell} text-t2`}>Account for grit coating thickness, hold-down clip heads and framing edge seats</td></tr>
+              <tr><th scope="row" className={`${cell} font-semibold text-t1`}>§403.3 / §405.2</th><td className={`${cell} text-t2`}>Running slope ≤ 1:20 (5%) for walkways (≤ 1:12 for ramps); cross slope ≤ 1:48 (2.08%)</td><td className={`${cell} text-t2`}>Set supporting framing slope cleanly; see <Link href="/resources/blog/switchback-ramp-ada-design" className={link}>ADA switchback ramp design</Link></td></tr>
+            </tbody>
+          </table>
         </div>
       </PageSection>
 

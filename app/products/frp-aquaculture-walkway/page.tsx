@@ -332,6 +332,7 @@ export default function AquacultureWalkwayPage() {
               { href: "/products/thick-pultruded-fiberglass-plate", label: "Thick solid fiberglass plate (connection plates)" },
               { href: "/products/fiberglass-plates", label: "Hollow and multi-cell plate profiles" },
               { href: "/products/frp-deck-panels", label: "Structural FRP deck panels" },
+              { href: "/products/fiberglass-planking", label: "Fiberglass planking" },
               { href: "/products/frp-handrail-systems", label: "FRP handrail systems" },
               { href: "/products/frp-fasteners-fittings", label: "FRP fasteners and fittings" },
             ],

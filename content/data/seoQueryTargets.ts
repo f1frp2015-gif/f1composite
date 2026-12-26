@@ -425,9 +425,9 @@ export const seoQueryTargets = [
     targetUrl: "/products/custom-pultruded-profiles",
     primaryQuery: "custom pultrusion manufacturer",
     intent: "commercial",
-    title: "Custom Pultruded Profiles: Custom Pultrusion to Your Drawing",
+    title: "Custom Pultrusions & Pultruded FRP Profiles to Drawing",
     description:
-      "Custom pultruded FRP profiles made to your drawing: resin, color and cut-length options, steel tooling, agreed tolerances, first-article checks and machining.",
+      "Custom pultrusions & pultruded FRP profiles to your drawing: resin, color, steel dies, tolerances, DFM rules, machining & first-article checks. 1,000 m MOQ.",
     supportingUrls: ["/pultruded-frp-profiles", "/technology/pultrusion-process", "/technology/frp-profile-machining", "/technology/quality-testing"],
   },
   {
@@ -448,9 +448,9 @@ export const seoQueryTargets = [
     targetUrl: "/products/frp-pultrusion-manufacturer-factory-direct",
     primaryQuery: "FRP pultrusion manufacturing capabilities",
     intent: "commercial",
-    title: "Pultrusion Manufacturing Capabilities: Lines, Dies & QC",
+    title: "FRP Company & Factory-Direct Pultrusion Capabilities",
     description:
-      "Source pultruded FRP factory-direct with documented capacity, tooling, quality control, FOB or DDP delivery, and engineering support for global projects.",
+      "Evaluate an FRP company directly: 5 bases, 370 pultrusion lines, 1,000+ dies, CNAS lab & FOB/DDP export supply for standard and custom FRP profiles.",
     supportingUrls: [
       "/",
       "/pultruded-frp-profiles",
@@ -576,9 +576,9 @@ export const seoQueryTargets = [
     targetUrl: "/products/frp-handrail-systems",
     primaryQuery: "fiberglass handrail systems",
     intent: "commercial",
-    title: "Fiberglass Handrail Systems | Industrial Handrail in FRP",
+    title: "Fiberglass Handrails & FRP Handrail Systems | Pultruded",
     description:
-      "Specify fiberglass handrail systems, also called GRP handrails, with posts, rails, toe boards and fittings. Confirm layout, loads and anchors for each project.",
+      "Fiberglass handrails and GRP guardrail systems: square & round pultruded tubes, molded fittings, kick plates, pre-cut bolted kits & code load checks.",
     supportingUrls: [
       "/products/frp-ladders",
       "/products/frp-stair-treads",
@@ -621,9 +621,9 @@ export const seoQueryTargets = [
     targetUrl: "/products/molded-frp-grating",
     primaryQuery: "molded FRP grating",
     intent: "commercial",
-    title: "Molded FRP Grating | Moulded GRP Mesh & Sizes",
+    title: "Molded Grating & Molded FRP Grating | Square & Mini Mesh",
     description:
-      "Molded FRP grating, also known as moulded GRP grating, with square and mini mesh, panel depths, gritted surfaces, nominal weights and matched 316SS clips.",
+      "Molded grating (moulded GRP) with square, mini & large-open mesh, 13–65 mm depths, gritted surfaces, 316SS M/C/J clips & custom resin chemical selection.",
     supportingUrls: [
       "/products/frp-gratings",
       "/technology/frp-vs-steel-gratings",
@@ -811,9 +811,9 @@ export const seoQueryTargets = [
     targetUrl: "/products/ada-frp-grating",
     primaryQuery: "ADA fiberglass grating",
     intent: "commercial",
-    title: "ADA Fiberglass Grating: Small-Opening FRP Panels",
+    title: "ADA Fiberglass Grating: ½ in Opening Rule & Panels",
     description:
-      "ADA fiberglass grating for accessible routes: the ½ in (13 mm) opening rule, molded 13 mm mini mesh and pultruded T-1210/T-1215 rows, and how to verify a panel.",
+      "ADA compliant grating starts with §302.3: ≤ ½ in (13 mm) openings set across travel. Compare molded 13 mm mini mesh, T-1210/T-1215 rows & route checks.",
     supportingUrls: [
       "/products/molded-frp-grating",
       "/products/frp-gratings",
@@ -882,6 +882,81 @@ export const seoQueryTargets = [
     supportingUrls: [
       "/industries/water-wastewater",
       "/products/fiberglass-sheets",
+    ],
+  },
+  {
+    targetUrl: "/products/fiberglass-planking",
+    primaryQuery: "fiberglass planking",
+    intent: "commercial",
+    title: "Fiberglass Planking: Solid & Grooved Pultruded FRP",
+    description:
+      "Fiberglass planking for walkways, docks & cooling towers: compare solid grooved vs open grating, wood/metal boards, thermal expansion & 12 deck profiles.",
+    supportingUrls: [
+      "/products/frp-deck-panels",
+      "/products/frp-aquaculture-walkway",
+      "/products/grating",
+    ],
+  },
+  {
+    targetUrl: "/products/phenolic-frp-grating",
+    primaryQuery: "phenolic grating",
+    intent: "commercial",
+    title: "Phenolic Grating: Fire, Smoke & Offshore Standards",
+    description:
+      "Phenolic FRP grating engineering guide: ASTM E84, E662, F3059, USCG L2, BS 476 & EN 45545-2 vs FR vinyl ester, alkali pH limits & custom-resin scope.",
+    supportingUrls: [
+      "/products/molded-frp-grating",
+      "/products/grating",
+      "/resources/blog/phenolic-resin",
+    ],
+  },
+  {
+    targetUrl: "/technology/aluminum-vs-fiberglass-ladder",
+    primaryQuery: "aluminum vs fiberglass ladder",
+    intent: "comparison",
+    title: "Aluminum vs Fiberglass Ladder: Safety, Weight & Codes",
+    description:
+      "Aluminum vs fiberglass ladder compared: OSHA 1926.1053(b)(12), ANSI A14.5 vs A14.2, 25 kV test limits, carry weight, duty ratings, UV & corrosion.",
+    supportingUrls: [
+      "/products/frp-ladders",
+      "/technology",
+    ],
+  },
+  {
+    targetUrl: "/technology/fiberglass-ballistic-panels",
+    primaryQuery: "ballistic panels",
+    intent: "technical",
+    title: "Fiberglass Ballistic Panels: UL 752 Levels & Spec Rules",
+    description:
+      "How fiberglass ballistic panels differ from pultruded FRP sheets: computed UL 752 L1–L8 energy table, delamination arrest, no-spall & framing rules.",
+    supportingUrls: [
+      "/technology",
+      "/products/thick-pultruded-fiberglass-plate",
+    ],
+  },
+  {
+    targetUrl: "/technology/prefabricated-frp-structures",
+    primaryQuery: "prefab structure",
+    intent: "comparison",
+    title: "Prefabricated FRP Structures: Materials, Kits & Shipping",
+    description:
+      "Compare prefab structure options across FRP, steel, aluminum, concrete & timber: 4 delivery levels, flat-pack container limits & bolted assembly.",
+    supportingUrls: [
+      "/products/frp-access-platforms-stairs",
+      "/products/frp-stairs",
+      "/technology",
+    ],
+  },
+  {
+    targetUrl: "/technology/steel-alternatives",
+    primaryQuery: "steel alternatives",
+    intent: "comparison",
+    title: "Steel Alternatives: 7 Structural Materials Compared",
+    description:
+      "Compare 7 steel alternatives vs S355: FRP, 316SS, Corten, aluminum, timber, concrete & HDPE on E/ρ, σ/ρ, corrosion, fire & when to keep steel.",
+    supportingUrls: [
+      "/technology/frp-vs-traditional-materials",
+      "/technology",
     ],
   },
 ] as const satisfies readonly SeoQueryTarget[];

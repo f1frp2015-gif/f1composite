@@ -266,7 +266,7 @@
   },
   {
     "path": "/products/ada-frp-grating",
-    "title": "ADA Fiberglass Grating: Small-Opening FRP Panels",
+    "title": "ADA Fiberglass Grating: ½ in Opening Rule & Panels",
     "description": "Grating for accessible routes, pedestrian areas and heel traffic: the ½ in (13 mm) opening rule, the molded mini mesh and pultruded T-bar rows with the smallest openings, and how to check a panel before it goes on the drawing.",
     "aliases": [
       "ADA fiberglass grating: small-opening FRP panels"
@@ -293,7 +293,7 @@
   },
   {
     "path": "/products/custom-pultruded-profiles",
-    "title": "Custom Pultruded Profiles: Custom Pultrusion to Your Drawing",
+    "title": "Custom Pultrusions & Pultruded FRP Profiles to Drawing",
     "description": "Develop the section, material and delivery scope around your application. Confirm tooling, critical dimensions, secondary machining and first-article requirements before series production.",
     "aliases": [
       "Custom pultruded profiles, engineered to your specification"
@@ -332,6 +332,14 @@
     "aliases": [
       "Pultruded fiberglass door thresholds",
       "Fiberglass Door Thresholds & GRP Sills | F1 Composite"
+    ]
+  },
+  {
+    "path": "/products/fiberglass-planking",
+    "title": "Fiberglass Planking: Solid & Grooved Pultruded FRP",
+    "description": "Interlocking pultruded FRP planking built to replace rotting wood, rusting steel and conductive aluminum boards. Compare solid planking vs open grating, thermal movement over long runs, container limits and the scaffold-plank boundary.",
+    "aliases": [
+      "Fiberglass planking: solid & grooved FRP walkways"
     ]
   },
   {
@@ -571,11 +579,11 @@
   },
   {
     "path": "/products/frp-handrail-systems",
-    "title": "Fiberglass Handrail Systems",
+    "title": "Fiberglass Handrails & FRP Handrail Systems",
     "description": "Industrial FRP handrail systems in square- and round-tube configurations, with posts, top and middle rails, kick plates, splices, molded fittings and base options. Manual-verified nominal specifications are separated from the project load, connection and anchor design.",
     "aliases": [
       "Fiberglass handrail and guardrail systems",
-      "Fiberglass Handrail Systems | Industrial Handrail in FRP"
+      "Fiberglass Handrails & FRP Handrail Systems | Pultruded"
     ]
   },
   {
@@ -588,7 +596,7 @@
   },
   {
     "path": "/products/frp-pultrusion-manufacturer-factory-direct",
-    "title": "Pultrusion Manufacturing Capabilities: Lines, Dies & QC",
+    "title": "FRP Company & Factory-Direct Pultrusion Capabilities",
     "description": "Judge a pultruded FRP supplier on engineering evidence, process controls, tooling, inspection records and landed cost as well as unit price. F1 Composite handles standard and custom profile supply from drawing review to FOB or DDP delivery.",
     "aliases": [
       "Manufacturing capabilities for factory-direct FRP pultrusion"
@@ -684,10 +692,18 @@
   },
   {
     "path": "/products/molded-frp-grating",
-    "title": "Molded FRP Grating",
-    "description": "Molded FRP grating, also known as moulded GRP grating, with square and mini mesh, panel depths, gritted surfaces, nominal weights and matched 316SS clips.",
+    "title": "Molded Grating & Molded FRP Grating",
+    "description": "Molded grating (moulded GRP) with square, mini & large-open mesh, 13–65 mm depths, gritted surfaces, 316SS M/C/J clips & custom resin chemical selection.",
     "aliases": [
-      "Molded FRP Grating | Moulded GRP Mesh & Sizes"
+      "Molded Grating & Molded FRP Grating | Square & Mini Mesh"
+    ]
+  },
+  {
+    "path": "/products/phenolic-frp-grating",
+    "title": "Phenolic Grating: Fire, Smoke & Offshore Standards",
+    "description": "When specifications require near-zero smoke and post-fire egress integrity rather than standard Class A polyester grating. Compare phenolic vs FR vinyl ester, steel and 316SS across ASTM F3059, USCG L2, E84, E662, BS 476, IMO FTP and EN 45545-2.",
+    "aliases": [
+      "Phenolic grating: fire, smoke & offshore standards"
     ]
   },
   {
@@ -1083,6 +1099,14 @@
     ]
   },
   {
+    "path": "/technology/aluminum-vs-fiberglass-ladder",
+    "title": "Aluminum vs Fiberglass Ladder: Safety, Weight & Codes",
+    "description": "Compare portable fiberglass (ANSI A14.5) and aluminum (ANSI A14.2) ladders across OSHA electrical rules, 25,000 V dielectric limits, carry weight, duty ratings, UV fiber bloom and chemical corrosion—plus when to move up to a fixed FRP access ladder.",
+    "aliases": [
+      "Aluminum vs fiberglass ladder: safety, weight & codes"
+    ]
+  },
+  {
     "path": "/technology/china-alternative-to-strongwell-fiberline-exel",
     "title": "China Alternative to Strongwell, Fiberline & Exel FRP",
     "description": "F1 Composite's F1-STRUX line is a standards-equivalent, factory-direct China alternative to the established Western pultruded FRP brands: the same EN 13706 and ASTM D3917 specification, supplied direct for export without regional distributor markups.",
@@ -1096,6 +1120,14 @@
     "description": "F1-THERM pultruded fiberglass window profiles, a China alternative to Tencom, Creative Pultrusions and Inline: PHI-certified 90 series, test reports on request.",
     "aliases": [
       "China alternative to Tencom, Creative Pultrusions & Inline window profiles"
+    ]
+  },
+  {
+    "path": "/technology/fiberglass-ballistic-panels",
+    "title": "Fiberglass Ballistic Panels: UL 752 Levels & Spec Rules",
+    "description": "How woven bullet-resistant fiberglass wall panels differ from standard pultruded FRP sheets, computed kinetic energy across UL 752 Levels 1–8, no-spall criteria, and the framing checks required when specifying from a certified armor supplier.",
+    "aliases": [
+      "Fiberglass ballistic panels: UL 752 levels & spec rules"
     ]
   },
   {
@@ -1187,6 +1219,14 @@
     ]
   },
   {
+    "path": "/technology/prefabricated-frp-structures",
+    "title": "Prefabricated FRP Structures: Materials, Kits & Shipping",
+    "description": "Compare prefabricated industrial structures across FRP, steel, aluminum, concrete and timber. Understand the four delivery levels from stock lengths to turnkey EPC, flat-pack container limits and hot-work-free assembly.",
+    "aliases": [
+      "Prefabricated FRP structures: materials, kits & shipping"
+    ]
+  },
+  {
     "path": "/technology/prefabricated-pedestrian-bridge",
     "title": "Prefabricated Pedestrian Bridge: Materials & Spans",
     "description": "Compare steel, FRP, aluminum, timber and concrete footbridges by span, site access and upkeep. Then check the design loads, what a quote normally leaves out, and how far FRP beams reach before a truss is needed.",
@@ -1232,6 +1272,14 @@
     "description": "Match FRP test reports and component certificates to your material, section and assembly. Define inspection records and acceptance criteria before production.",
     "aliases": [
       "Evidence for the product you are specifying"
+    ]
+  },
+  {
+    "path": "/technology/steel-alternatives",
+    "title": "Steel Alternatives: 7 Structural Materials Compared",
+    "description": "Compare pultruded FRP, 316L stainless, weathering steel, aluminum, engineered timber, concrete and HDPE against S355 carbon steel using computed specific strength (σ/ρ), specific stiffness (E/ρ), corrosion limits and fire classes.",
+    "aliases": [
+      "Steel alternatives: 7 structural materials compared"
     ]
   },
   {

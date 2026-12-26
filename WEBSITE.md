@@ -173,6 +173,10 @@ f1composite.com
 | `/technology/industrial-handrail-systems` | "industrial handrail systems" | "industrial handrail" / "types of industrial handrails" / "OSHA industrial stair handrail" / "modular industrial handrail" | 跨材料与全构型深度选型页（2026-12-21 上线，2026-12-23 对标 Bedford ReadySeries 深度补强）：6 类厂区构型细分、焊接/管卡/免动火螺栓成套对比、圆管抓握与 4 in 球体填充规则、碳钢/316SS/铝/FRP 同荷载对比与 FRP 立柱刚度调优表（`lib/handrailMaterialComparison.ts`）、五国规范与 06 82 14 规范模板；与 `/products/frp-handrail-systems`（主词 "fiberglass handrail systems"，有流量，仅补强 KeyFacts、构型/供货模式与图版）分词，词簇见 `docs/seo/industrial-handrail-systems-keywords.md` |
 | `/technology/prefabricated-pedestrian-bridge` | "prefabricated pedestrian bridge" | "prefab footbridge" / "modular pedestrian bridge" | 跨材料选型页（2026-12-21）：钢、FRP、铝、木、混凝土；FRP 梁跨度由 `lib/pedestrianBridgeScreening.ts` 计算。只写 F1 供构件，不写供整桥。与 `/applications/frp-pedestrian-bridge-superstructures`（"FRP pedestrian bridge"，有流量，只微调）分词 |
 | `/technology/molded-vs-pultruded-frp-grating` | "molded vs pultruded grating" | "difference between molded and pultruded grating" | 两类格栅对比+何时选哪种；数据全部由两张规格表计算（2026-11-24） |
+| `/technology/aluminum-vs-fiberglass-ladder` | "aluminum vs fiberglass ladder" | "fiberglass vs aluminum ladder" / "ANSI A14.5 vs A14.2" | 便携梯材料对比（2026-12-26 新建，对标 Strongwell）：OSHA 1926.1053(b)(12)、25 kV 介电测试边界、Duty Ratings 与重量/腐蚀对比；声明 F1 只供固定工业爬梯与型材 |
+| `/technology/fiberglass-ballistic-panels` | "ballistic panels" | "bullet resistant fiberglass panels" / "UL 752 fiberglass panels" | 建筑防弹板技术边界指南（2026-12-26 新建）：声明 F1 不生产/不认证防弹装甲；含 `lib/ballisticStandards.ts` 计算的 UL 752 L1–L8 动能/动量表、织物层压 vs 拉挤板、整装防飞溅要求 |
+| `/technology/prefabricated-frp-structures` | "prefab structure" | "prefabricated FRP structures" / "modular FRP structures" | 预制工业结构跨材料选型页（2026-12-26 新建）：5 种材料、4 级交付边界、20/40HC 集装箱限长与无动火装配案例；分流至平台/楼梯/爬梯/护栏/人行桥专页 |
+| `/technology/steel-alternatives` | "steel alternatives" | "alternatives to structural steel" | 7 种结构钢替代材料对比页（2026-12-26 新建）：比刚度 E/ρ、比强度 σ/ρ、ISO 9223 腐蚀与何种工况仍应保留碳钢 |
 
 ### Product family (按几何/品类找型材)
 | URL | 主意图 | 次要意图 | 一句话锁定 |
@@ -206,6 +210,10 @@ f1composite.com
 | `/products/rtrc-fiberglass-conduit` | "reinforced thermosetting resin conduit" | "RTRC conduit" / "fiberglass conduit" | 产品页（2026-11-24，业主确认可供货）；UL 2515/2420 认证按单确认，页面不声称已获 UL 认证 |
 | `/products/fiberglass-siding-panels` | "fiberglass siding panels" | "corrugated FRP wall panels" | 产品页（2026-11-24，业主确认可供货）；工业/农业墙板意图，房车外板一句分流 |
 | `/products/fiberglass-baffles` | "fiberglass baffles" | "FRP baffle wall" / "density current baffle" | 水处理挡板产品页（板材+型材）；首屏说明与吸音吊顶板不同 |
+| `/products/fiberglass-planking` | "fiberglass planking" | "FRP planking" / "interlocking fiberglass planks" | 实心/开槽拉挤走道板专页（2026-12-26 新建，对标 Strongwell SAFPLANK）：对比开孔格栅与桥面板、热膨胀与集装箱限长、OSHA 1926.451 脚手架边界 |
+| `/products/phenolic-frp-grating` | "phenolic grating" | "phenolic FRP grating" / "offshore phenolic grating" | 酚醛格栅防火烟毒选型页（2026-12-26 新建）：声明 F1 无酚醛现货及 USCG L2 证书，按定制树脂评审；含 ASTM E84/E662/F3059/BS 476/IMO FTP/EN 45545-2 矩阵与 pH>9–10 碱蚀警示 |
+| `/resources/blog/wood-vs-fiberglass-shovel` | "wood vs fiberglass shovel" | "fiberglass vs wood shovel handle" | 工具手柄对比文章（2026-12-26 新建）：白蜡/山核桃木 vs 拉挤玻璃钢 vs 钢管；澄清 ASTM F711 绝缘边界，声明 F1 只供 OEM 型材坯料不卖零售铁锹 |
+| `/resources/blog/ballistic-resistance-composites-guide` | "ballistic resistance" | "V50 ballistic limit" / "UL 752 vs NIJ vs EN 1522" | 弹道防护物理与标准文章（2026-12-26 新建）：KE=½mv²、破坏机理、V50 vs V0 与四大标准对照；声明 F1 不供认证装甲 |
 | `/resources/blog/golden-hand-bridge-vietnam-fiberglass-hands` | "golden hand bridge" | "golden hand bridge vietnam" | 地标解读文章，F1 与项目无关，只做编辑引用 |
 | `/resources/blog/tower-bridge-sacramento-frp-sidewalk` | "tower bridge sacramento" | "first FRP cantilever sidewalk" | 地标解读文章，导向 FRP 桥面板 |
 | `/resources/blog/switchback-ramp-ada-design` | "switchback ramp" | "ADA switchback ramp requirements" | ADA 405 指南+算例，导向通道平台页和 ADA 格栅页 |

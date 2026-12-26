@@ -23,7 +23,7 @@ const seoTarget = getSeoQueryTarget(pagePath);
 const pageTitle = seoTarget.title;
 const pageDescription = seoTarget.description;
 const publishedAt = "2026-04-04";
-const updatedAt = "2026-11-24";
+const updatedAt = "2026-12-26";
 const author = authorsBySlug["haifeng-gong"];
 const reviewer = authorsBySlug["yifan-liu"];
 const moq = supplyTerms.moqMeters.toLocaleString("en-US");
@@ -137,6 +137,16 @@ const existingFamilies = [
 ] as const;
 
 const faqItems = [
+  {
+    question: "What are custom pultrusions?",
+    answer:
+      "Custom pultrusions are continuous fiber-reinforced polymer profiles manufactured using buyer-specific steel dies when catalog structural shapes do not fit the envelope, load path or mating assembly. Common examples include multi-cell window lineals, bridge deck planks, cable-carrier rails, insulated switchgear blanks and stiffening ribs combining glass, carbon or hybrid fibers in polyester, vinyl ester, polyurethane or epoxy resin.",
+  },
+  {
+    question: "When should I choose pullwinding or extrusion instead of custom pultrusion?",
+    answer:
+      "Pultrusion runs straight, constant cross-sections dominated by longitudinal rovings and mats. Choose pullwinding for round or rectangular tubes that need extra hoop or torsional strength from wound helical layers. Choose thermoplastic extrusion when you need weldable, remeltable PVC or PE without high-strength continuous fibers.",
+  },
   {
     question: "How much does custom pultrusion tooling cost?",
     answer:
@@ -379,6 +389,39 @@ export default function CustomPultrusionsPage() {
           </div>
         </div>
 
+        <h3 className="mt-[40px] text-f20 font-bold text-t1">DFM and die-feasibility rules</h3>
+        <p className="mt-[8px] max-w-[900px] text-f14 leading-golden text-t2">
+          Check these geometry guidelines before finalizing a custom pultrusion cross-section. Meeting them cuts die cost, reduces void risk and improves line speed compared with copying a steel or aluminum extrusion directly.
+        </p>
+        <div className="mt-[14px] overflow-x-auto rounded-card border border-border-default bg-white">
+          <table className="w-full min-w-[760px] border-collapse text-left text-f14 leading-golden">
+            <caption className="sr-only">Design for manufacturability rules for custom FRP pultrusion dies</caption>
+            <thead>
+              <tr className="border-b border-border-default bg-bg2">
+                <th scope="col" className="px-[14px] py-[8px] font-semibold text-t1">Geometry rule</th>
+                <th scope="col" className="px-[14px] py-[8px] font-semibold text-t1">Practical starting guideline</th>
+                <th scope="col" className="px-[14px] py-[8px] font-semibold text-t1">Why it matters in the die</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ["Inside & outside radii", "≥ 1.5 mm inside; ≥ 3.0 mm where mats fold over corners", "Sharp 90° corners starve glass reinforcement and leave brittle resin-rich edges."],
+                ["Wall-thickness ratio", "Keep adjacent walls within roughly 2:1 when possible", "Large thickness jumps cure unevenly and create residual warpage or internal micro-cracks."],
+                ["Hollow-cell cavities", "Avoid razor-thin cantilevered mandrels or deep narrow slots", "Internal steel cores must resist resin drag and heat deflection across the full die length."],
+                ["Symmetry & pull stability", "Balance mat/roving plies through the section center", "Asymmetric fiber layout bows profiles longitudinally upon cooling."],
+                ["Length & container fit", "Plan cut lengths ≤ 5.85 m (20 ft) or ≤ 12.0 m (40 ft HC)", "Pultrusion is continuous, so export container doors—not the line—set practical length limits."],
+                ["Secondary features", "Mill cross-holes, slots and notches offline after cure", "Pultrusion creates constant cross-sections only; transverse features are CNC-machined afterward."],
+              ].map(([rule, guide, why]) => (
+                <tr key={rule} className="border-b border-border-default last:border-b-0">
+                  <th scope="row" className="whitespace-nowrap px-[14px] py-[10px] font-semibold text-t1">{rule}</th>
+                  <td className="px-[14px] py-[10px] text-t2">{guide}</td>
+                  <td className="px-[14px] py-[10px] text-t2">{why}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
         <h3 className="mt-[40px] text-f20 font-bold text-t1">Material matrix</h3>
         <ol className="mt-[16px] grid grid-cols-1 gap-[12px] sm:grid-cols-2 lg:grid-cols-4">
           {layers.map((layer, index) => (
@@ -501,6 +544,8 @@ export default function CustomPultrusionsPage() {
               { href: "/products/fiberglass-structural-shapes/frp-rod/carbon-fiber-rod", label: "Pultruded carbon fiber rods" },
               { href: "/products/frp-window-frames", label: "FRP window and door systems" },
               { href: "/products/frp-gratings", label: "Pultruded FRP grating" },
+              { href: "/products/fiberglass-planking", label: "Fiberglass planking" },
+              { href: "/technology/prefabricated-frp-structures", label: "Prefabricated FRP structures" },
               { href: "/products/product-lines", label: "F1 Composite product lines" },
             ],
           },

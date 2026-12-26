@@ -36,7 +36,7 @@ const seoTarget = getSeoQueryTarget(pagePath);
 const pageTitle = seoTarget.title;
 const pageDescription = seoTarget.description;
 const publishedAt = "2026-08-29";
-const updatedAt = "2026-09-20";
+const updatedAt = "2026-12-26";
 const author = authorsBySlug["yifan-liu"];
 const reviewer = authorsBySlug["haifeng-gong"];
 
@@ -71,6 +71,11 @@ const moldedAdvantages = [
 ];
 
 const faqItems = [
+  {
+    question: "Is there a 'moltruded' FRP grating?",
+    answer:
+      "No — 'moltruded grating' is a common spelling blend of molded and pultruded grating. Industrial FRP grating is made by one of two distinct processes: one-piece molded mesh panels (bidirectional reinforcement for irregular cutouts and resin-rich chemical exposure) or pultruded bearing-bar grating (I-bar or T-bar unidirectional panels for longer spans).",
+  },
   {
     question: "What is molded FRP grating?",
     answer:
@@ -177,8 +182,8 @@ export default function MoldedFrpGratingPage() {
             <p className="text-f16 leading-golden text-t2">
               Interlaced glass roving is thermally cured in a resin-filled mold. The listed construction has 30–35% glass content by total weight. For fire-retardant options, request the report for the proposed resin and panel configuration; confirm the required fire classification and test scope before ordering.
             </p>
-            <MaterialTerminologyNote title="Molded FRP or moulded GRP grating?">
-        Both names describe the glass-reinforced molded panels on this page; “moulded” is the British spelling. Choose mesh opening, panel depth, surface and resin for your application. Pultruded bearing-bar grating is a different construction with its own load tables.
+            <MaterialTerminologyNote title="Molded FRP, moulded GRP — or 'moltruded' grating?">
+        “Molded” (US) and “moulded” (UK) describe the one-piece glass-reinforced panels on this page. Buyers occasionally write “moltruded grating” by blending molded and pultruded — there is no hybrid process. Choose molded mesh for bidirectional layouts and field cutouts, or pultruded bearing-bar grating for longer one-way spans.
       </MaterialTerminologyNote>
           </div>
           <Figure number={2} title="Coastal observation walkway" note="Catalog photo" caption="Application reference: molded open-mesh grating as an outdoor walking surface. Final support and fixing details depend on the project." bleed>
@@ -267,6 +272,24 @@ export default function MoldedFrpGratingPage() {
               </li>
             ))}
           </ul>
+          <h4 className="mt-[24px] text-f16 font-bold text-t1">Resin matrix selection for molded FRP grating</h4>
+          <div className="mt-[10px] overflow-x-auto rounded-control border border-border-default">
+            <table className="w-full min-w-[680px] border-collapse text-left text-f14 leading-golden">
+              <caption className="sr-only">Molded FRP grating resin matrix options and chemical exposure notes</caption>
+              <thead>
+                <tr className="border-b border-border-default bg-bg2">
+                  <th scope="col" className="px-[12px] py-[8px] font-semibold text-t1">Resin system</th>
+                  <th scope="col" className="px-[12px] py-[8px] font-semibold text-t1">Typical service</th>
+                  <th scope="col" className="px-[12px] py-[8px] font-semibold text-t1">Trade-off / F1 scope</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-b border-border-default"><th scope="row" className="px-[12px] py-[8px] font-semibold text-t1">Isophthalic polyester</th><td className="px-[12px] py-[8px] text-t2">General industrial, wastewater, marine splash, mild salts and washdown</td><td className="px-[12px] py-[8px] text-t2">Balanced cost and corrosion resistance; FR grades confirmed per order</td></tr>
+                <tr className="border-b border-border-default"><th scope="row" className="px-[12px] py-[8px] font-semibold text-t1">Epoxy vinyl ester</th><td className="px-[12px] py-[8px] text-t2">Strong acids, caustics, sodium hypochlorite, solvents and chemical splash</td><td className="px-[12px] py-[8px] text-t2">Highest broad chemical toughness; higher resin cost than polyester</td></tr>
+                <tr><th scope="row" className="px-[12px] py-[8px] font-semibold text-t1">Phenolic (custom inquiry)</th><td className="px-[12px] py-[8px] text-t2">Offshore/tunnel ultra-low smoke and toxicity fire zones</td><td className="px-[12px] py-[8px] text-t2">Avoid strong alkalis (pH &gt; 9–10); custom review on <Link href="/products/phenolic-frp-grating" className="font-semibold text-teal-text underline underline-offset-4 hover:text-teal">phenolic grating</Link></td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <div className="mt-[16px] max-w-[640px]">

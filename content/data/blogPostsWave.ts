@@ -58,6 +58,7 @@ export const waveBlogPosts: BlogPost[] = [
       { label: "Fire-retardant rail profiles", href: "/products/fire-retardant-rail-profiles" },
       { label: "Isophthalic polyester resin guide", href: "/resources/blog/isophthalic-polyester-resin" },
       { label: "FRP grating options for industrial walkways", href: "/products/grating" },
+      { label: "Phenolic FRP grating standards guide", href: "/products/phenolic-frp-grating" },
     ],
     sourceLinks: [
       { label: "ScienceDirect: Phenolic Resin overview", href: "https://www.sciencedirect.com/topics/materials-science/phenolic-resin" },

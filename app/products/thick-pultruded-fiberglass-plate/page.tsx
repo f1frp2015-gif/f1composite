@@ -438,6 +438,7 @@ export default function ThickPultrudedFiberglassPlatePage() {
               { href: "/technology/frp-profile-machining", label: "FRP profile machining" },
               { href: "/technology/quality-testing", label: "Quality testing" },
               { href: "/resources/frp-pultrusion-fob-ddp-export-guide", label: "DDP, tariffs and HS codes" },
+              { href: "/technology/fiberglass-ballistic-panels", label: "Why structural FRP plate differs from ballistic panels" },
             ],
           },
         ]}
