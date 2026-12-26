@@ -169,6 +169,7 @@ const applicationProducts = [
   { href: "/products/thick-pultruded-fiberglass-plate", title: "Thick solid fiberglass plate" },
   { href: "/products/frp-aquaculture-walkway", title: "Aquaculture walkway planks" },
   { href: "/products/frp-access-platforms-stairs", title: "Access platforms and stairs" },
+  { href: "/products/frp-stairs", title: "FRP stairs" },
   { href: "/products/carbon-fiber-roller-tubes", title: "Carbon fiber roller tubes" },
   { href: "/products/frp-switchgear-insulating-profiles", title: "Switchgear insulating profiles" },
   { href: "/products/fiberglass-dog-bone", title: "Fiberglass dog bone profiles" },
@@ -262,6 +263,11 @@ const faqItems = [
       "Continuous fiberglass structural shapes made by pulling glass reinforcement through a resin bath and a heated steel die. The cross-section is constant along the length: I-beams, channels, angles, tubes, rods and flat bars, with 65–70% glass fiber by weight.",
   },
   {
+    question: "What are pultrusions?",
+    answer:
+      "Pultrusions are the parts a pultrusion line produces: constant-section lengths of pultruded FRP such as I-beams, channels, angles, tubes, rods, flat bars, grating bars and custom shapes. In purchasing, “fiberglass pultrusions” and “pultruded FRP” mean the same products as pultruded FRP profiles; they are then cut, drilled and bolted into stairs, ladders, platforms, handrails and frames.",
+  },
+  {
     question: "How do pultruded profiles differ from extruded profiles?",
     answer:
       "Extrusion pushes one material, such as aluminum or PVC, through a die. Pultrusion pulls continuous glass fibers through resin and a heated die, so the fibers run the full length of the profile. That is why pultruded fiberglass profiles can carry structural loads while staying non-conductive and corrosion resistant.",
@@ -295,7 +301,7 @@ const faqItems = [
   },
 ];
 
-const LAST_UPDATED = "2026-11-08";
+const LAST_UPDATED = "2026-12-26";
 const REVIEWER = { name: "Yifan Liu", title: "Application Engineer", slug: "yifan-liu" };
 const AUTHOR = { name: "Dr. Haifeng Gong", title: "R&D Lead, Materials & Standards", slug: "haifeng-gong" };
 const quoteHref = buildRfqHref({ source: "pultruded-profiles-hub", product: "Pultruded FRP profiles", productPath: pagePath });
@@ -511,6 +517,14 @@ export default async function PultrudedFRPProfilesHubPage() {
             {" "}and the{" "}
             <Link href="/what-is-frp#terminology" className={link}>FRP, GRP and GFRP terminology</Link>. Carbon and carbon-glass hybrid pultrusions are{" "}
             <Link href="/products/pultrusion-carbon-fiber" className={link}>listed separately</Link>.
+          </p>
+          <p className="lg:col-span-2">
+            Pultruded FRP is bought two ways. As pultrusions, the profiles themselves in {supplyTerms.standardLengthM} m lengths or cut to size, for your own fabrication. Or as finished access systems made from the same profiles:{" "}
+            <Link href="/products/frp-ladders" className={link}>FRP ladders</Link>,{" "}
+            <Link href="/products/frp-stairs" className={link}>FRP stairs</Link>,{" "}
+            <Link href="/products/frp-access-platforms-stairs" className={link}>FRP platforms</Link> and{" "}
+            <Link href="/products/frp-handrail-systems" className={link}>handrails</Link>, cut, drilled and marked to an approved drawing. Every product family is on the{" "}
+            <Link href="/products/product-lines" className={link}>FRP products</Link> page.
           </p>
         </div>
       </PageSection>

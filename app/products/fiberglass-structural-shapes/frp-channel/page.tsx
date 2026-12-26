@@ -35,7 +35,7 @@ const pageDescription =
   "Compare fiberglass C and U channel from 38 to 360 mm deep (1.5 to 14 in) with catalog weights. Pultruded FRP channel in 6 m lengths, cut and drilled to order.";
 const pagePath = "/products/fiberglass-structural-shapes/frp-channel";
 
-const LAST_UPDATED = "2026-12-21";
+const LAST_UPDATED = "2026-12-26";
 
 export const metadata: Metadata = buildPageMetadata({
   title: pageTitle,
@@ -186,6 +186,10 @@ export default async function ChannelPage() {
             <p>
               For a slotted strut, include the slot pattern and mating hardware. For cable routes, distinguish a support bracket from the tray or ladder it carries. The cable-system guide sets out the components and documentation needed to review a complete package.
             </p>
+            <p>
+              Fiberglass channel is also the usual stringer for light industrial stairs and the side rail of many access structures: treads bolt to the web through clip angles and the flat back face takes the handrail posts. Stair layouts by rise and the full parts list are on{" "}
+              <Link href="/products/frp-stairs" className="font-semibold text-teal-text underline underline-offset-4 hover:text-teal">FRP stairs</Link>.
+            </p>
             <ul className="flex flex-wrap gap-[8px] pt-[4px]">
               {["Plain C and U sections", "Specify holes and fittings", "Color and surface by agreement", `${supplyTerms.standardLengthM} m lengths or cut to size`].map((chip) => (
                 <li key={chip} className="rounded-tag border border-border-default bg-bg2 px-[10px] py-[4px] text-f14 text-t2">
@@ -198,6 +202,7 @@ export default async function ChannelPage() {
             items={[
               { label: "Cable trays, ladders and support scope", href: "/applications/frp-cable-tray-supports" },
               { label: "Industrial platform framing", href: "/applications/frp-chemical-plant-platforms" },
+              { label: "Stair stringers", href: "/products/frp-stairs" },
               { label: "Construction framing", href: "/industries/construction" },
               { label: "Infrastructure stringers", href: "/industries/infrastructure" },
             ]}

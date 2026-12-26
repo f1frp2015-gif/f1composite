@@ -19,6 +19,7 @@ import {
   type CatalogSpecRow,
 } from "@/content/data/frpLadderSpecs";
 import { getSeoQueryTarget } from "@/content/data/seoQueryTargets";
+import { LADDER_CODES, checkLadder, type LadderCode } from "@/lib/accessGeometry";
 import { authorsBySlug, reviewerCredit } from "@/lib/authors";
 import { buildRfqHref } from "@/lib/rfq";
 import { buildPageMetadata, buildProductFamilyPageSchema } from "@/lib/seo";
@@ -26,7 +27,7 @@ import { buildPageMetadata, buildProductFamilyPageSchema } from "@/lib/seo";
 const pagePath = "/products/frp-ladders";
 const seoTarget = getSeoQueryTarget(pagePath);
 const publishedAt = "2026-08-30";
-const updatedAt = "2026-10-26";
+const updatedAt = "2026-12-26";
 const author = authorsBySlug["yifan-liu"];
 const reviewer = authorsBySlug["haifeng-gong"];
 
@@ -64,7 +65,29 @@ const selectionInputs = [
   },
 ] as const;
 
+const ladderTypes = [
+  { type: "Fixed FRP ladder", what: "Permanently mounted side rails and rungs on brackets", supply: "This page: catalog rails, rungs and brackets, released to an approved elevation" },
+  { type: "Caged fixed ladder", what: "Fixed ladder with hoops and vertical cage strips", supply: "This page: optional cage components; the governing rule decides whether a cage is enough" },
+  { type: "Ladder with a ladder safety system", what: "Fixed ladder with a vertical rail or cable and a sliding fall arrester", supply: "The ladder from this page; the certified safety system from its own maker" },
+  { type: "Walk-through or side-step exit", what: "Top transition onto a platform or roof", supply: "This page: rail extension and landing detail on the drawing, handrail from the handrail page" },
+  { type: "FRP cable ladder", what: "Cable tray made of two channel rails and rungs", supply: "Not a climbing ladder: see FRP cable trays and ladders" },
+  { type: "Portable fiberglass ladder", what: "Step or extension ladder for electricians and maintenance", supply: "Not supplied by F1" },
+] as const;
+
+// Requirement text only; a sample above 24 ft brings out the OSHA fall-protection rule.
+const ladderCodes: LadderCode[] = ["osha", "iso14122-4", "as1657"];
+const ladderRules = ladderCodes.map((code) => ({
+  code,
+  name: LADDER_CODES[code],
+  rows: checkLadder({ code, rungPitchMm: 300, clearWidthMm: 410, toeClearanceMm: 200, heightMm: 9000, railExtensionMm: 1070, fallProtection: "ladder-safety-system", newInstallation: true }).map((check) => ({ label: check.label, requirement: check.requirement, clause: check.clause })),
+}));
+
 const faqItems = [
+  {
+    question: "What does FRP ladder mean?",
+    answer:
+      "FRP stands for fiberglass reinforced plastic (or polymer). An FRP ladder, also called a fiberglass or GRP ladder, has rails and rungs made of glass fibers in resin instead of steel, aluminum or timber. In industry the term usually means a fixed access ladder for corrosive or electrical areas; in hardware stores it can also mean a portable fiberglass step or extension ladder.",
+  },
   {
     question: "Is this a portable fiberglass ladder or a fixed FRP access ladder?",
     answer:
@@ -194,9 +217,11 @@ export default function FrpLaddersPage() {
       <PageNav
         items={[
           { id: "overview", label: "Overview" },
+          { id: "types", label: "Ladder types" },
           { id: "specifications", label: "Dimensions" },
           { id: "cage", label: "Cage" },
           { id: "rung-covers", label: "Rung covers" },
+          { id: "codes", label: "Ladder rules" },
           { id: "inputs", label: "Inputs" },
           { id: "faq", label: "FAQ" },
           { id: "quote", label: "Quote" },
@@ -231,15 +256,47 @@ export default function FrpLaddersPage() {
       </PageSection>
 
       <PageSection
+        id="types"
+        title="Which FRP ladder do you need?"
+        tone="muted"
+        intro="“FRP ladder” covers several different products. This page supplies the permanent industrial kind."
+      >
+        <div className="relative overflow-x-auto rounded-card border border-border-default bg-white">
+          <table className="w-full min-w-[720px] border-collapse text-left text-f14 leading-golden">
+            <caption className="sr-only">Types of FRP ladder and what F1 supplies for each</caption>
+            <thead>
+              <tr className="border-b border-border-default bg-bg2">
+                {["Type", "What it is", "Supply"].map((heading) => <th key={heading} scope="col" className="px-[16px] py-[8px] font-semibold text-t1">{heading}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {ladderTypes.map((row) => (
+                <tr key={row.type} className="border-b border-border-default align-top last:border-b-0">
+                  <th scope="row" className="px-[16px] py-[10px] font-semibold text-t1">{row.type}</th>
+                  <td className="px-[16px] py-[10px] text-t2">{row.what}</td>
+                  <td className="px-[16px] py-[10px] text-t2">{row.supply}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-[16px] text-f14 leading-golden text-t2">
+          Cable ladders are on{" "}
+          <Link href="/applications/frp-cable-tray-supports" className={link}>FRP cable trays and ladders</Link>. If people climb the route every day or carry tools and parts, a stair is usually the better choice: see{" "}
+          <Link href="/products/frp-stairs" className={link}>FRP stairs</Link> for layouts by rise, or{" "}
+          <Link href="/products/frp-access-platforms-stairs" className={link}>FRP platforms and crossovers</Link> for the deck the ladder serves.
+        </p>
+      </PageSection>
+
+      <PageSection
         id="specifications"
         title="Manual-verified nominal ladder dimensions"
-        tone="muted"
         intro="Values are transcribed from the product manual and rebuilt as accessible HTML. They are useful for early layout and RFQ comparison, but they are not a substitute for the approved ladder elevation, load verification or anchor design."
       >
         <SpecTable rows={frpFixedLadderCatalogSpecs} caption="Nominal FRP fixed ladder dimensions from the product manual" />
       </PageSection>
 
-      <PageSection id="cage" title="Hoops, cage strips and mounting references">
+      <PageSection id="cage" title="Hoops, cage strips and mounting references" tone="muted">
         <div className="grid grid-cols-1 items-start gap-[24px] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-[48px]">
           <Figure number={2} title="Typical cage arrangement" note="Manual drawing" caption="Manual-derived typical arrangement. The catalog dimensions shown here are not current legal requirements; the project standard and approved drawing control.">
             <div className="relative aspect-[37/26] bg-white">
@@ -262,7 +319,6 @@ export default function FrpLaddersPage() {
       <PageSection
         id="rung-covers"
         title="C-shape and U-shape fiberglass ladder rung covers"
-        tone="muted"
         intro="These gritted covers fit over existing steel or timber rungs. They are a retrofit accessory—not the complete ladder's 32 mm fluted FRP tube rung—and require a substrate, adhesive, preparation and slip-performance specification."
       >
         <div className="grid grid-cols-1 items-start gap-[24px] lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-[48px]">
@@ -291,6 +347,30 @@ export default function FrpLaddersPage() {
             ))}
           </div>
         </div>
+      </PageSection>
+
+      <PageSection id="codes" title="Fixed ladder rules by code" tone="muted" intro="Requirement text from the access geometry checker. Compare it with the catalog dimensions above before release; the rule adopted for the site governs.">
+        <div className="grid gap-[16px] lg:grid-cols-3">
+          {ladderRules.map((rule) => (
+            <div key={rule.code} className="overflow-hidden rounded-card border border-border-default bg-white">
+              <h3 className="border-b border-border-default bg-bg2 px-[16px] py-[12px] text-f16 font-bold text-t1">{rule.name}</h3>
+              <table className="w-full border-collapse text-left text-f14 leading-golden">
+                <caption className="sr-only">{rule.name} fixed ladder requirements</caption>
+                <tbody>
+                  {rule.rows.map((row) => (
+                    <tr key={row.label} className="border-b border-border-default align-top last:border-b-0">
+                      <th scope="row" className="w-[36%] px-[14px] py-[10px] font-semibold text-t1">{row.label}</th>
+                      <td className="px-[14px] py-[10px] text-t2">{row.requirement} <span className="text-t3">({row.clause})</span></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ))}
+        </div>
+        <p className="mt-[16px] text-f14 leading-golden text-t2">
+          Check a proposed ladder with the <Link href="/tools/access-geometry-checker" className={link}>access geometry checker</Link>. The catalog 500 mm outside width gives about 398 mm between 50.8 mm rails, so state the clear width your rule needs in the RFQ.
+        </p>
       </PageSection>
 
       <PageSection id="inputs" title="Six inputs that turn a catalog ladder into a releasable system">

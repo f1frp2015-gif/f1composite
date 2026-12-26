@@ -283,6 +283,9 @@ export default function StairTreadCoversPage() {
               <Button href="/products/molded-frp-grating" variant="secondary">Molded grating data</Button>
               <Button href="/products/frp-gratings" variant="secondary">Pultruded T-bar data</Button>
             </div>
+            <p className="mt-[16px] text-f14 leading-golden text-t2">
+              For a new stair, start with the geometry: <Link href="/products/frp-stairs" className="font-semibold text-teal-text underline underline-offset-4 hover:text-teal">FRP stairs</Link> lists riser, going and stringer length by floor-to-floor rise, checked against OSHA, EN ISO 14122-3 and AS 1657.
+            </p>
           </div>
         </div>
       </PageSection>

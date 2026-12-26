@@ -29,12 +29,12 @@ import { buildPageMetadata, buildProductFamilyPageSchema } from "@/lib/seo";
 // build-safe fallback; refreshed hourly.
 export const revalidate = 3600;
 
-const pageTitle = "Fiberglass Angle — Pultruded FRP L-Profile Manufacturer";
+const pageTitle = "Fiberglass Angle (FRP Angle) — Pultruded L-Profile Sizes";
 const pageDescription =
-  "Compare equal-leg fiberglass angle sizes and catalog weights. Request custom unequal-leg sections or fabricated cleats with your drawing and connection details.";
+  "Compare equal-leg fiberglass angle and FRP angle sizes with catalog weights for bracing, ledgers and stair clips. Custom unequal legs and cleats to drawing.";
 const pagePath = "/products/fiberglass-structural-shapes/frp-angle";
 
-const LAST_UPDATED = "2026-10-11";
+const LAST_UPDATED = "2026-12-26";
 
 export const metadata: Metadata = buildPageMetadata({
   title: pageTitle,
@@ -44,6 +44,16 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 const faqItems = [
+  {
+    question: "How does an FRP angle compare with a steel angle of the same size?",
+    answer:
+      "An FRP angle weighs roughly a quarter of a steel angle of the same section and does not rust, but its longitudinal modulus is about 23 GPa against about 200 GPa for steel. The same section therefore deflects roughly eight to nine times as much under the same load, so FRP angles are usually sized for stiffness and connection bearing rather than swapped one-for-one for angle iron.",
+  },
+  {
+    question: "Where are FRP angles used in stairs, ladders and platforms?",
+    answer:
+      "Short angle clips bolted to stair stringers carry the treads, angles form ledgers and edge supports for grating on platforms and walkways, and angle brackets fix ladder rails to walls and frames. Each use needs a cut length, hole pattern and connection check on the approved drawing.",
+  },
   {
     question: "Are unequal-leg FRP angles available?",
     answer:
@@ -149,6 +159,12 @@ export default async function AnglePage() {
             <p>
               A cut or drilled angle used as a cleat needs its own fabrication drawing and connection check. For unequal legs or an unlisted section, send the required geometry and quantity so tooling and manufacture can be reviewed.
             </p>
+            <p>
+              In access structures, FRP angle appears in three places: clip angles that carry treads on{" "}
+              <Link href="/products/frp-stairs" className="font-semibold text-teal-text underline underline-offset-4 hover:text-teal">FRP stairs</Link>, ledgers and bracing under the grating of{" "}
+              <Link href="/products/frp-access-platforms-stairs" className="font-semibold text-teal-text underline underline-offset-4 hover:text-teal">FRP platforms and crossovers</Link>, and wall brackets on{" "}
+              <Link href="/products/frp-ladders" className="font-semibold text-teal-text underline underline-offset-4 hover:text-teal">FRP ladders</Link>.
+            </p>
             <ul className="flex flex-wrap gap-[8px] pt-[4px]">
               {["Equal-leg catalog sections", "Unequal legs: custom review", "Specify cleat and hole details", `${supplyTerms.standardLengthM} m lengths or cut to size`].map((chip) => (
                 <li key={chip} className="rounded-tag border border-border-default bg-bg2 px-[10px] py-[4px] text-f14 text-t2">
@@ -161,6 +177,7 @@ export default async function AnglePage() {
             items={[
               { label: "Construction bracing and stiffeners", href: "/industries/construction" },
               { label: "Platform ledgers and edge supports", href: "/applications/frp-chemical-plant-platforms" },
+              { label: "Stair tread clips and stringer brackets", href: "/products/frp-stairs" },
               { label: "Cable-support cleats and bracing", href: "/applications/frp-cable-tray-supports" },
               { label: "Unequal-leg and custom sections", href: "/products/custom-pultruded-profiles" },
             ]}

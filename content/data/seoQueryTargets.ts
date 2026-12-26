@@ -102,7 +102,7 @@ export const seoQueryTargets = [
     intent: "guide",
     title: "Fiberglass Reinforced Plastic: Types, Properties & Uses",
     description:
-      "Fiberglass reinforced plastic combines glass fibers with polymer resin. Learn its composition, forms, properties, manufacturing methods and structural uses.",
+      "Fiberglass reinforced plastic is the most widely used of the reinforced plastics. Learn its composition, forms, properties, processes and structural uses.",
     supportingUrls: [
       "/what-is-frp",
       "/resources/blog/frp-material",
@@ -139,7 +139,7 @@ export const seoQueryTargets = [
     targetUrl: "/pultruded-frp-profiles",
     primaryQuery: "pultruded FRP profiles",
     intent: "commercial",
-    title: "Pultruded FRP Profiles: 114 Sizes, Weights & Custom Dies",
+    title: "Pultruded FRP Profiles & Pultrusions: 114 Sizes, Custom Dies",
     description:
       "114 pultruded FRP (GRP) profile sizes in mm & inches with weights, span tables, DXF files & price estimator. EN 13706 E23 shapes or custom dies; 1,000 m MOQ.",
     supportingUrls: [
@@ -215,8 +215,8 @@ export const seoQueryTargets = [
     targetUrl: "/products/fiberglass-structural-shapes/frp-angle",
     primaryQuery: "fiberglass angle",
     intent: "commercial",
-    title: "Fiberglass Angle — Pultruded FRP L-Profile Manufacturer",
-    description: "Compare equal-leg fiberglass angle sizes and catalog weights. Request custom unequal-leg sections or fabricated cleats with your drawing and connection details.",
+    title: "Fiberglass Angle (FRP Angle) — Pultruded L-Profile Sizes",
+    description: "Compare equal-leg fiberglass angle and FRP angle sizes with catalog weights for bracing, ledgers and stair clips. Custom unequal legs and cleats to drawing.",
     supportingUrls: [
       "/products/fiberglass-structural-shapes"
     ]
@@ -404,11 +404,11 @@ export const seoQueryTargets = [
   },
   {
     targetUrl: "/products/product-lines",
-    primaryQuery: "F1 Composite product lines",
-    intent: "brand",
-    title: "FRP Products: Profiles, Grating, Rebar & Fasteners",
+    primaryQuery: "FRP products",
+    intent: "commercial",
+    title: "FRP Products: Profiles, Grating, Access Systems & Rebar",
     description:
-      "Browse standard and custom FRP profiles, windows and doors, grating, GFRP rebar, and fiberglass fasteners and fittings for project supply.",
+      "Browse FRP products from one pultrusion network: structural shapes, custom profiles, grating, ladders, stairs, handrails, window profiles, rebar and fasteners.",
     supportingUrls: [
       "/pultruded-frp-profiles",
       "/products/frp-fasteners-fittings",
@@ -520,9 +520,9 @@ export const seoQueryTargets = [
     targetUrl: "/products/frp-ladders",
     primaryQuery: "fiberglass fixed ladder",
     intent: "commercial",
-    title: "Fiberglass Fixed Ladders | FRP & GRP Access Systems",
+    title: "FRP Ladders: Fiberglass Fixed Ladders & GRP Access Systems",
     description:
-      "Industrial fiberglass fixed ladders, also called GRP ladders. Compare rails, rungs, optional cage components and project-specific access drawings.",
+      "FRP ladders for permanent industrial access: fiberglass fixed ladders with square rails, fluted rungs, brackets, optional cage components and code checks.",
     supportingUrls: [
       "/products/frp-handrail-systems",
       "/products/frp-stair-treads",
@@ -785,12 +785,26 @@ export const seoQueryTargets = [
     targetUrl: "/products/frp-access-platforms-stairs",
     primaryQuery: "FRP access platforms and stairs",
     intent: "commercial",
-    title: "FRP Access Platforms, Stairs & Crossovers | Fiberglass",
+    title: "FRP Platforms, Access Stairs & Crossovers | Fiberglass",
     description:
-      "Bolted fiberglass work platforms, crossovers, stair towers and walkways from pultruded profiles, grating, treads and handrails, with OSHA and ISO stair rules.",
+      "FRP platforms, crossovers, stair towers and walkways bolted from pultruded profiles, grating, treads and handrails, with OSHA and ISO stair and load rules.",
     supportingUrls: [
       "/applications/frp-chemical-plant-platforms",
       "/products/frp-stair-treads",
+      "/products/frp-stairs",
+    ],
+  },
+  {
+    targetUrl: "/products/frp-stairs",
+    primaryQuery: "FRP stairs",
+    intent: "commercial",
+    title: "FRP Stairs: Fiberglass Stair Systems, Towers & Stringers",
+    description:
+      "FRP stairs bolted from pultruded channel or I-beam stringers, grating treads and handrails, with stair layouts by rise checked to OSHA, ISO 14122 and AS 1657.",
+    supportingUrls: [
+      "/products/frp-access-platforms-stairs",
+      "/products/frp-stair-treads",
+      "/products/fiberglass-structural-shapes/frp-channel",
     ],
   },
   {

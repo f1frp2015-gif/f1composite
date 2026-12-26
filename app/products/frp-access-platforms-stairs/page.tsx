@@ -17,7 +17,7 @@ import { buildPageMetadata, buildProductFamilyPageSchema } from "@/lib/seo";
 
 const pagePath = "/products/frp-access-platforms-stairs";
 const seoTarget = getSeoQueryTarget(pagePath);
-const LAST_UPDATED = "2026-11-24";
+const LAST_UPDATED = "2026-12-26";
 const heroImage = "/images/f1-photos/frp-factory-access-staircase-hero.webp";
 const heroAlt = "FRP access staircase and platform with orange handrails inside F1 Composite's Chongqing plant";
 
@@ -69,6 +69,10 @@ const steps = [
 ];
 
 const faqItems = [
+  {
+    question: "What is an FRP platform?",
+    answer: "An FRP platform is a raised working deck made from fiberglass reinforced plastic: pultruded columns and beams, a molded or pultruded grating floor, handrail and toe board, reached by a stair or ladder. It is bolted together and used beside tanks, valves, pumps and machines where steel platforms corrode or must be non-conductive.",
+  },
   {
     question: "What is an FRP crossover?",
     answer: "An FRP crossover is a small fiberglass structure with a stair or ladder on each side and a short walkway between them, built so people step over pipes, conveyors, trenches or cable runs. It is assembled from pultruded profiles, grating, stair treads and handrails and bolted together.",
@@ -196,6 +200,9 @@ export default function AccessPlatformsPage() {
         <p className="mt-[14px] text-f14 leading-golden text-t2">
           Photos from the <Link href="/case-studies/factory-access-staircase" className={link}>F1 factory access staircase</Link>: I-beam stringers, pultruded posts, grating landings and an FRP handrail, bolted together without welding or a crane.
         </p>
+        <p className="mt-[10px] text-f14 leading-golden text-t2">
+          Planning a stair on its own? <Link href="/products/frp-stairs" className={link}>FRP stairs</Link> has stair layouts by floor-to-floor rise, checked against OSHA, EN ISO 14122-3 and AS 1657, with the stringer, tread and rail parts list.
+        </p>
       </PageSection>
 
       <PageSection id="components" title="Which F1 product makes which part" tone="muted">
@@ -315,7 +322,7 @@ export default function AccessPlatformsPage() {
       <RelatedLinks
         background="white"
         groups={[
-          { title: "Components", links: [{ href: "/products/fiberglass-structural-shapes", label: "FRP structural shapes" }, { href: "/products/frp-gratings", label: "Pultruded grating" }, { href: "/products/frp-stair-treads", label: "Stair treads" }] },
+          { title: "Components", links: [{ href: "/products/fiberglass-structural-shapes", label: "FRP structural shapes" }, { href: "/products/frp-gratings", label: "Pultruded grating" }, { href: "/products/frp-stairs", label: "FRP stairs" }, { href: "/products/frp-stair-treads", label: "Stair treads" }] },
           { title: "Safety", links: [{ href: "/products/frp-handrail-systems", label: "Fiberglass handrail systems" }, { href: "/technology/industrial-handrail-systems", label: "Industrial handrail systems compared" }, { href: "/products/frp-ladders", label: "Fixed ladders" }, { href: "/tools/handrail-load-calculator", label: "Handrail load calculator" }] },
           { title: "Projects", links: [{ href: "/case-studies/factory-access-staircase", label: "Factory access staircase" }, { href: "/applications/frp-chemical-plant-platforms", label: "Chemical plant platforms" }, { href: "/applications/frp-pedestrian-bridge-superstructures", label: "Pedestrian bridges" }] },
         ]}
