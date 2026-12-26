@@ -542,8 +542,8 @@ For further material background, explore [pultruded FRP profiles](/pultruded-frp
       "Fiberglass reinforced plastic is a composite made from load-carrying glass fibers embedded in a polymer resin. The glass provides strength and stiffness; the resin holds the fibers in position, transfers load, and protects them from moisture and chemicals. Pultruded structural profiles are one form of fiberglass reinforced plastic, alongside molded panels, tanks, pipes, and laminated parts.",
     category: "FRP Fundamentals",
     date: "2026-07-30",
-    updatedAt: "2026-11-04",
-    readTime: "10 min",
+    updatedAt: "2026-12-26",
+    readTime: "11 min",
     excerpt:
       "A practical guide to what fiberglass reinforced plastic is, how glass and resin work together, which manufacturing forms exist, and where structural GFRP is a better fit than metal or unreinforced plastic.",
     authorName: "Haifeng Gong, Ph.D.",
@@ -562,7 +562,7 @@ For further material background, explore [pultruded FRP profiles](/pultruded-frp
       "Pultruded GFRP is optimized for constant-section structural profiles and directional loads",
     ],
     ogDescription:
-      "Fiberglass reinforced plastic combines glass fibers with polymer resin. Learn its composition, forms, properties, manufacturing methods and structural uses.",
+      "Fiberglass reinforced plastic is the most widely used of the reinforced plastics. Learn its composition, forms, properties, processes and structural uses.",
     ogChips: ["Fiberglass", "GFRP", "Material guide"],
     relatedLinks: [
       { label: "Pultruded FRP profiles — complete product hub", href: "/pultruded-frp-profiles" },
@@ -594,6 +594,20 @@ The two constituents do different jobs. Fibers work best along their length, so 
 FRP is the larger family: it means fiber reinforced polymer or fiber reinforced plastic and can use glass, carbon, aramid, or basalt reinforcement. GFRP and GRP identify the glass-reinforced branch. Fiberglass is often used for the finished composite in North America, although it can also mean the raw glass fiber itself.
 
 In a project specification, the safest practice is to name the reinforcement and matrix instead of relying on the acronym alone. “Pultruded E-glass/isophthalic polyester profile to EN 13706 E23” communicates far more than “FRP member.” Our [FRP full form and meaning guide](/resources/blog/frp-meaning) explains how these labels appear in drawings, datasheets, and regional specifications, while [What is FRP?](/what-is-frp) covers the wider composite family.
+
+## Reinforced plastics: the wider family
+
+**Reinforced plastics** are polymers with a second, stronger material embedded in them to carry load. Fiberglass reinforced plastic is the most widely used member of the group, but the term covers several combinations, and buyers meet all of them in catalogs:
+
+| Reinforced plastic | Reinforcement | Typical matrix | Where it is chosen |
+|---|---|---|---|
+| GFRP / GRP (fiberglass) | E-glass or ECR glass fibers | Polyester, vinyl ester, polyurethane, epoxy, phenolic | Structural profiles, grating, tanks, pipes, ladders, stairs and platforms |
+| CFRP | Carbon fibers | Epoxy or vinyl ester | Stiffness-critical, lightweight parts and concrete strengthening strips |
+| AFRP | Aramid fibers | Epoxy | Impact and ballistic protection |
+| BFRP | Basalt fibers | Epoxy or vinyl ester | Rebar and some fabrics |
+| Short-fiber reinforced thermoplastic | Chopped glass in nylon, PP or PBT | Thermoplastic | Injection-molded housings, clips and brackets |
+
+Two splits matter most. **Thermoset** reinforced plastics, such as pultruded and molded fiberglass, cure permanently and keep their shape at higher service temperatures; **thermoplastic** ones can be remelted and are usually injection molded with short fibers. And **continuous-fiber** products, where rovings run the full length of a profile, are far stronger and stiffer along that length than short-fiber moldings of the same resin. Structural reinforced plastic products such as [pultruded FRP profiles](/pultruded-frp-profiles), [FRP ladders](/products/frp-ladders) and [FRP stairs](/products/frp-stairs) are continuous-fiber thermosets.
 
 ## Main manufacturing forms of fiberglass reinforced plastic
 

@@ -396,8 +396,8 @@
   },
   {
     "path": "/products/fiberglass-structural-shapes/frp-angle",
-    "title": "Fiberglass Angle — Pultruded FRP L-Profile Manufacturer",
-    "description": "Compare equal-leg fiberglass angle sizes and catalog weights. Request custom unequal-leg sections or fabricated cleats with your drawing and connection details.",
+    "title": "Fiberglass Angle (FRP Angle) — Pultruded L-Profile Sizes",
+    "description": "Compare equal-leg fiberglass angle and FRP angle sizes with catalog weights for bracing, ledgers and stair clips. Custom unequal legs and cleats to drawing.",
     "aliases": [
       "Fiberglass angle (FRP) profiles"
     ]
@@ -487,11 +487,11 @@
   },
   {
     "path": "/products/frp-access-platforms-stairs",
-    "title": "FRP Access Platforms, Stairs & Crossovers",
+    "title": "FRP Platforms, Access Stairs & Crossovers",
     "description": "Bolted fiberglass work platforms, crossovers, stair towers and walkways, built from pultruded profiles, grating, treads, handrails and ladders. Check the stair and walkway rules, then send a layout for a cut-and-drilled kit.",
     "aliases": [
       "FRP access platforms, stairs and crossovers",
-      "FRP Access Platforms, Stairs & Crossovers | Fiberglass"
+      "FRP Platforms, Access Stairs & Crossovers | Fiberglass"
     ]
   },
   {
@@ -580,11 +580,10 @@
   },
   {
     "path": "/products/frp-ladders",
-    "title": "Fiberglass Fixed Ladders",
+    "title": "FRP Ladders: Fiberglass Fixed Ladders & GRP Access Systems",
     "description": "Industrial fixed FRP / GRP ladder assemblies with pultruded side rails, fluted rungs, mounting brackets, optional cage components and separate C/U rung-cover retrofits. Nominal catalog dimensions are shown below; the approved project drawing controls fabrication and fall-protection interfaces.",
     "aliases": [
-      "Fiberglass fixed ladders and FRP access systems",
-      "Fiberglass Fixed Ladders | FRP & GRP Access Systems"
+      "Fiberglass fixed ladders and FRP access systems"
     ]
   },
   {
@@ -647,6 +646,14 @@
     ]
   },
   {
+    "path": "/products/frp-stairs",
+    "title": "FRP Stairs: Fiberglass Stair Systems, Towers & Stringers",
+    "description": "Industrial stairs, crossovers, stair towers and ship stairs bolted from pultruded stringers, grating treads and fiberglass handrails. Start from your floor-to-floor rise, check the layout against OSHA, ISO and AS rules, then send it for a cut-and-drilled kit.",
+    "aliases": [
+      "FRP stairs and fiberglass stair systems"
+    ]
+  },
+  {
     "path": "/products/frp-third-rail-coverboards",
     "title": "FRP third-rail coverboards, pultruded to your contact-rail drawing",
     "description": "A third-rail coverboard keeps people, tools, snow and debris off an energized conductor rail. Most of a cover system is one constant section repeated for kilometres, which is what pultrusion makes: a flame-retardant fiberglass hood, the same shape and wall in every length. F1 Composite cuts a die to your section drawing, pultrudes the cover in the resin and color your specification names, then cuts, notches and drills each length to the bracket pitch. The rail, insulators, brackets and the approval of the cover for service stay with the contact-rail supplier and the operator."
@@ -685,8 +692,8 @@
   },
   {
     "path": "/products/product-lines",
-    "title": "FRP Products: Profiles, Grating, Rebar & Fasteners",
-    "description": "F1 Composite specializes in standard and custom pultruded profiles. Explore windows and doors, molded and pultruded grating, GFRP concrete reinforcement, and fiberglass fasteners and fittings for complete project supply.",
+    "title": "FRP Products: Profiles, Grating, Access Systems & Rebar",
+    "description": "F1 Composite's FRP products start with standard and custom pultruded profiles. Explore ladders, stairs and platforms, windows and doors, molded and pultruded grating, GFRP concrete reinforcement, and fiberglass fasteners and fittings for complete project supply.",
     "aliases": [
       "FRP profiles, systems & connection components"
     ]
@@ -754,7 +761,7 @@
   },
   {
     "path": "/pultruded-frp-profiles",
-    "title": "Pultruded FRP Profiles: 114 Sizes, Weights & Custom Dies",
+    "title": "Pultruded FRP Profiles & Pultrusions: 114 Sizes, Custom Dies",
     "description": "114 pultruded FRP (GRP) profile sizes in mm & inches with weights, span tables, DXF files & price estimator. EN 13706 E23 shapes or custom dies; 1,000 m MOQ.",
     "aliases": [
       "Pultruded FRP profiles"

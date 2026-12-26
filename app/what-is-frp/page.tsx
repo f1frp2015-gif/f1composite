@@ -148,6 +148,8 @@ const productShortcuts = [
   { href: "/products/frp-stair-treads", label: "FRP stair treads" },
   { href: "/products/frp-handrail-systems", label: "FRP handrails" },
   { href: "/products/frp-access-platforms-stairs", label: "FRP access platforms and stairs" },
+  { href: "/products/frp-stairs", label: "FRP stairs" },
+  { href: "/products/frp-ladders", label: "FRP ladders" },
   { href: "/applications/frp-cable-tray-supports", label: "FRP cable tray supports" },
   { href: "/products/fiberglass-structural-shapes/frp-i-beam", label: "FRP I-beams" },
   { href: "/products/fiberglass-structural-shapes/frp-channel", label: "FRP channels" },
@@ -156,6 +158,7 @@ const productShortcuts = [
   { href: "/products/frp-aquaculture-walkway", label: "FRP aquaculture walkway" },
   { href: "/products/frp-fasteners-fittings", label: "FRP bolts and threaded rod" },
   { href: "/products/frp-rebar", label: "GFRP rebar" },
+  { href: "/products/product-lines", label: "All FRP products" },
 ] as const;
 
 const applicationGroups = [

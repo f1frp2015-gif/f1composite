@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
 import PageSection from "@/components/layout/PageSection";
 import CoverCard from "@/components/ui/CoverCard";
@@ -140,6 +141,10 @@ export default function TechnologyPage() {
             ) : null;
           })}
         </ul>
+        <p className="mt-[20px] max-w-[900px] text-f14 leading-golden text-t2">
+          Buying rather than researching? Sizes, weights and datasheets for pultruded FRP and fiberglass pultrusions are on the{" "}
+          <Link href="/pultruded-frp-profiles" className="font-semibold text-teal-text underline underline-offset-4 hover:text-teal">pultruded FRP profiles</Link> hub.
+        </p>
         <h3 className="mt-[40px] text-f20 font-bold text-t1">Calculators</h3>
         <ul className="mt-[16px] grid grid-cols-1 gap-[12px] md:grid-cols-2">
           {areas.filter((area) => area.tag === "Tool").map((area) => (

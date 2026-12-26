@@ -36,6 +36,16 @@ const panelProfiles = [
 
 const link = "font-semibold text-teal-text underline underline-offset-4 hover:text-teal";
 
+// FRP products grouped by what the buyer is building; every row links to its owner page.
+const productsByNeed = [
+  { need: "Frame or support a structure", products: [{ label: "Fiberglass channel", href: "/products/fiberglass-structural-shapes/frp-channel" }, { label: "FRP angle", href: "/products/fiberglass-structural-shapes/frp-angle" }, { label: "FRP I-beam", href: "/products/fiberglass-structural-shapes/frp-i-beam" }, { label: "Square tube", href: "/products/fiberglass-structural-shapes/frp-square-tube" }], note: "Catalog structural shapes with sizes, weights and section properties" },
+  { need: "Climb or walk at height", products: [{ label: "FRP ladders", href: "/products/frp-ladders" }, { label: "FRP stairs", href: "/products/frp-stairs" }, { label: "FRP platforms", href: "/products/frp-access-platforms-stairs" }, { label: "Handrails", href: "/products/frp-handrail-systems" }], note: "Access systems bolted from pultruded profiles, cut and drilled to an approved drawing" },
+  { need: "Floor, walkway or tread", products: [{ label: "Fiberglass grating", href: "/products/grating" }, { label: "Stair treads", href: "/products/frp-stair-treads" }, { label: "Deck panels", href: "/products/frp-deck-panels" }], note: "Molded and pultruded grating, treads and structural deck sections" },
+  { need: "A shape no catalog lists", products: [{ label: "Custom pultruded profiles", href: "/products/custom-pultruded-profiles" }], note: "New dies to your drawing, with agreed tolerances and first-article checks" },
+  { need: "Windows and doors", products: [{ label: "FRP window frames", href: "/products/frp-window-frames" }, { label: "Window and door profiles", href: "/products/window-door-profiles" }], note: "Pultruded lineals and finished units" },
+  { need: "Reinforce concrete or connect parts", products: [{ label: "GFRP rebar", href: "/products/frp-rebar" }, { label: "FRP bolts and fittings", href: "/products/frp-fasteners-fittings" }], note: "Non-corroding reinforcement and non-metallic fasteners" },
+] as const;
+
 export default function ProductsPage() {
   return (
     <>
@@ -48,11 +58,11 @@ export default function ProductsPage() {
       <PageHeader
         tag="Products"
         title="FRP profiles, systems & connection components"
-        description="F1 Composite specializes in standard and custom pultruded profiles. Explore windows and doors, molded and pultruded grating, GFRP concrete reinforcement, and fiberglass fasteners and fittings for complete project supply."
+        description="F1 Composite's FRP products start with standard and custom pultruded profiles. Explore ladders, stairs and platforms, windows and doors, molded and pultruded grating, GFRP concrete reinforcement, and fiberglass fasteners and fittings for complete project supply."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Products" }]}
       />
 
-      <PageNav items={[{ id: "families", label: "Product families" }, { id: "specialist-components", label: "Specialist components" }, { id: "applications", label: "Panel & application profiles" }, { id: "custom-components", label: "Custom shapes" }]} />
+      <PageNav items={[{ id: "families", label: "Product families" }, { id: "by-need", label: "FRP products by need" }, { id: "specialist-components", label: "Specialist components" }, { id: "applications", label: "Panel & application profiles" }, { id: "custom-components", label: "Custom shapes" }]} />
       <PageSection id="families" title="Choose your product family" count={`${productFamilies.length} families`}>
         <ProductFamilyCards />
         <div className="mt-[24px] grid items-center gap-[24px] rounded-card border border-border-default bg-bg2 p-[20px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:p-[28px]">
@@ -74,6 +84,35 @@ export default function ProductsPage() {
             The product-line names F1-STRUX, F1-FORM, F1-THERM and F1-GRID correspond respectively to standard profiles, custom profiles, windows and doors, and grating. Product specifications and supply scope are confirmed separately for each order.
           </p>
         </aside>
+      </PageSection>
+
+      <PageSection id="by-need" title="FRP products by what you are building" tone="muted" intro="FRP (fiberglass reinforced plastic) products here are made by pultrusion or molding from glass fibers and resin. Start from the job; each row links to the page with sizes, rules and the quotation inputs.">
+        <div className="relative overflow-x-auto rounded-card border border-border-default bg-white">
+          <table className="w-full min-w-[720px] border-collapse text-left text-f14 leading-golden">
+            <caption className="sr-only">FRP products grouped by what the buyer is building</caption>
+            <thead>
+              <tr className="border-b border-border-default bg-bg2">
+                {["You need to", "FRP products", "What you get"].map((heading) => <th key={heading} scope="col" className="px-[14px] py-[8px] font-semibold text-t1">{heading}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {productsByNeed.map((row) => (
+                <tr key={row.need} className="border-b border-border-default align-top last:border-b-0">
+                  <th scope="row" className="px-[14px] py-[10px] font-semibold text-t1">{row.need}</th>
+                  <td className="px-[14px] py-[10px] text-t2">
+                    {row.products.map((product, index) => (
+                      <span key={product.href}>
+                        {index > 0 ? " · " : ""}
+                        <Link href={product.href} className={link}>{product.label}</Link>
+                      </span>
+                    ))}
+                  </td>
+                  <td className="px-[14px] py-[10px] text-t2">{row.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </PageSection>
 
       <PageSection id="specialist-components" title="Specialist component selection" count={`${specialistProductIndex.length} guides`} intro="Compare the drawing inputs, material choices, interfaces and qualification required for dedicated FRP and CFRP components. Supply feasibility and the evidence for each configuration are confirmed during technical review.">
