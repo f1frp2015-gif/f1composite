@@ -1,5 +1,6 @@
 import { knowledgeBlogPosts } from "./blogPostsKnowledge";
 import { waveBlogPosts } from "./blogPostsWave";
+import { expansionBlogPosts } from "./blogPostsExpansion";
 type ArticleLink = {
   label: string;
   href: string;
@@ -7199,6 +7200,7 @@ In the United States the flatwork bar reaches the site through hardware chains, 
   },
   ...knowledgeBlogPosts,
   ...waveBlogPosts,
+  ...expansionBlogPosts,
 ];
 
 export const blogPostsBySlug = Object.fromEntries(

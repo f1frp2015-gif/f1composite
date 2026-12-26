@@ -415,7 +415,7 @@ export default function FrpStairsPage() {
         background="white"
         groups={[
           { title: "Stair parts", links: [{ href: "/products/fiberglass-structural-shapes/frp-channel", label: "Fiberglass channel" }, { href: "/products/fiberglass-structural-shapes/frp-angle", label: "FRP angle" }, { href: "/products/frp-stair-treads", label: "FRP stair treads" }, { href: "/products/frp-handrail-systems", label: "Fiberglass handrail systems" }] },
-          { title: "Access systems", links: [{ href: "/products/frp-access-platforms-stairs", label: "FRP platforms and crossovers" }, { href: "/products/frp-ladders", label: "FRP ladders" }, { href: "/products/fiberglass-catwalk-grating", label: "Catwalk grating" }] },
+          { title: "Access systems", links: [{ href: "/products/frp-access-platforms-stairs", label: "FRP platforms and crossovers" }, { href: "/technology/prefabricated-frp-structures", label: "Prefabricated FRP structures" }, { href: "/products/frp-ladders", label: "FRP ladders" }, { href: "/products/fiberglass-catwalk-grating", label: "Catwalk grating" }] },
           { title: "Tools and projects", links: [{ href: "/tools/access-geometry-checker", label: "Access geometry checker" }, { href: "/tools/handrail-load-calculator", label: "Handrail load calculator" }, { href: "/case-studies/factory-access-staircase", label: "Factory access staircase" }] },
         ]}
       />

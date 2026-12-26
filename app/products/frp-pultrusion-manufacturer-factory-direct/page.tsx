@@ -17,7 +17,7 @@ import { buildPageMetadata, buildProductFamilyPageSchema } from "@/lib/seo";
 const pagePath = "/products/frp-pultrusion-manufacturer-factory-direct";
 const seoTarget = getSeoQueryTarget(pagePath);
 const publishedAt = "2026-07-30";
-const updatedAt = "2026-10-26";
+const updatedAt = "2026-12-26";
 const author = authorsBySlug["haifeng-gong"];
 const reviewer = authorsBySlug["yifan-liu"];
 
@@ -191,6 +191,28 @@ export default function FactoryDirectPultrusionPage() {
         <p className="mt-[16px] max-w-[960px] text-f16 leading-golden text-t2">
           These figures describe the production network. They do not qualify a specific profile: mechanical values, resin, glass architecture, fire performance, tolerances and certificates are tied to the quoted section and its production plan. The{" "}
           <Link href="/technology/quality-testing" className="font-semibold text-teal-text underline underline-offset-4 hover:text-teal">FRP quality-testing</Link> page explains how incoming material checks, in-process checks, coupon tests and project acceptance evidence differ.
+        </p>
+        <div className="mt-[24px] overflow-x-auto rounded-card border border-border-default bg-white">
+          <table className="w-full min-w-[780px] border-collapse text-left text-f14 leading-golden">
+            <caption className="sr-only">Comparison of four types of FRP company in international procurement</caption>
+            <thead>
+              <tr className="border-b border-border-default bg-bg2">
+                {["FRP company type", "Owns dies & lines?", "Batch MTC & QA traceability", "Typical best fit"].map((heading) => (
+                  <th key={heading} scope="col" className="px-[14px] py-[8px] font-semibold text-t1">{heading}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-border-default"><th scope="row" className="px-[14px] py-[10px] font-semibold text-t1">Integrated pultrusion manufacturer (e.g., FengDu / F1 export)</th><td className="px-[14px] py-[10px] text-t2">Yes — direct resin, roving, die and cure control</td><td className="px-[14px] py-[10px] text-t2">Traceable lot records, first-article & coupon tests on order</td><td className="px-[14px] py-[10px] text-t2">Container/project volumes, custom dies (1,000 m MOQ), repeat OEM runs</td></tr>
+              <tr className="border-b border-border-default"><th scope="row" className="px-[14px] py-[10px] font-semibold text-t1">Regional fabricator</th><td className="px-[14px] py-[10px] text-t2">Buys profiles; cuts, drills & pre-assembles locally</td><td className="px-[14px] py-[10px] text-t2">Relies on upstream pultruder certificates + shop QA</td><td className="px-[14px] py-[10px] text-t2">Urgent local shutdowns, field surveys, stamped site erection</td></tr>
+              <tr className="border-b border-border-default"><th scope="row" className="px-[14px] py-[10px] font-semibold text-t1">Stocking distributor</th><td className="px-[14px] py-[10px] text-t2">No — holds local catalog inventory</td><td className="px-[14px] py-[10px] text-t2">Passes through producer datasheets</td><td className="px-[14px] py-[10px] text-t2">Small repair orders under 1,000 m needing immediate dispatch</td></tr>
+              <tr><th scope="row" className="px-[14px] py-[10px] font-semibold text-t1">Unverified trading company</th><td className="px-[14px] py-[10px] text-t2">No — brokers third-party factories</td><td className="px-[14px] py-[10px] text-t2">Limited; factory & report holder often mismatched</td><td className="px-[14px] py-[10px] text-t2">High risk unless audited directly against the physical plant</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-[12px] text-f14 leading-golden text-t2">
+          Verify published third-party reports and CNAS ISO/IEC 17025 lab credentials on{" "}
+          <Link href="/resources/evidence" className="font-semibold text-teal-text underline underline-offset-4 hover:text-teal">F1&apos;s evidence index</Link>.
         </p>
       </PageSection>
 

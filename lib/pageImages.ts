@@ -75,7 +75,7 @@ export const beamBridgeDrawings = [
   "/images/case-studies/beam-bridge/sao-silvestre-gfrp-footbridge-case-study.svg",
 ];
 
-const isStaticImage = (src: string) => src.startsWith("/images/");
+const isStaticImage = (src?: string): src is string => Boolean(src && src.startsWith("/images/"));
 
 function coverSources(): Map<string, string[]> {
   const map = new Map<string, string[]>();

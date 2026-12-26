@@ -324,7 +324,7 @@ export default function AccessPlatformsPage() {
         groups={[
           { title: "Components", links: [{ href: "/products/fiberglass-structural-shapes", label: "FRP structural shapes" }, { href: "/products/frp-gratings", label: "Pultruded grating" }, { href: "/products/frp-stairs", label: "FRP stairs" }, { href: "/products/frp-stair-treads", label: "Stair treads" }] },
           { title: "Safety", links: [{ href: "/products/frp-handrail-systems", label: "Fiberglass handrail systems" }, { href: "/technology/industrial-handrail-systems", label: "Industrial handrail systems compared" }, { href: "/products/frp-ladders", label: "Fixed ladders" }, { href: "/tools/handrail-load-calculator", label: "Handrail load calculator" }] },
-          { title: "Projects", links: [{ href: "/case-studies/factory-access-staircase", label: "Factory access staircase" }, { href: "/applications/frp-chemical-plant-platforms", label: "Chemical plant platforms" }, { href: "/applications/frp-pedestrian-bridge-superstructures", label: "Pedestrian bridges" }] },
+          { title: "Projects", links: [{ href: "/case-studies/factory-access-staircase", label: "Factory access staircase" }, { href: "/technology/prefabricated-frp-structures", label: "Prefabricated FRP structures" }, { href: "/applications/frp-chemical-plant-platforms", label: "Chemical plant platforms" }, { href: "/applications/frp-pedestrian-bridge-superstructures", label: "Pedestrian bridges" }] },
         ]}
       />
     </>

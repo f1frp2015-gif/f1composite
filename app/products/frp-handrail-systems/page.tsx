@@ -26,7 +26,7 @@ import { buildPageMetadata, buildProductFamilyPageSchema } from "@/lib/seo";
 const pagePath = "/products/frp-handrail-systems";
 const seoTarget = getSeoQueryTarget(pagePath);
 const publishedAt = "2026-04-04";
-const updatedAt = "2026-12-23";
+const updatedAt = "2026-12-26";
 const configurationSchematic =
   "/images/products/frp-handrail-systems/frp-industrial-handrail-configurations-mounting.webp";
 const author = authorsBySlug["yifan-liu"];
@@ -140,6 +140,11 @@ const supplyScopes = [
 ] as const;
 
 const faqItems = [
+  {
+    question: "What are fiberglass handrails?",
+    answer:
+      "Fiberglass handrails (also called FRP or GRP handrails) are non-conductive, corrosion-resistant railing assemblies made from pultruded glass-fiber tubes, molded composite fittings, splices, kick plates and stainless or FRP fasteners. They bolt together without welding for industrial walkways, chemical platforms, wastewater basins, stair towers and coastal access routes.",
+  },
   {
     question: "What is an industrial handrail system?",
     answer:
@@ -502,6 +507,33 @@ export default function HandrailSystemsPage() {
                   <th scope="row" className="w-[28%] px-[14px] py-[10px] font-semibold text-t1">{row.service}</th>
                   <td className="w-[36%] px-[14px] py-[10px] text-t2">{row.laminate}</td>
                   <td className="px-[14px] py-[10px] text-t2">{row.hardware}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="mt-[24px] overflow-x-auto rounded-card border border-border-default bg-white">
+          <table className="w-full min-w-[720px] border-collapse text-left text-f14 leading-golden">
+            <caption className="sr-only">Square versus round fiberglass handrail selection and field-assembly checklist</caption>
+            <thead>
+              <tr className="border-b border-border-default bg-bg2">
+                {["Check item", "Square-tube fiberglass handrail", "Round-tube fiberglass handrail"].map((heading) => (
+                  <th key={heading} scope="col" className="px-[14px] py-[10px] font-semibold text-t1">{heading}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ["Stair grab-rail perimeter", "50 × 50 mm tube = 200 mm (7.87 in) perimeter: exceeds IBC §1014.3.1 (102–160 mm) unless paired with an offset round grab rail", "50 mm OD nominal fits the circular 32–51 mm (1.25–2.0 in) grab-rail range when mounted with ≥ 57 mm finger clearance"],
+                ["Joint hardware", "Internal 38 × 38 × 6.4 mm splice + fabricated corners; flush outer profile", "Molded BMC elbow, tee, cross and foot-base fittings for fast socket fit-up"],
+                ["Cut-end & hole sealing", "Coat every saw cut and drilled hole with compatible resin before bolting/riveting", "Same requirement; deburr socket entries before applying structural adhesive"],
+                ["Field assembly verification", "Verify adhesive cure time and bolt torque before applying guardrail design loads; zero hot-work permits required", "Verify post plumb, socket engagement depth and anchor pull-out into concrete or framing substrate"],
+              ].map(([item, sq, rd]) => (
+                <tr key={item} className="border-b border-border-default align-top last:border-b-0">
+                  <th scope="row" className="w-[24%] px-[14px] py-[10px] font-semibold text-t1">{item}</th>
+                  <td className="w-[38%] px-[14px] py-[10px] text-t2">{sq}</td>
+                  <td className="px-[14px] py-[10px] text-t2">{rd}</td>
                 </tr>
               ))}
             </tbody>

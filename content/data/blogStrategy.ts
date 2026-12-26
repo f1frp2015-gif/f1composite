@@ -610,6 +610,16 @@ export const blogKeywordTargets: BlogKeywordTarget[] = [
     primaryQuery: "large diameter fiberglass pipe", secondaryQueries: ["large diameter FRP pipe", "filament wound fiberglass pipe", "GRP pipe stiffness SN5000", "AWWA C950 fiberglass pipe"], intent: "technical",
     nextStep: { label: "Compare pultruded fiberglass round tubes", href: "/products/fiberglass-structural-shapes/frp-tube" },
   },
+  {
+    slug: "wood-vs-fiberglass-shovel", topic: "materials-and-process",
+    primaryQuery: "wood vs fiberglass shovel", secondaryQueries: ["fiberglass vs wood shovel handle", "best shovel handle material", "wood vs fiberglass handle"], intent: "comparison",
+    nextStep: { label: "Compare solid fiberglass round rods", href: "/products/fiberglass-structural-shapes/frp-rod" },
+  },
+  {
+    slug: "ballistic-resistance-composites-guide", topic: "materials-and-process",
+    primaryQuery: "ballistic resistance", secondaryQueries: ["ballistic resistance composites", "V50 ballistic limit", "UL 752 vs NIJ vs EN 1522"], intent: "technical",
+    nextStep: { label: "Read the fiberglass ballistic panels guide", href: "/technology/fiberglass-ballistic-panels" },
+  },
 ];
 
 const topicsBySlug = new Map(blogTopics.map((topic) => [topic.slug as string, topic]));

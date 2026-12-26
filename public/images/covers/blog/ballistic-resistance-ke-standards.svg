@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="UL 752 minimum kinetic energy chart from Level 1 handgun to Level 8 rifle and material defeat mechanisms">
+  <rect width="1200" height="750" fill="#f8fafc"/>
+  <rect x="40" y="36" width="1120" height="678" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="80" y="96" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0d7f79" letter-spacing="1.8">COMPUTED FROM KE = ½mv² · EDUCATIONAL GUIDE ONLY</text>
+  <text x="80" y="138" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#0f172a">Ballistic Resistance: Energy Jump &amp; Defeat Modes</text>
+  <text x="80" y="170" font-family="Arial, sans-serif" font-size="19" fill="#475569">UL 752 minimum impact energy (Joules) — rifle threats multiply velocity squared</text>
+
+  <!-- Bar chart area -->
+  <text x="80" y="226" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a">Level 1 · 9 mm FMJ (124 gr, 358 m/s)</text>
+  <rect x="470" y="206" width="88" height="28" rx="6" fill="#0d7f79"/>
+  <text x="572" y="226" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">515 J</text>
+
+  <text x="80" y="274" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a">Level 2 · .357 Mag JSP (158 gr, 381 m/s)</text>
+  <rect x="470" y="254" width="128" height="28" rx="6" fill="#0d7f79"/>
+  <text x="612" y="274" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">743 J</text>
+
+  <text x="80" y="322" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a">Level 3 · .44 Mag LSWC (240 gr, 411 m/s)</text>
+  <rect x="470" y="302" width="226" height="28" rx="6" fill="#0d7f79"/>
+  <text x="710" y="322" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">1,317 J</text>
+
+  <text x="80" y="370" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a">Level 7 · 5.56×45 NATO (55 gr, 939 m/s)</text>
+  <rect x="470" y="350" width="270" height="28" rx="6" fill="#0284c7"/>
+  <text x="754" y="370" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">1,570 J (5 shots)</text>
+
+  <text x="80" y="418" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a">Level 8 · 7.62×51 NATO (150 gr, 838 m/s)</text>
+  <rect x="470" y="398" width="586" height="28" rx="6" fill="#0f172a"/>
+  <text x="1068" y="418" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">3,414 J</text>
+
+  <text x="80" y="466" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a">Level 4 · .30-06 SP (180 gr, 774 m/s)</text>
+  <rect x="470" y="446" width="600" height="28" rx="6" fill="#0f172a"/>
+  <text x="1082" y="466" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">3,495 J</text>
+
+  <!-- Defeat mechanism cards -->
+  <rect x="80" y="514" width="320" height="150" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="106" y="550" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">Steel (AR500 / RHA)</text>
+  <text x="106" y="582" font-family="Arial, sans-serif" font-size="15" fill="#334155">Ductile plastic flow + shatter</text>
+  <text x="106" y="608" font-family="Arial, sans-serif" font-size="15" fill="#334155">High mass; needs anti-spall coat</text>
+  <text x="106" y="638" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#475569">Standard: UL 752 / NIJ / EN 1522</text>
+
+  <rect x="440" y="514" width="320" height="150" rx="12" fill="#f0fdfa" stroke="#0d7f79" stroke-width="1.5"/>
+  <text x="466" y="550" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">Woven Armor FRP</text>
+  <text x="466" y="582" font-family="Arial, sans-serif" font-size="15" fill="#334155">Delamination + yarn tension</text>
+  <text x="466" y="608" font-family="Arial, sans-serif" font-size="15" fill="#334155">Traps round; low ricochet</text>
+  <text x="466" y="638" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0d7f79">NOT standard pultruded sheet</text>
+
+  <rect x="800" y="514" width="320" height="150" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="826" y="550" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">V50 vs Zero-Penetration</text>
+  <text x="826" y="582" font-family="Arial, sans-serif" font-size="15" fill="#334155">V50 (STANAG 2920): 50% stop</text>
+  <text x="826" y="608" font-family="Arial, sans-serif" font-size="15" fill="#334155">UL 752 / EN 1522: zero pass +</text>
+  <text x="826" y="634" font-family="Arial, sans-serif" font-size="15" fill="#334155">no hazardous rear spall</text>
+</svg>

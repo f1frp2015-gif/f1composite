@@ -262,6 +262,7 @@ export default function FrpDeckPanelsPage() {
               { href: "/products/fiberglass-structural-shapes/frp-i-beam", label: "FRP I-beam deck supports" },
               { href: "/products/frp-handrail-systems", label: "Fiberglass handrail systems" },
               { href: "/products/fiberglass-plates", label: "Pultruded FRP plate profiles" },
+              { href: "/products/fiberglass-planking", label: "Fiberglass planking" },
             ],
           },
           {
