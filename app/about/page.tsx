@@ -184,15 +184,15 @@ export default function AboutPage() {
             </p>
             <p>
               FengDu&apos;s own parent is {company.upstream.name} ({company.upstream.shortName}, {company.upstream.listing}),
-              one of the world&apos;s three largest fiberglass producers, with about {company.upstream.annualFiberglassMt} million
-              tonnes of annual capacity. It supplies fiberglass directly to FengDu&apos;s pultrusion lines.
+              one of the world&apos;s three largest fiberglass producers, with about {company.upstream.annualFiberglassMt}{" "}
+              million tonnes of annual capacity. It supplies fiberglass directly to FengDu&apos;s pultrusion lines.
             </p>
+          </div>
+          <div className="space-y-[16px]">
             <p>
               F1 is the part of the group that works with overseas buyers in English. We sign the contract and handle engineering
               review, quality documents, export paperwork, logistics and after-sales questions for every international order.
             </p>
-          </div>
-          <div className="space-y-[16px]">
             <p>
               Because F1 and the factories belong to one group, questions about a drawing, a die or an inspection plan go straight
               to the production team before an order is released.
