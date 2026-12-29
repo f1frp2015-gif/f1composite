@@ -450,7 +450,7 @@ export const seoQueryTargets = [
     intent: "commercial",
     title: "FRP Company & Factory-Direct Pultrusion Capabilities",
     description:
-      "Evaluate an FRP company directly: 5 bases, 370 pultrusion lines, 1,000+ dies, CNAS lab & FOB/DDP export supply for standard and custom FRP profiles.",
+      "Evaluate an FRP company directly: 4 bases, 300 pultrusion lines, 1,000+ dies, CNAS lab & FOB/DDP export supply for standard and custom FRP profiles.",
     supportingUrls: [
       "/",
       "/pultruded-frp-profiles",

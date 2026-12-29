@@ -1656,7 +1656,7 @@ F1 Composite supplies pultruded oilfield surface-gathering pipe as a standard se
 | Service life | ≥ 25 years |
 | Pultrusion speed | 0.6 – 1.2 m/min |
 | Standards | API 15LR · ISO 14692 · NORSOK M-622 · ASTM D2992 · SY/T 6266 |
-| Capacity | FengDu base · 5 sites · 370 pultrusion lines · 150,000 t/yr |
+| Capacity | FengDu base · 4 bases · 300 pultrusion lines · 100,000 t/yr |
 
 Typical service includes crude-oil surface gathering and high-temperature flowlines, water-flood and steam-flood injection to +140 °C, produced-water transfer and saltwater disposal, sour H₂S / CO₂ produced-water lines (per ISO 14692-2 and NORSOK M-622), geothermal fluid transport, and low-pressure onshore gas gathering. Against carbon steel, the bore is hydraulically smoother (artificial-lift pumping energy drops by up to 15%) and the wall needs no cathodic protection, no external coating, and weighs about 75% less.
 
@@ -1770,7 +1770,7 @@ F1 Composite supplies pultruded coal-mine methane drainage pipe as a standard se
 | Service life | No rust or recoating · design life set by project assessment |
 | Pultrusion speed | 0.8 – 1.4 m/min |
 | Standards | MT/T 558.3 · GB 16413 · MT 113 · ISO 4589-2 · UL 94 V-0 · ASTM E84 Class I (reports on request) |
-| Capacity | FengDu base · 5 sites · 370 pultrusion lines · 150,000 t/yr |
+| Capacity | FengDu base · 4 bases · 300 pultrusion lines · 100,000 t/yr |
 
 The matrix library lets us pick the resin to the duty. Brominated bisphenol-A (or halogen-free FR) vinyl-ester is the primary mine-pipe matrix; epoxy and polyurethane variants cover the structural and non-FR runs. The ATH–APP–AOM package gives UL 94 V-0 and LOI ≥ 28% in a single pull, and a conductive carbon-veil outer layer brings surface resistance down for the anti-static requirement (≤ 3 × 10⁸ Ω catalog value; specify the < 1.0 × 10⁶ Ω gas-drainage limit where MT/T 558.3 applies). Beyond methane drainage, Series 02 also covers auxiliary mine-ventilation ducting, acidic mine-water transfer (pH 2 – 6), compressed-air supply mains, outdoor UV-exposed vent and drainage runs, and combined service runs along mine roadways.
 
@@ -3982,7 +3982,7 @@ This guide walks through the procurement process F1 Composite has refined across
 
 ## Why source from China in 2026
 
-The FRP pultrusion industry now has three roughly comparable centers of capacity: North America (Strongwell, Creative Pultrusions, Liberty Pultrusions, Fibergrate), Europe (Fiberline, Exel Composites, Topglass), and China, where a handful of large factories (including the FengDu network F1 Composite exports from, with 5 production sites and 370 pultrusion lines) sit alongside a long tail of regional players.
+The FRP pultrusion industry now has three roughly comparable centers of capacity: North America (Strongwell, Creative Pultrusions, Liberty Pultrusions, Fibergrate), Europe (Fiberline, Exel Composites, Topglass), and China, where a handful of large factories (including the FengDu network F1 Composite exports from, with 4 production bases and 300 pultrusion lines) sit alongside a long tail of regional players.
 
 The structural quality benchmark for all three regions is the same: EN 13706 E17/E23 grades and ASTM D3917 dimensional tolerance. Factories that hold ISO 9001 and produce to these standards in China deliver mechanical properties indistinguishable from US or European peers in third-party laboratory testing.
 
@@ -3990,7 +3990,7 @@ Where China sources differ is on three commercial axes:
 
 1. **Factory-direct pricing.** Buying direct removes the distributor margin. Compare landed cost line by line, because freight, duty and inspection add part of the difference back.
 2. **Custom tooling.** Large Chinese plants run their own tooling shops. At F1 a new die takes 4–8 weeks, and the first delivery follows 6–10 weeks after drawing approval.
-3. **Capacity for large orders.** FengDu's production network, which F1 exports from, runs about 150,000 t a year across 5 bases. Stocking-distributor inventory in the US or EU rarely supports a single-project order above 30 tonnes without long lead times.
+3. **Capacity for large orders.** FengDu's production network, which F1 exports from, runs about 100,000 t a year across 4 bases. Stocking-distributor inventory in the US or EU rarely supports a single-project order above 30 tonnes without long lead times.
 
 The trade-offs are sea freight time (25–40 days to most ports), Incoterms complexity, and the overhead of qualifying a factory you cannot visit easily.
 

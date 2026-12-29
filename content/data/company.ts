@@ -9,16 +9,29 @@ export const company = {
   alternateNames: ["F1 Composites", "Chongqing F1 Composites Co., Ltd."],
   url: "https://www.f1composite.com",
   foundingYear: "2015",
-  /** F1 Composite is FengDu New Material's export company. */
-  parent: { name: "FengDu New Material" },
+  /** F1 Composite is the export trading company of FengDu New Material Group (FengDu Group). */
+  parent: { name: "FengDu New Material Group" },
+  /** FengDu Group's own parent, the fiberglass producer. Figures: company presentation, June 2026. */
+  upstream: {
+    name: "Chongqing Polycomp International Corp.",
+    shortName: "CPIC",
+    listing: "Shenzhen ChiNext, 301526.SZ",
+    annualFiberglassMt: 1.21,
+  },
   /** FengDu subsidiary that manufactures and holds several product documents (PHI 2491wi03, SGS reports). */
-  manufacturer: { name: "Chongqing Xianju New Material Co., Ltd." },
+  manufacturer: {
+    /** Name printed on the certificates and reports; do not change it there. */
+    name: "Chongqing Xianju New Material Co., Ltd.",
+    /** Same legal entity, renamed in 2026. */
+    currentName: "Chongqing Fengdu Composites Co., Ltd.",
+  },
+  /** Bases, lines and capacity: FengDu company presentation, updated December 2026. */
   production: {
-    bases: 5,
-    lines: 370,
-    annualTonnes: 150_000,
+    bases: 4,
+    lines: 300,
+    annualTonnes: 100_000,
     dieSets: 1_000,
-    locations: ["Chongqing, China", "Yancheng, Jiangsu, China"],
+    locations: ["Chongqing, China", "Shaoshan, Hunan, China", "Yumen, Gansu, China", "Wuwei, Gansu, China"],
   },
   exportCountries: "30+",
   address: {
@@ -58,10 +71,10 @@ export const company = {
 
 export const companyStatements = {
   relationship:
-    "F1 Composite (Chongqing F1 Composites Co., Ltd.) is the export company of FengDu New Material. FengDu is the parent company of Chongqing Xianju New Material Co., Ltd. and runs the production network; F1 handles international sales, engineering support, documentation and delivery.",
-  short: "F1 Composite is the export company of FengDu New Material.",
+    "F1 Composite (Chongqing F1 Composites Co., Ltd.) is the export trading company of FengDu New Material Group (FengDu Group). FengDu Group is the parent company of Chongqing Fengdu Composites Co., Ltd. (formerly Chongqing Xianju New Material Co., Ltd.) and runs the production network; F1 handles international sales, engineering support, documentation and delivery.",
+  short: "F1 Composite is the export trading company of FengDu New Material Group.",
   production:
-    "FengDu's production network has 5 manufacturing bases and 370 pultrusion lines, with about 150,000 metric tons of annual capacity.",
+    "FengDu's production network has 4 manufacturing bases and 300 shared pultrusion lines, with about 100,000 metric tons of annual capacity.",
   certificates:
     "ISO 9001, CE, fire-test and other certificates are provided on request, with the certificate holder, number and scope. Published test reports are listed on the evidence page.",
   disambiguation:
