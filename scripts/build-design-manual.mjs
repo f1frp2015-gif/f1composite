@@ -362,7 +362,7 @@ openSection("01", "F1 Composite and the F1-STRUX range",
   <div class="cols2">
   ${h3("The company")}
   ${p(esc(companyStatements.relationship))}
-  ${p(`The group's production network has ${company.production.bases} manufacturing bases and ${company.production.lines} pultrusion lines with about ${num(company.production.annualTonnes, 0)} metric tons of annual capacity and ${num(company.production.dieSets, 0)} die sets, in ${company.production.locations.map(esc).join(" and ")}. F1 Composite was founded in ${esc(company.foundingYear)} and supplies ${esc(company.exportCountries)} countries. ${esc(company.manufacturer.name)} is the FengDu subsidiary named on several product documents, including the SGS full-section reports in Section 2.`)}
+  ${p(`The group's production network has ${company.production.bases} manufacturing bases and ${company.production.lines} pultrusion lines with about ${num(company.production.annualTonnes, 0)} metric tons of annual capacity and ${num(company.production.dieSets, 0)} die sets, in ${company.production.locations.map((l) => esc(l.replace(/, China$/, ""))).join("; ")}. F1 Composite was founded in ${esc(company.foundingYear)} and supplies ${esc(company.exportCountries)} countries. ${esc(company.manufacturer.name)}, now ${esc(company.manufacturer.currentName)}, is the FengDu subsidiary named on several product documents, including the SGS full-section reports in Section 2.`)}
   ${p(`The "F1" stands for "Fiber One". F1 Composite is an industrial FRP company with no connection to motorsport.`)}
   ${h3("Certificates and evidence")}
   ${p(esc(companyStatements.certificates))}

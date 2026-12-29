@@ -1180,7 +1180,7 @@ Unlike homogeneous HDPE or PVC pipe, FRP pipe separates **chemical corrosion pro
 
 ## Scope boundary: what F1 Composite supplies on pipeline and water projects
 
-F1 Composite is a **pultrusion and grating manufacturer** ([370+ pultrusion lines in the FengDu production network](/about)). We **do not** manufacture filament-wound or centrifugally cast DN300–DN4000 pressure or gravity sewer pipes, and we do not quote AWWA C950 or ASTM D3517 pipeline spools.
+F1 Composite is a **pultrusion and grating manufacturer** ([300 pultrusion lines in the FengDu production network](/about)). We **do not** manufacture filament-wound or centrifugally cast DN300–DN4000 pressure or gravity sewer pipes, and we do not quote AWWA C950 or ASTM D3517 pipeline spools.
 
 When your project includes large-diameter FRP pipelines, desalination intake halls, chemical pipe racks, or municipal wastewater basins, F1 Composite supplies the **pultruded structural and access package** around those lines:
 

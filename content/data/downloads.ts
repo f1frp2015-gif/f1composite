@@ -54,7 +54,7 @@ export const fallbackDownloads: DownloadItem[] = [
   {
     title: "Pultruded FRP Pipe — Mining & Oilfield Catalog (Edition 2026.06)",
     format: "PDF",
-    size: "991 KB",
+    size: "801 KB",
     description: "3-page product catalog for F1 Composite serial-production pultruded FRP pipe in two product families. Series 01 — Oilfield Surface Gathering: DN50–DN300, 0.7–3.5 MPa, −40 °C to +140 °C continuous (short-term peak +160 °C), vinyl-ester / epoxy / polyurethane matrices with 0.5–2.5 mm resin-rich liner (novolac VE for sour H₂S / CO₂ service); reference standards API 15LR, ISO 14692, NORSOK M-622, ASTM D2992, SY/T 6266. Series 02 — Mine Methane Drainage: DN25–DN300, 0.6–1.6 MPa, surface resistance ≤3×10⁸ Ω, LOI ≥28%, UL 94 V-0; reference standards MT/T 558.3, GB 16413, MT 113, ISO 4589-2, ASTM E84. Qualification reports, holders and scope are provided on request. Edition 2026.06, Rev v1.3.",
     file: "/downloads/f1composite-oilfield-mine-pipe-catalog-2026-06.pdf",
   },

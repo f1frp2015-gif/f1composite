@@ -159,7 +159,7 @@ export default function UsaRegionPage() {
           </div>
           <div className="space-y-[20px] text-f16 leading-golden text-t2">
             <p>
-              F1 Composite is the export company of FengDu New Material. FengDu runs{" "}
+              F1 Composite is the export trading company of FengDu New Material Group. FengDu runs{" "}
               {company.production.bases} production bases with {company.production.lines}{" "}
               pultrusion lines and about {company.production.annualTonnes.toLocaleString("en-US")}{" "}
               tonnes a year of capacity. F1 handles engineering support, contracts,

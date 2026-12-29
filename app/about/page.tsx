@@ -16,7 +16,7 @@ const PAGE_TITLE = "About F1 Composite — FengDu's FRP Export Company, China";
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
   description:
-    "F1 Composite (Chongqing F1 Composites Co., Ltd.) is the export company of FengDu New Material, supplying pultruded FRP profiles to 30+ countries.",
+    "F1 Composite (Chongqing F1 Composites Co., Ltd.) is the export trading company of FengDu New Material Group, supplying pultruded FRP profiles to 30+ countries.",
   path: "/about",
 });
 
@@ -90,7 +90,7 @@ const services = [
 
 const productionStats = [
   { value: String(company.production.bases), label: "Manufacturing bases", detail: "In China" },
-  { value: String(company.production.lines), label: "Pultrusion lines", detail: "Across the five bases" },
+  { value: String(company.production.lines), label: "Pultrusion lines", detail: "Shared across the four bases" },
   { value: company.production.annualTonnes.toLocaleString("en-US"), label: "Tonnes per year", detail: "Annual capacity" },
   { value: `${company.production.dieSets.toLocaleString("en-US")}+`, label: "Existing dies", detail: "Catalog and custom sections" },
 ];
@@ -125,7 +125,7 @@ export default function AboutPage() {
       <PageHeader
         tag="Company"
         title="About F1 Composite"
-        description="Chongqing F1 Composites Co., Ltd. is the export company of FengDu New Material. We sell FengDu's pultruded FRP profiles, grating and window systems to buyers outside China."
+        description="Chongqing F1 Composites Co., Ltd. is the export trading company of FengDu New Material Group. We sell FengDu's pultruded FRP profiles, grating and window systems to buyers outside China."
         facts={[
           { label: "Founded", value: company.foundingYear },
           { label: "Pultrusion lines", value: String(company.production.lines) },
@@ -167,7 +167,7 @@ export default function AboutPage() {
         title="One export team in front of FengDu's factories"
         intro={
           <>
-            <strong className="font-semibold text-t1">F1 Composite is the export company of FengDu New Material.</strong> We supply
+            <strong className="font-semibold text-t1">F1 Composite is the export trading company of FengDu New Material Group.</strong> We supply
             pultruded fiberglass (FRP/GRP) structural shapes, custom sections, window and door profiles and grating to projects
             outside China.
           </>
@@ -177,10 +177,15 @@ export default function AboutPage() {
         <div className="grid gap-x-[32px] gap-y-[16px] text-f16 leading-golden text-t2 md:grid-cols-2">
           <div className="space-y-[16px]">
             <p>
-              Chongqing F1 Composites Co., Ltd. was founded in {company.foundingYear}. FengDu New Material is the parent company
+              Chongqing F1 Composites Co., Ltd. was founded in {company.foundingYear}. FengDu New Material Group is the parent company
               and runs the factories: {company.production.bases} production bases with {company.production.lines} pultrusion
-              lines. Its subsidiary {company.manufacturer.name} is named on several of our test documents, including PHI
-              certificate 2491wi03.
+              lines. Its subsidiary {company.manufacturer.currentName} is named on several of our test
+              documents, including PHI certificate 2491wi03, under its former name, {company.manufacturer.name}
+            </p>
+            <p>
+              FengDu&apos;s own parent is {company.upstream.name} ({company.upstream.shortName}, {company.upstream.listing}),
+              one of the world&apos;s three largest fiberglass producers, with about {company.upstream.annualFiberglassMt} million
+              tonnes of annual capacity. It supplies fiberglass directly to FengDu&apos;s pultrusion lines.
             </p>
             <p>
               F1 is the part of the group that works with overseas buyers in English. We sign the contract and handle engineering
@@ -214,7 +219,7 @@ export default function AboutPage() {
       <PageSection
         id="production"
         title="FengDu's production network"
-        intro={`${companyStatements.production} Plants include Chongqing and Yancheng in Jiangsu province.`}
+        intro={`${companyStatements.production} The bases are in Chongqing (headquarters), Shaoshan in Hunan, and Yumen and Wuwei in Gansu.`}
         tone="white"
       >
         <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-border-default bg-border-default lg:grid-cols-4">

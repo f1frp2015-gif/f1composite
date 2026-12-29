@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     template: "%s | F1 Composite",
   },
   description:
-    "Pultruded FRP profiles from FengDu's 370-line production network: fiberglass structural shapes, custom sections, window and door profiles, grating and rebar.",
+    "Pultruded FRP profiles from FengDu's 300-line production network: fiberglass structural shapes, custom sections, window and door profiles, grating and rebar.",
   metadataBase: new URL("https://www.f1composite.com"),
   robots: indexableRobots,
   openGraph: {
