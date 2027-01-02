@@ -7,7 +7,7 @@ import { loadProjectModule } from "./load-project-module.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const read = (file) => readFileSync(resolve(root, file), "utf8");
-const { DATASET_FILES, datasetSchema } = loadProjectModule("lib/datasetFiles.ts");
+const { DATASET_FILES, datasetJsonPath, datasetJsonPayload, datasetSchema } = loadProjectModule("lib/datasetFiles.ts");
 const pageFile = (path) => `app${path}/page.tsx`;
 
 test("each committed CSV matches the data it is built from", () => {
@@ -37,12 +37,18 @@ test("the span-table, E23 laminate and calculator validation CSVs match their so
   assert.equal(validationLines.length, 1 + runSectionPropertyBenchmarks().length);
 });
 
-test("each table page emits a Dataset whose distribution is its static CSV", () => {
+test("each table page emits a Dataset whose distributions include both static CSV and structured JSON", () => {
   for (const file of DATASET_FILES) {
     const schema = datasetSchema(file.id);
     assert.equal(schema["@type"], "Dataset");
     assert.equal(schema.url, `https://www.f1composite.com${file.pagePath}`);
-    assert.deepEqual(schema.distribution, [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `https://www.f1composite.com${file.path}` }]);
+    assert.deepEqual(schema.distribution, [
+      { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `https://www.f1composite.com${file.path}` },
+      { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `https://www.f1composite.com${datasetJsonPath(file)}` },
+    ]);
+    const payload = datasetJsonPayload(file.id);
+    assert.equal(payload.id, file.id);
+    assert.ok(payload.columns.length >= 4 && payload.rowCount >= 10, `${file.id} JSON payload should contain parsed rows`);
     assert.ok(schema.license && schema.creator && file.variableMeasured.length > 0);
     assert.match(read(pageFile(file.pagePath)), new RegExp(`datasetSchema\\("${file.id}"\\)`), `${file.pagePath} does not emit its Dataset`);
   }

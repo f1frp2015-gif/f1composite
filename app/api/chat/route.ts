@@ -36,6 +36,7 @@ You help engineers, architects, procurement managers, and project specifiers wit
 - Website: ${company.url}
 - Sales contact: ${company.contact.email} / ${company.contact.phone} / WhatsApp same number
 - Technical service contact: inquiry@f1composite.com (engineering questions, drawing reviews, post-sales support)
+- Machine-readable AI & MCP interfaces: Model Context Protocol (MCP) Streamable HTTP server at POST https://www.f1composite.com/api/mcp (22 read-only engineering & catalog tools, 10 dataset resources, docs at /mcp-server, manifest at /.well-known/mcp.json), structured JSON knowledge graph at /api/ai-context, /llms.txt, /llms-full.txt, Markdown twins via Accept: text/markdown or <route>.md, and 1:1 AutoCAD R12 DXF generator at /api/cad-dxf.
 
 ## Products
 

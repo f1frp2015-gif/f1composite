@@ -284,7 +284,98 @@ export function datasetFile(id: string): DatasetFile {
   return file;
 }
 
-/** schema.org Dataset for a page that shows one of the tables, with its CSV as the distribution. */
+export function datasetJsonPath(idOrFile: string | DatasetFile): string {
+  const file = typeof idOrFile === "string" ? datasetFile(idOrFile) : idOrFile;
+  return `${DATA_DIR}/${file.id}.json`;
+}
+
+function parseCsvRows(rawCsv: string): string[][] {
+  const clean = rawCsv.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").trimEnd();
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = "";
+  let inQuotes = false;
+
+  for (let i = 0; i < clean.length; i += 1) {
+    const ch = clean[i];
+    if (inQuotes) {
+      if (ch === '"' && clean[i + 1] === '"') {
+        field += '"';
+        i += 1;
+      } else if (ch === '"') {
+        inQuotes = false;
+      } else {
+        field += ch;
+      }
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ",") {
+      row.push(field);
+      field = "";
+    } else if (ch === "\n") {
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = "";
+    } else {
+      field += ch;
+    }
+  }
+  if (field.length > 0 || row.length > 0) {
+    row.push(field);
+    rows.push(row);
+  }
+  return rows;
+}
+
+function coerceCellValue(raw: string): string | number {
+  if (/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/.test(raw)) {
+    const n = Number(raw);
+    if (Number.isFinite(n)) return n;
+  }
+  return raw;
+}
+
+/** Structured JSON representation of a static CSV dataset, derived from the same builder. */
+export function datasetJsonPayload(id: string) {
+  const file = datasetFile(id);
+  const parsed = parseCsvRows(file.csv());
+  // Grating specification CSVs start with 3 preamble lines followed by a blank row before the table header.
+  const blankIdx = parsed.findIndex((r) => r.length === 0 || (r.length === 1 && r[0].trim() === ""));
+  const preambleNotes =
+    blankIdx > 0
+      ? parsed.slice(0, blankIdx).map((r) => r.filter(Boolean).join(" — ")).filter(Boolean)
+      : [];
+  const headerIdx = blankIdx >= 0 ? blankIdx + 1 : 0;
+  const columns = parsed[headerIdx] ?? [];
+  const rows = parsed
+    .slice(headerIdx + 1)
+    .filter((cells) => cells.some((c) => c.trim() !== ""))
+    .map((cells) =>
+      Object.fromEntries(columns.map((col, idx) => [col, coerceCellValue(cells[idx] ?? "")])),
+    );
+
+  return {
+    id: file.id,
+    name: file.name,
+    description: file.description,
+    version: file.version,
+    ...(file.datePublished ? { datePublished: file.datePublished } : {}),
+    dateModified: file.dateModified,
+    ...(file.measurementTechnique ? { measurementTechnique: file.measurementTechnique } : {}),
+    ...(preambleNotes.length ? { notes: preambleNotes } : {}),
+    license: OPEN_DATA_LICENSE,
+    pageUrl: `${SITE_URL}${file.pagePath}`,
+    csvUrl: `${SITE_URL}${file.path}`,
+    jsonUrl: `${SITE_URL}${datasetJsonPath(file)}`,
+    variableMeasured: file.variableMeasured,
+    columns,
+    rowCount: rows.length,
+    rows,
+  };
+}
+
+/** schema.org Dataset for a page that shows one of the tables, with both CSV and JSON distributions. */
 export function datasetSchema(id: string) {
   const file = datasetFile(id);
   return {
@@ -306,6 +397,9 @@ export function datasetSchema(id: string) {
     license: OPEN_DATA_LICENSE,
     isAccessibleForFree: true,
     inLanguage: "en",
-    distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${SITE_URL}${file.path}` }],
+    distribution: [
+      { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${SITE_URL}${file.path}` },
+      { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${SITE_URL}${datasetJsonPath(file)}` },
+    ],
   };
 }

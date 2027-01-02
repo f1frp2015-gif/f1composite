@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "com.f1composite/frp-engineering-mcp",
+  "title": "F1 Composite FRP Engineering & Catalog MCP Server",
+  "description": "22 read-only pultruded FRP structural, grating, handrail, fenestration, rebar, cut-list & DXF tools.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.f1composite.com/mcp-server",
+  "repository": {
+    "url": "https://github.com/f1frp2015-gif/f1composite",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.f1composite.com/api/mcp"
+    }
+  ]
+}

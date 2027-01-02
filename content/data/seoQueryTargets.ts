@@ -972,6 +972,18 @@ export const seoQueryTargets = [
       "/products/wind-turbine-blade-panels",
     ],
   },
+  {
+    targetUrl: "/mcp-server",
+    primaryQuery: "FRP engineering MCP server",
+    intent: "technical",
+    title: "F1 Composite MCP Server: FRP Engineering Tools",
+    description:
+      "Connect Claude, Cursor, VS Code and AI agents to F1 Composite's 22 read-only FRP structural, grating, window, rebar and 1:1 DXF MCP tools over HTTP.",
+    supportingUrls: [
+      "/tools",
+      "/resources/downloads",
+    ],
+  },
 ] as const satisfies readonly SeoQueryTarget[];
 
 const targetsByUrl = new Map<string, SeoQueryTarget>();

@@ -13,9 +13,19 @@ import { catalogPublicPayload } from "@/lib/catalog/publicPayload";
 import { materialComparisonContext } from "@/content/data/materialComparison";
 import { machiningGuide, machiningControlLevels } from "@/content/data/frpMachining";
 import { firstArticleTemplatePath, procurementRevision } from "@/lib/catalog/procurement";
-import { CATALOG_JSON_PATH, DATASET_FILES } from "@/lib/datasetFiles";
+import { CATALOG_JSON_PATH, DATASET_FILES, datasetJsonPath } from "@/lib/datasetFiles";
 import { DESIGN_MANUAL } from "@/content/data/designManual";
 import { GRATING_MANUAL } from "@/content/data/gratingManual";
+import { buildSitemapCitationDirectory, F1_DIRECT_ANSWERS } from "@/lib/aiCitationRegistry";
+import {
+  F1_MCP_ENDPOINT,
+  F1_MCP_PROMPTS,
+  F1_MCP_RESOURCES,
+  F1_MCP_SERVER_NAME,
+  F1_MCP_SERVER_VERSION,
+  F1_MCP_SUPPORTED_PROTOCOLS,
+  F1_MCP_TOOLS,
+} from "@/lib/mcpCatalog";
 
 const SITE = "https://www.f1composite.com";
 
@@ -45,12 +55,55 @@ export function buildPublicKnowledge(catalog?: PublishedCatalog) {
       name: file.name,
       version: file.version,
       dateModified: file.dateModified,
-      encodingFormat: "text/csv",
+      encodingFormat: ["text/csv", "application/json"],
       csvUrl: `${SITE}${file.path}`,
+      jsonUrl: `${SITE}${datasetJsonPath(file)}`,
       pageUrl: `${SITE}${file.pagePath}`,
       description: file.description,
       variableMeasured: file.variableMeasured,
     })),
+    mcpServer: {
+      name: F1_MCP_SERVER_NAME,
+      version: F1_MCP_SERVER_VERSION,
+      transport: "streamable-http",
+      protocolVersions: [...F1_MCP_SUPPORTED_PROTOCOLS],
+      authentication: "none",
+      endpoint: F1_MCP_ENDPOINT,
+      discoveryManifestUrl: `${SITE}/.well-known/mcp.json`,
+      agentCardUrl: `${SITE}/.well-known/agent-card.json`,
+      documentationUrl: `${SITE}/mcp-server`,
+      toolsCount: F1_MCP_TOOLS.length,
+      resourcesCount: F1_MCP_RESOURCES.length,
+      promptsCount: F1_MCP_PROMPTS.length,
+      tools: F1_MCP_TOOLS.map((t) => ({ name: t.name, title: t.title, category: t.category })),
+    },
+    machineInterfaces: {
+      markdownTwins: {
+        acceptHeader: "Accept: text/markdown",
+        urlSuffix: "Append `.md` to any public page path (or `/index.md` for `/`).",
+        endpoint: `${SITE}/api/markdown?path=/what-is-frp`,
+      },
+      cadDxfGenerator: {
+        endpoint: `${SITE}/api/cad-dxf`,
+        formats: ["AutoCAD R12 (AC1009) 1:1 ASCII DXF in mm ($INSUNITS 4) or inches ($INSUNITS 1)"],
+        exampleCatalogUrl: `${SITE}/api/cad-dxf?slug=i-200x100x10&unit=mm`,
+        exampleCustomUrl: `${SITE}/api/cad-dxf?shape=i_beam&unit=in&H=6&B=3&tf=0.25&tw=0.25`,
+      },
+      profileSpecSheet: {
+        endpoint: `${SITE}/api/spec-sheet`,
+        formats: ["md", "txt", "json", "html"],
+        exampleUrl: `${SITE}/api/spec-sheet?slug=i-200x100x10&format=md`,
+      },
+    },
+    directAnswers: F1_DIRECT_ANSWERS,
+    citationDirectory: (() => {
+      const entries = buildSitemapCitationDirectory();
+      return {
+        coverage: `${entries.length}/${entries.length}`,
+        totalPages: entries.length,
+        entries,
+      };
+    })(),
     manuals: [
       {
         code: `${DESIGN_MANUAL.code} Rev. ${DESIGN_MANUAL.revision}`,
@@ -289,6 +342,9 @@ export function buildPublicKnowledge(catalog?: PublishedCatalog) {
       evidence: `${SITE}/resources/evidence`,
     },
     aiSurfaces: [
+      { name: "F1 Composite MCP Server (Streamable HTTP JSON-RPC 2.0)", path: "/mcp-server", endpoint: "/api/mcp", method: "POST", purpose: `Read-only Model Context Protocol server exposing ${F1_MCP_TOOLS.length} deterministic FRP structural, grating, handrail, fenestration, rebar, cut-list, LCC, unit-conversion, and 1:1 AutoCAD DXF tools plus ${F1_MCP_RESOURCES.length} open datasets.` },
+      { name: "1:1 AutoCAD R12 (.dxf) Cross-Section Generator", path: "/resources/cad-library", endpoint: "/api/cad-dxf", method: "GET", purpose: "Deterministic 1:1 ASCII DXF cross-sections for all 114 catalog profiles or custom metric/imperial dimensions." },
+      { name: "Profile Engineering Spec Sheet & Printable RFQ Brief", path: "/datasheets", endpoint: "/api/spec-sheet", method: "GET", purpose: "Multi-format (Markdown, JSON, plain text, printable HTML) engineering brief for any standard catalog profile." },
       { name: "Published FRP catalog (JSON)", path: CATALOG_JSON_PATH, endpoint: CATALOG_JSON_PATH, method: "GET", purpose: "Stable configuration keys, formulation codes, revision, dimensions, published mass and evidence applicability from the same catalog reader used by product pages." },
       { name: "FRP profile machining guide", path: "/technology/frp-profile-machining", purpose: "Cutting, drilling, slots, datum and tolerance planning, first-article inspection and machining RFQ inputs. Example tolerances are not certified process capability." },
       { name: "FRP Density & Weight Calculator", path: "/frp-density-calculator", purpose: "Estimate density and weight per meter from composition, layup and geometry." },
@@ -327,6 +383,7 @@ export function buildPublicKnowledge(catalog?: PublishedCatalog) {
       productEvidence: `${SITE}/resources/evidence`,
       catalog: `${SITE}${CATALOG_JSON_PATH}`,
       machining: `${SITE}/technology/frp-profile-machining`,
+      mcpServer: `${SITE}/mcp-server`,
       llmsTxt: `${SITE}/llms.txt`,
       sitemap: `${SITE}/sitemap.xml`,
     },

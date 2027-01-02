@@ -349,7 +349,19 @@ export default async function DatasheetPage({
             {hasCad && (
               <p className="mt-[8px] text-f14 text-t3">
                 A dimensioned cross-section in DXF, free and without a login. It opens in AutoCAD, DraftSight, LibreCAD and
-                other CAD packages.
+                other CAD packages. Need US customary units or a concise RFQ brief? Download{" "}
+                <a href={`/api/cad-dxf?slug=${encodeURIComponent(slug)}&unit=in`} className={link}>
+                  1:1 DXF (inches)
+                </a>
+                ,{" "}
+                <a href={`/api/spec-sheet?slug=${encodeURIComponent(slug)}&format=html`} target="_blank" rel="noopener" className={link}>
+                  printable RFQ brief
+                </a>
+                , or{" "}
+                <a href={`/api/spec-sheet?slug=${encodeURIComponent(slug)}&format=md`} className={link}>
+                  Markdown spec
+                </a>
+                .
               </p>
             )}
           </div>

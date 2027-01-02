@@ -16,7 +16,7 @@ import { pageDateFor } from "@/content/data/pageDates";
 
 const BASE = "https://www.f1composite.com";
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export function buildSitemapEntries(): MetadataRoute.Sitemap {
   const latestBlogUpdate =
     [...blogPosts]
       .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0]
@@ -228,6 +228,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/ask`, lastModified: "2026-09-27", changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/ai/sourcing`, lastModified: "2026-09-27", changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE}/ai/passive-house`, lastModified: "2026-10-26", changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE}/mcp-server`, changeFrequency: "monthly", priority: 0.85 },
     { url: `${BASE}/regions`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/regions/frp-supplier-los-angeles-usa`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/regions/frp-supplier-australia`, changeFrequency: "monthly", priority: 0.8 },
@@ -253,4 +254,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...(images.length ? { images } : {}),
     };
   });
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  return buildSitemapEntries();
 }

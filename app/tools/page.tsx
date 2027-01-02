@@ -126,7 +126,9 @@ export default function ToolsPage() {
                 The{" "}
                 <Link href="/ask" className="font-semibold text-teal-text hover:underline">engineering assistant</Link>{" "}
                 answers questions on profile selection, resins, standards and documents from the catalog data and test reports,
-                and points to the tool or page that covers the rest.
+                and points to the tool or page that covers the rest. Using Claude, Cursor, VS Code or a custom AI agent? Connect directly to the{" "}
+                <Link href="/mcp-server" className="font-semibold text-teal-text hover:underline">FRP engineering MCP server</Link>{" "}
+                to call 22 read-only calculation, catalog and 1:1 DXF tools over HTTP.
               </p>
             </div>
           ) : null}
