@@ -257,6 +257,14 @@
     ]
   },
   {
+    "path": "/mcp-server",
+    "title": "F1 Composite MCP Server: FRP Engineering Tools",
+    "description": "Connect Claude, Cursor, VS Code and AI agents to F1 Composite's 22 read-only FRP structural, grating, window, rebar and 1:1 DXF MCP tools over HTTP.",
+    "aliases": [
+      "FRP engineering MCP server"
+    ]
+  },
+  {
     "path": "/privacy",
     "title": "Privacy Policy",
     "description": "How F1 Composite handles inquiry details, AI assistant conversations, cookies and site statistics on f1composite.com, and how to use your privacy rights.",

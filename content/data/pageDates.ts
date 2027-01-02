@@ -14,6 +14,7 @@ export const pageDates = {
   "/products/grating": "2026-11-11",
 
   "/tools": "2026-11-04",
+  "/mcp-server": "2027-01-02",
   "/tools/access-geometry-checker": "2026-09-28",
   "/tools/frp-column-calculator": "2026-10-26",
   "/tools/frp-cut-list-optimizer": "2026-09-28",

@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
 
-// Preserve the existing crawler permissions. Search retrieval (OAI-SearchBot),
-// user-triggered fetching and training controls (GPTBot / Google-Extended) have
-// different purposes; allowing training is not required for search inclusion.
-// robots permission alone does not guarantee crawling, indexing or citation.
+// Preserve crawler permissions across search retrieval, user-triggered agent
+// fetching, and LLM knowledge indexing. Public machine-readable API twins
+// (/api/ai-context, /api/mcp, /api/markdown, /api/cad-dxf, /api/spec-sheet) are
+// explicitly allowed while interactive/rate-limited /api/ endpoints remain disallowed.
 const AI_CRAWLERS = [
   "GPTBot",
   "OAI-SearchBot",
@@ -14,6 +14,7 @@ const AI_CRAWLERS = [
   "PerplexityBot",
   "Perplexity-User",
   "Google-Extended",
+  "Google-CloudVertexBot",
   "Applebot-Extended",
   "CCBot",
   "Bytespider",
@@ -23,7 +24,21 @@ const AI_CRAWLERS = [
   "cohere-ai",
   "DuckAssistBot",
   "MistralAI-User",
-  "Google-CloudVertexBot",
+  "GrokBot",
+  "xAI-Bot",
+  "DeepSeekBot",
+  "ExaBot",
+  "GensparkBot",
+  "YouBot",
+];
+
+const PUBLIC_AI_API_ALLOWLIST = [
+  "/",
+  "/api/ai-context",
+  "/api/mcp",
+  "/api/markdown",
+  "/api/cad-dxf",
+  "/api/spec-sheet",
 ];
 
 export default function robots(): MetadataRoute.Robots {
@@ -31,19 +46,14 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        // /api/ai-context is a cached (revalidate = 3600), CORS-open JSON twin
-        // built for AI/LLM retrieval and advertised by llms.txt. Public CSV
-        // datasets and the cached catalog feed live under /downloads/data/
-        // (allowed by "/"), while interactive /api/ routes stay disallowed. A
-        // more specific allow wins over the broader /api/ disallow.
-        allow: ["/", "/api/ai-context"],
+        allow: PUBLIC_AI_API_ALLOWLIST,
         // Legal pages intentionally remain crawlable: their page metadata uses
         // noindex, follow, which a crawler cannot see if robots.txt blocks them.
         disallow: ["/api/"],
       },
       {
         userAgent: AI_CRAWLERS,
-        allow: ["/", "/api/ai-context"],
+        allow: PUBLIC_AI_API_ALLOWLIST,
         disallow: ["/api/"],
       },
     ],

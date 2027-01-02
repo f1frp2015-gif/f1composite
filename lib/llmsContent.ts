@@ -6,14 +6,16 @@ import { company, companyStatements, supplyTerms } from "@/content/data/company"
 import { pageDates } from "@/content/data/pageDates";
 import { taxonomyRevision } from "@/content/data/productTaxonomy";
 import { seoQueryTargets, type SeoQueryTarget } from "@/content/data/seoQueryTargets";
-import { CATALOG_JSON_PATH, DATASET_FILES } from "@/lib/datasetFiles";
+import { CATALOG_JSON_PATH, DATASET_FILES, datasetJsonPath } from "@/lib/datasetFiles";
 import { DESIGN_MANUAL } from "@/content/data/designManual";
 import { GRATING_MANUAL } from "@/content/data/gratingManual";
+import { buildSitemapCitationDirectory, F1_DIRECT_ANSWERS } from "@/lib/aiCitationRegistry";
+import { F1_MCP_ENDPOINT, F1_MCP_RESOURCES, F1_MCP_SERVER_VERSION, F1_MCP_TOOLS } from "@/lib/mcpCatalog";
 
 const SITE = "https://www.f1composite.com";
 
 /** Last change to this brief's own sections. Bump it when the layout or the rules below change. */
-const BRIEF_SECTIONS_REVISED = "2026-12-26";
+const BRIEF_SECTIONS_REVISED = "2027-01-02";
 
 /** The published revision: the latest of the brief's own date and the dated records it is built from. */
 function briefRevision(): string {
@@ -67,6 +69,7 @@ const KEY_PAGE_LABELS: Record<string, string> = {
   contact: "Contact",
   productEvidence: "Product evidence and reports",
   catalog: "Published catalog JSON",
+  mcpServer: "MCP server and AI agent tools",
 };
 
 /** Key company facts shared by the /llms.txt index and the /llms-full.txt brief. */
@@ -144,9 +147,20 @@ function formatEntry(key: string, value: unknown, indent: string): string[] {
 function datasetLinksMarkdown(): string {
   return [
     ...DATASET_FILES.map(
-      (file) => `- [${file.name} (CSV)](${SITE}${file.path}) · [table page](${SITE}${file.pagePath}): ${file.description}`,
+      (file) =>
+        `- [${file.name} (CSV)](${SITE}${file.path}) · [JSON](${SITE}${datasetJsonPath(file)}) · [table page](${SITE}${file.pagePath}): ${file.description}`,
     ),
     `- [Published FRP profile catalog (JSON)](${SITE}${CATALOG_JSON_PATH}): Nominal published sections, formulation codes, dimensions, mass and evidence applicability.`,
+  ].join("\n");
+}
+
+function mcpAndAgentLinksMarkdown(): string {
+  return [
+    `- [MCP Server Documentation & Tool Schemas](${SITE}/mcp-server): Model Context Protocol v${F1_MCP_SERVER_VERSION} (${F1_MCP_TOOLS.length} read-only engineering & catalog tools, ${F1_MCP_RESOURCES.length} dataset resources).`,
+    `- [MCP Streamable HTTP Endpoint](${F1_MCP_ENDPOINT}): Send JSON-RPC 2.0 \`POST\` requests (\`2025-03-26\` / \`2024-11-05\`), no API key required.`,
+    `- [MCP Discovery Manifest](${SITE}/.well-known/mcp.json) · [Agent Card](${SITE}/.well-known/agent-card.json)`,
+    `- Markdown twins: send \`Accept: text/markdown\` or append \`.md\` to any public page (for example, [${SITE}/what-is-frp.md](${SITE}/what-is-frp.md)).`,
+    `- [1:1 AutoCAD R12 DXF Generator](${SITE}/api/cad-dxf?slug=i-200x100x10&unit=mm) · [Profile Engineering Spec Sheet](${SITE}/api/spec-sheet?slug=i-200x100x10&format=md)`,
   ].join("\n");
 }
 
@@ -228,6 +242,9 @@ ${evidence}
 
 ## Company and guides
 ${pages}
+
+## MCP server and AI agent interfaces
+${mcpAndAgentLinksMarkdown()}
 
 ## Optional
 - [Full brief with specifications and document scope](${SITE}/llms-full.txt)
@@ -314,6 +331,15 @@ ${knowledge.applications.map((item) => `- ${item.title}: ${SITE}/applications/${
 ## Engineering tools
 ${knowledge.aiSurfaces.filter((item) => item.path).map((item) => `- ${item.name}: ${SITE}${item.path}`).join("\n")}
 Tools support preliminary review. AI responses are not an engineer's approval or a quotation.
+
+## MCP server and AI agent interfaces
+${mcpAndAgentLinksMarkdown()}
+
+## Direct engineering and procurement answers
+${F1_DIRECT_ANSWERS.map((a) => `### ${a.question}\n${a.directAnswer}\n- Source: ${a.canonicalUrl}${a.supportingToolOrDataUrl ? ` · ${a.supportingToolOrDataUrl}` : ""}`).join("\n\n")}
+
+## Complete sitemap citation directory (${buildSitemapCitationDirectory().length} pages)
+${buildSitemapCitationDirectory().map((entry) => `- [${entry.primaryTopic}](${entry.url}) · [Markdown](${entry.markdownTwinUrl})`).join("\n")}
 
 ## Further reading
 ${Object.entries(knowledge.keyPages).map(([label, url]) => `- ${label}: ${url}`).join("\n")}

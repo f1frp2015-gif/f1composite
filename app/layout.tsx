@@ -8,6 +8,7 @@ import SearchPalette from "@/components/search/SearchPalette";
 import Footer from "@/components/layout/Footer";
 import CookieConsent from "@/components/consent/CookieConsent";
 import AcquisitionTracker from "@/components/analytics/AcquisitionTracker";
+import WebMcpRegistrar from "@/components/ai/WebMcpRegistrar";
 import ContactClickTracker from "@/components/contact/ContactClickTracker";
 import MobileContactBar from "@/components/contact/MobileContactBar";
 import JsonLd from "@/components/seo/JsonLd";
@@ -133,6 +134,7 @@ export default function RootLayout({
             banner records the visitor's choice and updates consent. */}
         <CookieConsent />
         <Suspense fallback={null}><AcquisitionTracker /></Suspense>
+        <WebMcpRegistrar />
         {/* WhatsApp / email / phone click events, and the mobile quote + WhatsApp bar. */}
         <ContactClickTracker />
         <MobileContactBar />

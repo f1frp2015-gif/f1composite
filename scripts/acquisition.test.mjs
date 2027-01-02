@@ -242,8 +242,18 @@ test("reporting channel keeps declined measurement apart from direct visits", ()
   assert.equal(channel({ recorded: true, referrerOrigin: "https://www.google.com", hasClickId: true }), "paid_search");
   assert.equal(channel({ recorded: true, utmSource: "google", utmMedium: "CPC" }), "paid_search");
   assert.equal(channel({ recorded: true, referrerOrigin: "https://gemini.google.com" }), "ai_assistant");
+  assert.equal(channel({ recorded: true, referrerOrigin: "https://notebooklm.google.com" }), "ai_assistant");
+  assert.equal(channel({ recorded: true, referrerOrigin: "https://aistudio.google.com" }), "ai_assistant");
   assert.equal(channel({ recorded: true, referrerOrigin: "https://chatgpt.com" }), "ai_assistant");
+  assert.equal(channel({ recorded: true, referrerOrigin: "https://grok.com" }), "ai_assistant");
+  assert.equal(channel({ recorded: true, referrerOrigin: "https://deepseek.com" }), "ai_assistant");
+  assert.equal(channel({ recorded: true, referrerOrigin: "https://genspark.ai" }), "ai_assistant");
+  assert.equal(channel({ recorded: true, referrerOrigin: "https://felo.ai" }), "ai_assistant");
+  assert.equal(channel({ recorded: true, referrerOrigin: "https://exa.ai" }), "ai_assistant");
+  assert.equal(channel({ recorded: true, referrerOrigin: "https://getliner.com" }), "ai_assistant");
   assert.equal(channel({ recorded: true, utmSource: "chatgpt.com" }), "ai_assistant");
+  assert.equal(channel({ recorded: true, utmSource: "mcp" }), "ai_assistant");
+  assert.equal(channel({ recorded: true, utmSource: "genspark" }), "ai_assistant");
   assert.equal(channel({ recorded: true, utmSource: "newsletter", utmMedium: "email" }), "campaign");
   assert.equal(channel({ recorded: true, referrerOrigin: "https://www.4specs.com" }), "referral");
   assert.equal(channel({ recorded: true, referrerOrigin: "not a url" }), "direct");
