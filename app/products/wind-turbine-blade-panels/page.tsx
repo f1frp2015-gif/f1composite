@@ -311,6 +311,7 @@ export default function WindTurbineBladePanelsPage() {
               { href: "/products/fiberglass-sheets", label: "Fiberglass sheets, general flat stock" },
               { href: "/products/fiberglass-plates", label: "Fiberglass plate profiles, hollow and multi-cell" },
               { href: "/products/custom-pultruded-profiles", label: "Custom pultrusions" },
+              { href: "/products/pultruded-frp-fan-blades", label: "Pultruded fan blades and small rotor blades" },
               { href: "/industries/energy", label: "Energy and power applications" },
             ],
           },

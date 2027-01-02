@@ -11,6 +11,7 @@ const components: { part: string; role: string; form: string; scope: ReactNode }
   { part: "Stairs, ladders and guardrails", role: "Access for inspection and fan service", form: "Pultruded tube, channel and grating", scope: <Link href="/products/frp-access-platforms-stairs" className={link}>Platforms and stairs</Link> },
   { part: "Casing", role: "Keeps water in and guides the air", form: "Corrugated or flat FRP sheet", scope: <Link href="/products/fiberglass-siding-panels" className={link}>Fiberglass panels</Link> },
   { part: "Louvers", role: "Let air in and hold splash back", form: "FRP or PVC blades and frames", scope: "Custom sections, after drawing and tooling review" },
+  { part: "Fan blades", role: "Move the air through the fill and out of the stack", form: "Molded FRP or aluminum airfoils; constant-chord FRP blades can be pultruded", scope: <><Link href="/products/pultruded-frp-fan-blades" className={link}>Pultruded fan blade sections</Link>, to the fan maker&apos;s drawing</> },
   { part: "Fan stack and small-tower shells", role: "Guide the discharge air; enclose packaged towers", form: "Molded FRP", scope: "Not supplied" },
   { part: "Fill and drift eliminators", role: "Transfer heat; catch droplets", form: "Usually PVC or polypropylene, not FRP", scope: "Not supplied" },
 ];

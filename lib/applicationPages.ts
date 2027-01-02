@@ -426,7 +426,7 @@ export const applicationPages: ApplicationPage[] = [
   },
   {
     slug: "frp-cooling-tower-profiles",
-    lastModified: "2026-12-21",
+    lastModified: "2027-01-01",
     title: "FRP Cooling Tower Profiles & Structural Components",
     shortTitle: "FRP cooling tower profiles",
     description:
