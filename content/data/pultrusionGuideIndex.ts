@@ -810,6 +810,14 @@ export const specialistProductIndex = [
     "description": "Plan FRP demister beams, locator rails and scrubber support profiles with defined geometry, chemistry, loading, machining and acceptance requirements.",
     "image": "/images/applications/guides/frp-scrubber-demister-profiles.svg",
     "imageAlt": "Vertical-flow vane-pack section with an open support grid, shell ledges, upward gas flow and downward liquid drainage."
+  },
+  {
+    "slug": "pultruded-frp-fan-blades",
+    "name": "Pultruded FRP fan blades",
+    "title": "Pultruded FRP Fan Blades | Cooling Tower & Small Turbine",
+    "description": "Pultruded FRP fan blades: hollow fiberglass airfoil sections made to your drawing for cooling tower fans, air-cooled exchangers and small wind turbine rotors.",
+    "image": "/images/products/pultruded-fan-blades/pultruded-airfoil-blade-section-anatomy.webp",
+    "imageAlt": "Hollow pultruded airfoil blade section with callouts for chord, thickness, skin wall, shear webs, leading-edge radius and trailing-edge land"
   }
 ];
 
@@ -1070,5 +1078,6 @@ export const specialistGuideRoutes = [
   "/applications/composite-mri-patient-supports",
   "/products/composite-medical-support-profiles",
   "/applications/frp-scrubber-demister-profiles",
-  "/products/frp-demister-support-profiles"
+  "/products/frp-demister-support-profiles",
+  "/products/pultruded-frp-fan-blades"
 ];

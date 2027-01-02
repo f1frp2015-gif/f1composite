@@ -959,6 +959,19 @@ export const seoQueryTargets = [
       "/technology",
     ],
   },
+  {
+    targetUrl: "/products/pultruded-frp-fan-blades",
+    primaryQuery: "pultruded fan blades",
+    intent: "commercial",
+    title: "Pultruded FRP Fan Blades | Cooling Tower & Small Turbine",
+    description:
+      "Pultruded FRP fan blades: hollow fiberglass airfoil sections made to your drawing for cooling tower fans, air-cooled exchangers and small wind turbine rotors.",
+    supportingUrls: [
+      "/applications/frp-cooling-tower-profiles",
+      "/products/custom-pultruded-profiles",
+      "/products/wind-turbine-blade-panels",
+    ],
+  },
 ] as const satisfies readonly SeoQueryTarget[];
 
 const targetsByUrl = new Map<string, SeoQueryTarget>();

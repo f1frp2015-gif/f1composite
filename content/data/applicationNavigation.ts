@@ -63,7 +63,7 @@ export const applicationNavigation = [
 /** Every specialist component belongs to one purchasing group. */
 export const specialistProductCategories = [
   { id: "electrical-components", label: "Electrical components", slugs: ["fiberglass-live-line-tool-tubes-rods", "frp-switchgear-insulating-profiles", "composite-conductor-core-rods"] },
-  { id: "process-components", label: "Process components", slugs: ["frp-sludge-collector-flights", "frp-demister-support-profiles"] },
+  { id: "process-components", label: "Process components", slugs: ["frp-sludge-collector-flights", "frp-demister-support-profiles", "pultruded-frp-fan-blades"] },
   { id: "rail-civil-components", label: "Rail & civil components", slugs: ["frp-third-rail-coverboards", "fire-retardant-rail-profiles", "pultruded-cfrp-strengthening-strips"] },
   { id: "precision-components", label: "Precision equipment components", slugs: ["carbon-fiber-roller-tubes", "carbon-fiber-robotic-beams", "composite-medical-support-profiles"] },
 ] as const;

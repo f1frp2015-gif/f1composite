@@ -170,6 +170,7 @@ const applicationProducts = [
   { href: "/products/frp-aquaculture-walkway", title: "Aquaculture walkway planks" },
   { href: "/products/frp-access-platforms-stairs", title: "Access platforms and stairs" },
   { href: "/products/frp-stairs", title: "FRP stairs" },
+  { href: "/products/pultruded-frp-fan-blades", title: "Pultruded fan blades" },
   { href: "/products/carbon-fiber-roller-tubes", title: "Carbon fiber roller tubes" },
   { href: "/products/frp-switchgear-insulating-profiles", title: "Switchgear insulating profiles" },
   { href: "/products/fiberglass-dog-bone", title: "Fiberglass dog bone profiles" },

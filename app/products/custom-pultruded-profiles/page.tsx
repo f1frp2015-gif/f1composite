@@ -558,6 +558,7 @@ export default function CustomPultrusionsPage() {
               { href: "/industries/vehicle", label: "Rail and transport profiles" },
               { href: "/applications/cfrp-concrete-strengthening", label: "CFRP strengthening system qualification" },
               { href: "/applications/carbon-fiber-industrial-rollers", label: "Industrial roller component specification" },
+              { href: "/products/pultruded-frp-fan-blades", label: "Pultruded fan blades and small rotor blades" },
               { href: "/regions/frp-pultrusion-supplier-usa", label: "FRP pultrusion supplier for US projects" },
               { href: "/regions/pultruded-frp-solar-mounting-australia", label: "Solar mounting profiles, Australia" },
               { href: "/case-studies", label: "Project case studies" },

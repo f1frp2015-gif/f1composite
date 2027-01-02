@@ -4,6 +4,7 @@ import { advancedGuides } from "./pultrusionAdvancedGuides";
 import { gridGuides } from "./pultrusionGridGuides";
 import { precisionGuides } from "./pultrusionPrecisionGuides";
 import { separationGuides } from "./pultrusionSeparationGuides";
+import { bladeGuides } from "./pultrusionBladeGuides";
 import type { PultrusionGuide } from "./pultrusionGuideTypes";
 import { pultrusionGuideArtwork } from "./pultrusionGuideArtwork";
 
@@ -14,6 +15,7 @@ export const pultrusionGuides: PultrusionGuide[] = [
   ...gridGuides,
   ...precisionGuides,
   ...separationGuides,
+  ...bladeGuides,
 ].map((page) => ({ ...page, ...pultrusionGuideArtwork[page.slug] }));
 
 export const specialistApplications = pultrusionGuides.filter((page) => page.kind === "application");
